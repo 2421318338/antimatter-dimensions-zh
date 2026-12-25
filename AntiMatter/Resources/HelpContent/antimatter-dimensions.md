@@ -1,27 +1,27 @@
-Antimatter is the resource that drives the entire game. You start with **10** antimatter when you first open the game, and you spend it to buy the 1st Antimatter Dimension.
+反物质是驱动整个游戏的资源。首次打开游戏时你拥有 **10** 反物质，用它来购买第 1 反物质维度。
 
-Antimatter Dimensions are production units. The 1st Antimatter Dimension produces your antimatter. Each higher Antimatter Dimension produces the one below it, giving you steady growth. There are eight Antimatter Dimensions in total.
+反物质维度是生产单位。第 1 反物质维度生产你的反物质。每更高一阶的反物质维度都生产其下一阶，从而带来稳定增长。反物质维度共有八个。
 
-## Dimension Multiplier
+## 维度倍率
 
-Next to each Dimension's label there's a multiplier (e.g. **1st Dimension ×1.0**). The base production of that Dimension is multiplied by this number. The multiplier increases by **×2** for every **10** of that Dimension you've purchased. Each time it does, the price of that Dimension increases.
+每个维度的标签旁有一个倍率（例如 **第 1 维度 ×1.0**）。该维度的基础产量乘以这个数字。每购买 **10** 个该维度，倍率增加 **×2**。每次增加时，该维度的价格也会上涨。
 
-## Accumulated quantity
+## 累计数量
 
-The number you own — a combination of how many you've purchased with antimatter, plus production from the next higher Dimension.
+你拥有的数量——即用反物质购买的数量，加上更高一阶维度产出的数量之和。
 
-## Purchased quantity
+## 已购数量
 
-The number in brackets shows how many of that Dimension you've bought toward the next multiplier upgrade. **(4)** means you need **6** more to trigger the next ×2.
+括号里的数字表示你已购买了多少个该维度，用于计入下一次倍率升级。**（4）** 表示你还需要 **6** 个才能触发下一次 ×2。
 
-## Growth rate
+## 增长率
 
-A per-second growth percentage. **100%** means the Dimension is doubling each second — useful for judging overall progress.
+每秒增长的百分比。**100%** 表示该维度每秒翻倍——可用于判断整体进度。
 
-## Buy buttons
+## 购买按钮
 
-When the cost button is highlighted, you can buy a single Dimension. When "until 10" is highlighted, you can buy whatever quantity gets you to the next multiplier upgrade for that Dimension. Use the **Buy 10 Until 10** toggle in the dimensions tab to flip between modes.
+费用按钮高亮时，你可以购买单个维度。“直到 10”高亮时，你可以购买能把该维度买到下一次倍率升级所需的任意数量。使用维度标签页中的 **买 10 直到 10** 开关来切换模式。
 
-## Max all
+## 全部购买
 
-**Max all** buys until 10 of the 1st Antimatter Dimension as long as it can, then the 2nd, and so on up through the 8th. After dimensions, it buys max Tickspeed Upgrades.
+**全部购买** 会在负担得起的范围内尽量把第 1 反物质维度买到“直到 10”，然后是第 2 维度，依此类推直到第 8 维度。买完维度后，它会购买尽可能多的计数频率升级。

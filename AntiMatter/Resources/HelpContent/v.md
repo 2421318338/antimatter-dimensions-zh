@@ -1,26 +1,26 @@
-**V** is a special Celestial — not unlocked by another Celestial. V is unlocked by completing **Achievement 151** ("You really didn't need it anyway"), which requires reaching **800 Antimatter Galaxies** without buying 8th Antimatter Dimensions in your current Infinity.
+**V** 是一位特殊天神——不由其他天神解锁。V 通过完成**成就 151**（“你其实根本不需要它”）解锁，该成就要求在本次无限中不购买第 8 反物质维度的情况下达到 **800 个反物质星系**。
 
-After the subtab unlocks from that achievement, V has a second set of requirements before they're fully unlocked. You must have completed **10** Realities and have **10,000 unspent RM**, plus reach **6500 Eternities**, **1e120 Infinities**, **1e8 Dilated Time**, and **1e150 Replicanti** — all in the same Reality.
+在该成就解锁子标签后，V 在完全解锁前还有一组额外条件。你必须完成 **10** 次现实并拥有 **10,000 未花费 RM**，还要达到 **6500 次永恒**、**1e120 次无限**、**1e8 膨胀时间** 和 **1e150 复制器**——且全部在同一次现实中达成。
 
-When all requirements are met, you can enter **V's Reality**.
+满足所有条件后，你可以进入 **V 的现实**。
 
-## V-Achievements
+## V-成就
 
-V's Reality is only the beginning. V has six different requirements, each requiring you to make a certain amount of progress within V's Reality. Completing a requirement awards a **V-Achievement**. V-Achievements are permanent — they persist after exiting V's Reality, and they don't all need to be done simultaneously.
+V 的现实只是开始。V 有六项不同要求，每项都要求你在 V 的现实中取得一定进度。完成一项要求会获得一个 **V-成就**。V-成就是永久的——离开 V 的现实后仍会保留，而且不必同时完成全部。
 
-After completing a requirement, the goal increases and the V-Achievement can be completed again at the new threshold. You can complete each category of V-Achievement up to **six** times.
+完成一项要求后，目标会提高，可以在新的阈值再次完成该 V-成就。每类 V-成就最多可完成 **六** 次。
 
-Completed V-Achievements do two things:
+已完成的 V-成就有两个作用：
 
-- At certain totals of V-Achievements, you automatically unlock upgrades on the V tab without spending resources.
-- Each V-Achievement gives **one Space Theorem**.
+- 达到特定的 V-成就总数时，你无需花费资源即可自动解锁 V 标签页上的升级。
+- 每个 V-成就给予**一个空间定理**。
 
-## Goal reduction
+## 目标降低
 
-The goal-reduction upgrade — unlocked at **2 V-Achievements** — lets you make some V-Achievement requirements easier by spending Perk Points, down to whatever the easiest tier requires. The cost of reducing a goal does not increase as it's used, and reductions apply to future tiers as well.
+目标降低升级——在 **2 个 V-成就** 时解锁——让你可以花费特权点来降低某些 V-成就要求的难度，最低可降至最简单等级的要求。降低目标的费用不会因使用而增加，且降低会作用于后续等级。
 
-## Space Theorems
+## 空间定理
 
-Space Theorems let you buy normally forbidden Time Studies — like multiple paths in the Pace Split after the improved IP formula, or both Time Studies in a dark/light pair. Like Time Theorems, Space Theorems are returned in full when you respec your studies. With enough of them, you can eventually purchase every Time Study at once.
+空间定理让你可以购买通常被禁止的时间研究——例如改进 IP 公式后速度分段中的多条路径，或黑暗/光明一对中的两项时间研究。与时间定理一样，洗点时空间定理会全额返还。拥有足够多后，你最终可以一次性购买所有时间研究。
 
-Reaching **36 V-Achievements** (all six categories maxed) unlocks the next Celestial.
+达到 **36 个 V-成就**（六类全部满级）会解锁下一位天神。

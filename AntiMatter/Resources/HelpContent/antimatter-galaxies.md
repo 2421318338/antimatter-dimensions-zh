@@ -1,13 +1,13 @@
-Purchasing an **Antimatter Galaxy** resets your game to only **4** Dimensions available, but increases the effect of your Tickspeed Upgrades by **+0.02** for your first two Galaxies. As you buy more Galaxies, the multiplier strengthens further.
+购买 **反物质星系** 会把游戏重置为只剩 **4** 个维度可用，但前两个星系会让你的计数频率升级效果增加 **+0.02**。随着你购买更多星系，该倍率会进一步增强。
 
-The first few Tickspeed purchases will see little impact, but the increase is multiplicative and won't take long to show up.
+最初的几次计数频率购买效果不明显，但这一提升是乘法累积的，很快就会显现出来。
 
-Your first Antimatter Galaxy requires **80** 8th Dimensions, and each additional Galaxy costs **60** more.
+你的第一个反物质星系需要 **80** 个第 8 维度，此后每个星系的花费都再增加 **60**。
 
-## Distant Galaxy scaling
+## 遥远星系缩放
 
-Above **100** Antimatter Galaxies, the cost increase between Galaxies grows by **2** per Galaxy — the next Galaxy costs **62** more, then **64**, and so on.
+超过 **100** 个反物质星系后，星系之间费用的增量每星系再增加 **2**——下一个星系多花 **62**，再下一个多花 **64**，依此类推。
 
-## Remote Galaxy scaling
+## 极远星系缩放
 
-Above **800** Antimatter Galaxies, the *total* cost increases by an additional **0.2%** per Galaxy, on top of Distant scaling.
+超过 **800** 个反物质星系后，*总*费用会在遥远星系缩放的基础上，每星系再增加 **0.2%**。

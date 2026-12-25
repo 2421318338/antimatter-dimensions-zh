@@ -78,59 +78,59 @@ enum HelpContent {
 
         HelpSection(
             id: "your-savefile",
-            title: "Your savefile",
+            title: "你的存档",
             filename: "your-savefile"
         ),
         HelpSection(
             id: "customization",
-            title: "Customization",
+            title: "个性化设置",
             filename: "customization"
         ),
         HelpSection(
             id: "offline-progress",
-            title: "Offline Progress",
+            title: "离线进度",
             filename: "offline-progress"
         ),
         HelpSection(
             id: "effect-stacking",
-            title: "Effect Stacking",
+            title: "效果叠加",
             filename: "effect-stacking"
         ),
         HelpSection(
             id: "common-abbreviations",
-            title: "Common Abbreviations",
+            title: "常用缩写",
             filename: "common-abbreviations",
             isVisible: { $0.infinityUnlocked },
             progressionFlags: { Self.defaultFlags(for: $0) }
         ),
         HelpSection(
             id: "antimatter-dimensions",
-            title: "Antimatter Dimensions",
+            title: "反物质维度",
             filename: "antimatter-dimensions"
         ),
         HelpSection(
             id: "tickspeed",
-            title: "Tickspeed",
+            title: "计数频率",
             filename: "tickspeed"
         ),
         HelpSection(
             id: "dimension-boosts",
-            title: "Dimension Boosts",
+            title: "维度提升",
             filename: "dimension-boosts"
         ),
         HelpSection(
             id: "antimatter-galaxies",
-            title: "Antimatter Galaxies",
+            title: "反物质星系",
             filename: "antimatter-galaxies"
         ),
         HelpSection(
             id: "dimensional-sacrifice",
-            title: "Dimensional Sacrifice",
+            title: "维度献祭",
             filename: "dimensional-sacrifice"
         ),
         HelpSection(
             id: "achievements",
-            title: "Achievements",
+            title: "成就",
             filename: "achievements"
         ),
 
@@ -138,43 +138,43 @@ enum HelpContent {
 
         HelpSection(
             id: "infinity",
-            title: "Infinity",
+            title: "无限",
             filename: "infinity",
             isVisible: { $0.infinityUnlocked }
         ),
         HelpSection(
             id: "normal-challenges",
-            title: "Normal Challenges",
+            title: "普通挑战",
             filename: "normal-challenges",
             isVisible: { $0.infinityUnlocked }
         ),
         HelpSection(
             id: "autobuyers",
-            title: "Autobuyers",
+            title: "自动购买器",
             filename: "autobuyers",
             isVisible: { $0.infinityUnlocked }
         ),
         HelpSection(
             id: "break-infinity",
-            title: "Break Infinity",
+            title: "打破无限",
             filename: "break-infinity",
             isVisible: { $0.infinityUnlocked }
         ),
         HelpSection(
             id: "infinity-dimensions",
-            title: "Infinity Dimensions",
+            title: "无限维度",
             filename: "infinity-dimensions",
             isVisible: { $0.infinityUnlocked }
         ),
         HelpSection(
             id: "infinity-challenges",
-            title: "Infinity Challenges",
+            title: "无限挑战",
             filename: "infinity-challenges",
             isVisible: { $0.infinityUnlocked }
         ),
         HelpSection(
             id: "replicanti",
-            title: "Replicanti",
+            title: "复制器",
             filename: "replicanti",
             isVisible: { $0.replicantiUnlocked }
         ),
@@ -183,43 +183,43 @@ enum HelpContent {
 
         HelpSection(
             id: "eternity",
-            title: "Eternity",
+            title: "永恒",
             filename: "eternity",
             isVisible: { $0.eternityUnlocked }
         ),
         HelpSection(
             id: "eternity-milestones",
-            title: "Eternity Milestones",
+            title: "永恒里程碑",
             filename: "eternity-milestones",
             isVisible: { $0.eternityUnlocked }
         ),
         HelpSection(
             id: "time-dimensions",
-            title: "Time Dimensions",
+            title: "时间维度",
             filename: "time-dimensions",
             isVisible: { $0.eternityUnlocked }
         ),
         HelpSection(
             id: "time-studies",
-            title: "Time Studies",
+            title: "时间研究",
             filename: "time-studies",
             isVisible: { $0.eternityUnlocked }
         ),
         HelpSection(
             id: "eternity-challenges",
-            title: "Eternity Challenges",
+            title: "永恒挑战",
             filename: "eternity-challenges",
             isVisible: { $0.eternityUnlocked }
         ),
         HelpSection(
             id: "time-dilation",
-            title: "Time Dilation",
+            title: "时间膨胀",
             filename: "time-dilation",
             isVisible: { $0.dilationUnlocked }
         ),
         HelpSection(
             id: "automator",
-            title: "Automator",
+            title: "自动机",
             filename: "automator",
             isVisible: { $0.eternityUnlocked }
         ),
@@ -228,25 +228,25 @@ enum HelpContent {
 
         HelpSection(
             id: "reality",
-            title: "Reality",
+            title: "现实",
             filename: "reality",
             isVisible: { $0.realityUnlocked }
         ),
         HelpSection(
             id: "glyphs",
-            title: "Glyphs",
+            title: "符文",
             filename: "glyphs",
             isVisible: { $0.realityUnlocked }
         ),
         HelpSection(
             id: "perks",
-            title: "Perks",
+            title: "特权",
             filename: "perks",
             isVisible: { $0.realityUnlocked }
         ),
         HelpSection(
             id: "black-hole",
-            title: "Black Hole",
+            title: "黑洞",
             filename: "black-hole",
             isVisible: { $0.realityUnlocked }
         ),
@@ -255,103 +255,103 @@ enum HelpContent {
 
         HelpSection(
             id: "celestials",
-            title: "Celestials",
+            title: "天神",
             filename: "celestials",
             isVisible: { $0.teresaUnlocked }
         ),
         HelpSection(
             id: "teresa",
-            title: "Teresa, Celestial of Reality",
+            title: "特蕾莎，现实天神",
             filename: "teresa",
             isVisible: { $0.teresaUnlocked }
         ),
         HelpSection(
             id: "effarig",
-            title: "Effarig, Celestial of Ancient Relics",
+            title: "鹿颈长，远古遗物天神",
             filename: "effarig",
             isVisible: { $0.effarigUnlocked }
         ),
         HelpSection(
             id: "advanced-glyph-mechanics",
-            title: "Advanced Glyph Mechanics",
+            title: "高级符文机制",
             filename: "advanced-glyph-mechanics",
             isVisible: { $0.effarigUnlocked }
         ),
         HelpSection(
             id: "nameless-ones",
-            title: "The Nameless Ones, Celestial of Time",
+            title: "无名氏，时间天神",
             filename: "nameless-ones",
             isVisible: { $0.effarigEternityUnlocked }
         ),
         HelpSection(
             id: "tesseracts",
-            title: "Tesseracts",
+            title: "超立方体",
             filename: "tesseracts",
             isVisible: { $0.enslavedCompleted }
         ),
         HelpSection(
             id: "v",
-            title: "V, Celestial of Achievements",
+            title: "V，成就天神",
             filename: "v",
             isVisible: { $0.vUnlocked }
         ),
         HelpSection(
             id: "ra",
-            title: "Ra, Celestial of the Forgotten",
+            title: "太阳神，遗忘天神",
             filename: "ra",
             isVisible: { $0.raUnlocked }
         ),
         HelpSection(
             id: "glyph-alchemy-resources",
-            title: "Glyph Alchemy Resources",
+            title: "符文炼金术资源",
             filename: "glyph-alchemy-resources",
             isVisible: { $0.raUnlocked }
         ),
         HelpSection(
             id: "glyph-alchemy-reactions",
-            title: "Glyph Alchemy Reactions",
+            title: "符文炼金术反应",
             filename: "glyph-alchemy-reactions",
             isVisible: { $0.raUnlocked }
         ),
         HelpSection(
             id: "imaginary-machines",
-            title: "Imaginary Machines",
+            title: "虚幻机器",
             filename: "imaginary-machines",
             isVisible: { $0.effarigEternityUnlocked }
         ),
         HelpSection(
             id: "laitela",
-            title: "Lai'tela, Celestial of Dimensions",
+            title: "莱特拉，维度天神",
             filename: "laitela",
             isVisible: { $0.laitelaUnlocked }
         ),
         HelpSection(
             id: "continuum",
-            title: "Continuum",
+            title: "连续统",
             filename: "continuum",
             isVisible: { $0.laitelaUnlocked }
         ),
         HelpSection(
             id: "singularities",
-            title: "Singularities",
+            title: "奇点",
             filename: "singularities",
             isVisible: { $0.laitelaUnlocked }
         ),
         HelpSection(
             id: "pelle",
-            title: "Pelle, Celestial of Antimatter",
+            title: "佩勒，反物质天神",
             filename: "pelle",
             isVisible: { $0.pelleUnlocked }
         ),
         HelpSection(
             id: "pelle-strikes",
-            title: "Pelle Strikes",
+            title: "佩勒打击",
             filename: "pelle-strikes",
             isVisible: { $0.pelleDoomed }
         ),
         HelpSection(
             id: "galaxy-generator",
-            title: "The Galaxy Generator",
+            title: "星系生成器",
             filename: "galaxy-generator",
             isVisible: { $0.pelleDoomed }
         ),

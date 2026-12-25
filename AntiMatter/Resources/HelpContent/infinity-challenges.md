@@ -1,3 +1,3 @@
-Infinity Challenges work like Normal Challenges but have higher end goals and are generally harder. Their rewards aren't autobuyers — they're more unique boosts to your various forms of production. As with Normal Challenges, the rightmost column of Infinity Upgrades is disabled inside an Infinity Challenge.
+无限挑战与普通挑战类似，但终局目标更高，通常也更难。它们的奖励不是自动购买器——而是对你各类产出的更独特的加成。与普通挑战一样，无限升级最右一列在无限挑战内会被禁用。
 
-Unlike Normal Challenges (all unlocked at once), each Infinity Challenge requires you to reach a specific antimatter threshold before you can attempt it. The thresholds are listed under each challenge's tile in the Infinity Challenges subtab.
+与同时全部解锁的普通挑战不同，每个无限挑战都需要你先达到特定的反物质阈值才能尝试。阈值列在无限挑战子标签页中每个挑战格子的下方。

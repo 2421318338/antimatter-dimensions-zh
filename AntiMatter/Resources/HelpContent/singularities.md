@@ -1,17 +1,17 @@
-**Singularities** are a resource you obtain using features within Lai'tela.
+**奇点** 是利用莱特拉内功能获得的资源。
 
-To get a Singularity, you need to reach **200 Dark Energy**. When you do, you can **condense** all your Dark Energy into a Singularity, resetting Dark Energy back to zero. Any extra Dark Energy above the cap is wasted. Note that only Dark Energy is reset — your Dark Matter and Dark Matter Dimensions are unchanged when condensing.
+要获得奇点，你需要达到 **200 暗能量**。达到后，你可以把所有暗能量**凝聚**成一个奇点，将暗能量重置为零。超过上限的额外暗能量会被浪费。注意只有暗能量会重置——凝聚时你的暗物质和暗物质维度不会改变。
 
-Once you reach **10** Singularities, you can freely increase or decrease the Dark Energy requirement to condense by a factor of **10** (with a minimum of **200**). This change scales the Singularities-per-condense by *more than* a factor of **10**, making higher caps worth more if you're willing to wait.
+达到 **10 个奇点**后，你可以将凝聚所需的暗能量要求以 **10** 的倍数自由提高或降低（最低 **200**）。此变化会让每次凝聚获得的奇点数按*超过* **10** 倍缩放，因此如果你愿意等待，更高的上限更有价值。
 
-## Milestones
+## 里程碑
 
-Singularities are used to unlock **Singularity Milestones** — similar to Eternity Milestones. You don't spend Singularities to unlock milestones; you just need the total count.
+奇点用于解锁**奇点里程碑**——类似于永恒里程碑。解锁里程碑不需要花费奇点，只需达到总数。
 
-Milestones come in three types: one-time milestones, milestones repeatable a limited number of times, and milestones repeatable indefinitely.
+里程碑有三种类型：一次性里程碑、可重复有限次的里程碑，以及可无限重复的里程碑。
 
-Independently of the type, each milestone has an icon hinting at what kind of upgrade it gives:
+无论类型如何，每个里程碑都有一个图标，暗示它提供哪类升级：
 
-- **ᛝ** — helps mechanics specific to Lai'tela.
-- A "spread-outward" arrows icon — lets a Lai'tela resource affect the rest of the game.
-- A "pull-inward" arrows icon — improves Lai'tela based on something *outside* of Lai'tela.
+- **ᛝ** — 有助于莱特拉特有的机制。
+- “向外扩散”箭头图标 — 让某种莱特拉资源影响游戏其余部分。
+- “向内收缩”箭头图标 — 根据莱特拉*之外*的某些内容强化莱特拉。

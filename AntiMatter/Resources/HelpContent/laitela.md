@@ -1,19 +1,19 @@
-**Lai'tela** is the sixth Celestial, unlocked by purchasing the appropriate Imaginary Upgrade for **5e16 iM**.
+**莱特拉** 是第六位天神，通过购买对应的 **5e16 iM** 虚幻升级解锁。
 
-Lai'tela introduces a new currency — **Dark Matter** — which provides a multiplier to Continuum's effect based on the highest amount of Dark Matter you've ever had. Dark Matter is produced by **Dark Matter Dimensions**, cascading like every other dimension. Unlike the others, there are only **four** Dark Matter Dimensions. You start with the first one unlocked; the higher ones unlock via Imaginary Upgrades. When you unlock a dimension, you get **1** of it for free; you can't gain more without production from the next tier up.
+莱特拉引入一种新货币——**暗物质**——根据你有史以来拥有的最高暗物质数量，为连续统的效果提供倍率。暗物质由**暗物质维度**生产，像其他所有维度一样逐级传递。与其他维度不同，暗物质维度只有 **四个**。起初只解锁第一个；更高的维度通过虚幻升级解锁。解锁一个维度时，你会免费获得 **1** 个；没有更高一阶的产出就无法获得更多。
 
-Each Dark Matter Dimension, on a tick interval, generates two things: Dark Matter (or the next lower DMD) and another resource — **Dark Energy**. Dark Matter and DMD production per interval equals (Dark Matter multiplier × number of dimensions owned). Dark Energy production is independent of dimension count. Dark Energy is used to produce **Singularities** — see the Singularities entry.
+每个暗物质维度按固定间隔产生两种东西：暗物质（或下一低的暗物质维度）和另一种资源——**暗能量**。每个间隔的暗物质和 DMD 产出等于（暗物质倍率 × 拥有的维度数量）。暗能量产出与维度数量无关。暗能量用于生产**奇点**——见奇点条目。
 
-## Interval upgrades and Ascension
+## 间隔升级与飞升
 
-Dark Matter Dimensions can have their interval upgraded down to a minimum of **10 ms**, at which point further interval upgrades are unavailable. You can choose to **ascend** Dark Matter Dimensions that reach the minimum. Initial ascension multiplies Dark Matter gain by **2e6** and Dark Energy by **5000**, and multiplies the interval by **1200**. The interval can then be upgraded again. Reaching **10 ms** again lets you ascend further.
+暗物质维度的间隔最低可升级到 **10 毫秒**，达到后无法再进行间隔升级。你可以选择**飞升**达到最小间隔的暗物质维度。首次飞升使暗物质收益乘以 **2e6**、暗能量乘以 **5000**，并把间隔乘以 **1200**。之后间隔可以再次升级，再次达到 **10 毫秒** 便可进一步飞升。
 
-## Annihilation
+## 湮灭
 
-An Imaginary Upgrade unlocks a prestige called **Annihilation**. Annihilation resets your Dark Matter and Dark Matter Dimensions, but adds to a permanent multiplier to Dark Matter that applies to all Dark Matter Dimensions. You can Annihilate as many times as you want — the additions to the multiplier stack additively, and there is no need to Annihilate for a greater bonus each time. You need at least **1e60 Dark Matter** to Annihilate.
+一项虚幻升级解锁名为**湮灭**的威望重置。湮灭会重置你的暗物质和暗物质维度，但会为一个作用于所有暗物质维度的永久暗物质倍率增加数值。你可以任意次湮灭——倍率的增加按加算叠加，无需每次为更高加成而湮灭。你需要至少 **1e60 暗物质**才能湮灭。
 
-## Lai'tela's Reality
+## 莱特拉的现实
 
-Lai'tela has a Reality that gives a multiplier to DMD Dark Matter power based on how well you perform. Completing the Reality in under **30 seconds** permanently disables your *highest* available Dark Matter Dimension during further attempts. Disabling all of your dimensions by completing the Reality in under 30 seconds **eight times** also gives a **×8** multiplier to Dark Energy gain.
+莱特拉拥有一个现实，会根据你的表现，为 DMD 的暗物质幂提供倍率。在 **30 秒**内完成该现实，会在此后的尝试中永久禁用你当前*最高*的可用暗物质维度。通过在 30 秒内完成现实**八次**来禁用你所有维度，还会使暗能量收益乘以 **×8**。
 
-Lai'tela will not directly unlock the next Celestial.
+莱特拉不会直接解锁下一位天神。

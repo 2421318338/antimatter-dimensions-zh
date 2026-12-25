@@ -1,37 +1,37 @@
-A **Time Study** is a powerful post-Eternity upgrade, purchased with a new resource called **Time Theorems**. Time Studies can boost almost anything you've seen so far in the game, and a few of them change the way certain formulas work.
+**时间研究** 是永恒后的强大升级，用名为**时间定理**的新资源购买。时间研究几乎可以强化你目前见过的任何内容，其中少数还会改变某些公式的运作方式。
 
-Time Theorems are limited and cost more for each one you buy. They can be purchased with antimatter, IP, or EP — each currency type has its own cost scaling. Time Theorems do *not* reset on Eternity.
+时间定理数量有限，每买一个都更贵。可用反物质、IP 或 EP 购买——每种货币各有自己的费用缩放。时间定理在永恒时*不会*重置。
 
-## Tree layout
+## 研究树布局
 
-Studies are arranged like a tree. You must buy a study's prerequisites before continuing. Only the very top study is available at first; from there you can buy any study directly below one you already own and can afford. There are three exceptions:
+研究以树状排列。继续之前必须先购买某项研究的前置。最初只有最顶端的研究可用；从那里开始，你可以购买任何紧接在你已拥有且买得起的研究下方的研究。有三个例外：
 
-- Where the lines between studies are *colored*, you can only choose one of the three paths at a time.
-- When an Eternity Challenge study is in the way, you need to *complete* all challenges connected to it at least once before you can access the study below. You don't need the EC study itself bought first.
-- Near the bottom, where the paths join, you can only pick one study out of each pair.
+- 研究之间的连线*有颜色*处，同一时间只能选择三条路径之一。
+- 当某个永恒挑战研究挡在路上时，你需要*完成*所有与之相连的挑战至少一次，才能访问它下方的研究。不需要先购买该 EC 研究本身。
+- 靠近底部路径汇合处，每对研究中只能选择一个。
 
-## Long-press to fill
+## 长按填充
 
-Long-press on any study to attempt to buy all prerequisites up to that point. The path-respecting auto-buy will follow your preferences (see **Preferences** below) for split choices; if you don't have a preference set, it stops at any unresolved split. It will also stop if you can't afford all the required Time Theorems.
+长按任意研究可尝试购买到达该点所需的全部前置。遵循路径的自动购买会按你的偏好（见下文**偏好**）处理分支选择；如果未设置偏好，它会在任何未确定的分支处停下。若无法负担全部所需时间定理，也会停下。
 
-## Presets
+## 预设
 
-The six numbered buttons let you save your current set of studies into a slot for quick re-loading later. Tap to load; long-press the menu icon for Save / Load / Edit / Export / Delete. Presets can be renamed — but each name must be unique.
+六个编号按钮可将当前研究组合保存到槽位，便于之后快速加载。点击加载；长按菜单图标可保存 / 加载 / 编辑 / 导出 / 删除。预设可以重命名——但每个名称必须唯一。
 
-## Import Tree / Edit Preset
+## 导入研究树 / 编辑预设
 
-The edit/import sheet shows which studies a preset would buy when loaded, alongside any errors. Split paths can be referred to by the path's *name* — instead of writing `71, 81, 91, 101` you can write `antimatter` to mean the full Antimatter split. Appending `!` to a string containing a valid Eternity Challenge will make the import attempt to enter that EC immediately.
+编辑/导入面板会显示加载预设时将购买哪些研究，以及任何错误。分支路径可用路径*名称*指代——无需写 `71, 81, 91, 101`，可以写 `antimatter` 表示完整的反物质分支。在包含有效永恒挑战的字符串后追加 `!`，导入时会尝试立即进入该 EC。
 
-## Preferences
+## 偏好
 
-The path-preference sheet lets you choose default paths for the three-way splits. The Dimension split allows two paths once you've purchased the relevant Time Study. Preferences are used both by long-press auto-buy and by preset imports.
+路径偏好面板让你为三分支选择默认路径。购买相关时间研究后，维度分支允许两条路径。长按自动购买和预设导入都会使用偏好。
 
-## Respecs
+## 洗点
 
-A respec resets your tree and returns every spent Time Theorem. It only triggers when finishing an Eternity — you cannot respec studies mid-Eternity.
+洗点会重置你的研究树并返还所有已花费的时间定理。它只在完成一次永恒时触发——无法在永恒中途对研究洗点。
 
-## Theorem costs
+## 定理费用
 
-- **Antimatter** — Initially **1e20000**, ×**1e20000** per Theorem.
-- **Infinity Points** — Initially **1**, ×**1e100** per Theorem.
-- **Eternity Points** — Initially **1**, ×**2** per Theorem.
+- **反物质** — 初始 **1e20000**，每个定理 ×**1e20000**。
+- **无限点数** — 初始 **1**，每个定理 ×**1e100**。
+- **永恒点数** — 初始 **1**，每个定理 ×**2**。

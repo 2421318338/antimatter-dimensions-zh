@@ -1,5 +1,5 @@
-Each Achievement has a requirement to unlock. Once unlocked, some Achievements give a reward — requirements and rewards vary widely in both difficulty and benefit.
+每个成就都有解锁条件。解锁后，部分成就还会给予奖励——条件与奖励在难度和收益上差异很大。
 
-In addition to any specific rewards, each Achievement awards a **×1.03** multiplier to all Antimatter Dimensions. Every fully completed row also gives another **×1.25**. The total multiplier from all Achievements is shown above the grid.
+除特定奖励外，每个成就为所有反物质维度提供 **×1.03** 倍率。每完成一整行还会再给予 **×1.25**。所有成就的总倍率显示在网格上方。
 
-Some Achievements appear blurred — these are **Secret Achievements**. They offer no gameplay benefits, just fun. Tap a Secret Achievement to see a hint about how to attain it.
+有些成就显示为模糊——这些是**秘密成就**。它们不提供任何玩法收益，只是趣味。点击秘密成就可以看到如何达成的提示。

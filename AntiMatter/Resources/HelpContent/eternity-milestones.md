@@ -1,7 +1,7 @@
-To make Eternities faster, you unlock buffs as you accumulate more "Eternity". Most milestones either let you start with upgrades you'd otherwise lose, give you new autobuyers for further automation, or unlock passive offline resource gain at a reduced rate.
+为了让永恒更快，随着“永恒”次数累积，你会解锁各种增益。大多数里程碑要么让你在新永恒开始时带上本来会失去的升级，要么提供新的自动购买器以进一步自动化，要么以降低的速率解锁被动离线资源获取。
 
-Milestones that grant upgrades will auto-purchase and max those upgrades at the start of each new Eternity, effectively making them permanent.
+给予升级的里程碑会在每次新永恒开始时自动购买并买满这些升级，实际上使其永久化。
 
-New autobuyers from milestones have toggles next to their manual buttons (e.g. Infinity Dimension autobuyers appear on the Infinity Dimensions tab) in addition to their entries on the Autobuyers tab. Milestones that improve the Dimension Boost, Antimatter Galaxy, and Big Crunch autobuyers update those existing entries on the Autobuyers tab.
+来自里程碑的新自动购买器除了在自动购买器标签页中有条目外，其手动按钮旁还带有开关（例如无限维度自动购买器出现在无限维度标签页）。强化维度提升、反物质星系和大坍缩自动购买器的里程碑会更新自动购买器标签页中的现有条目。
 
-The passive-generation milestones only work *offline* by design and may need specific autobuyer settings to function properly. The milestone description on the Eternity Milestones tab lists the required setup.
+被动产出类里程碑在设计上*仅*在离线时生效，并且可能需要特定的自动购买器设置才能正常工作。永恒里程碑标签页中的里程碑描述会列出所需配置。

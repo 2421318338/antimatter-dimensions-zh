@@ -1,28 +1,28 @@
-**The Nameless Ones** are the third Celestial, unlocked by completing Effarig's **Eternity**.
+**无名氏** 是第三位天神，通过完成鹿颈长的**永恒**层解锁。
 
-When you unlock them, you immediately gain access to two new time-related mechanics. You can store **game time** by charging your Black Hole, and you can store **real time** by intentionally halting your production. Stored game time is also used as a currency for purchasing unlocks from The Nameless Ones.
+解锁他们后，你会立即获得两种新的时间相关机制。你可以通过给黑洞充能来储存**游戏时间**，也可以通过故意停止产出来储存**现实时间**。储存的游戏时间也用作向无名氏购买解锁内容的货币。
 
-## Charging your Black Hole
+## 给黑洞充能
 
-Charging your Black Hole gives you stored game time at the expense of setting your game speed to **1**. The game effectively uses its increased game speed to store game time. The main use is to *discharge* — spend your stored game time to skip forward in time by that duration. Discharging is *not* subject to any modifiers to game speed at the time of use, only when the time is stored.
+给黑洞充能会以把游戏速度设为 **1** 为代价，获得储存的游戏时间。游戏实际上是利用其提高后的游戏速度来储存游戏时间。主要用途是*释放*——花费储存的游戏时间，向前跳过相应时长。释放不受使用当时的任何游戏速度修正影响，只受储存时的修正影响。
 
-## Storing real time
+## 储存现实时间
 
-Storing real time completely stops all production, effectively pausing your game. For every real-time second that passes, you gain stored real time (with an efficiency factor).
+储存现实时间会完全停止所有产出，实际上暂停了游戏。每经过一秒现实时间，你就获得储存的现实时间（带效率系数）。
 
-You can use stored real time to **amplify** a Reality on the Glyphs tab. When you complete the Reality, all your stored real time is used at once to repeat that exact Reality over and over — giving you all the rewards you would have gained from each repetition.
+你可以用储存的现实时间在符文标签页**增幅**一次现实。完成该现实时，你储存的全部现实时间会一次性用完，反复重复那一次现实——给予你每次重复本应获得的全部奖励。
 
-Example: with **50 minutes** stored, amplifying a Reality that lasted **10 minutes** and gave **1e30 RM** + **1e12 Relic Shards** will produce **5e30 RM**, **5e12 Relic Shards**, **5 Glyphs** (subject to your filter settings), and **5 Perk Points**.
+例如：储存了 **50 分钟**，增幅一次持续 **10 分钟**、给予 **1e30 RM** + **1e12 遗物碎片** 的现实，将产生 **5e30 RM**、**5e12 遗物碎片**、**5 个符文**（受你的筛选设置影响）和 **5 特权点**。
 
-If your Reality lasted less than **1 second**, the amplification factor is capped by the seconds stored. Example: with **1000 seconds** stored amplifying a Reality lasting **0.2 seconds**, you'll use **200 seconds** to simulate **1000** Realities.
+如果你的现实持续不足 **1 秒**，增幅倍数会被已储存的秒数限制。例如：储存了 **1000 秒**，增幅一次持续 **0.2 秒** 的现实，你会用掉 **200 秒**来模拟 **1000** 次现实。
 
-You can toggle a setting that automatically stores offline time as stored real time.
+你可以开启一个设置，自动将离线时间储存为储存的现实时间。
 
-## Unlocks
+## 解锁
 
-- **First unlock** — costs **1e35 years** of stored game time. Increases the softcap to Tickspeed Upgrades gained from Time Dimensions by **100,000**.
-- **Second unlock** — costs **1e40 years**. Lets you finally unlock The Nameless Ones' Reality.
+- **第一个解锁** — 花费 **1e35 年** 储存的游戏时间。将通过时间维度获得的计数频率升级软上限提高 **100,000**。
+- **第二个解锁** — 花费 **1e40 年**。让你最终解锁无名氏的现实。
 
-Completing The Nameless Ones' Reality unlocks **Tesseracts** — see the Tesseracts entry.
+完成无名氏的现实会解锁**超立方体**——见超立方体条目。
 
-The Nameless Ones will not directly unlock the next Celestial.
+无名氏不会直接解锁下一位天神。

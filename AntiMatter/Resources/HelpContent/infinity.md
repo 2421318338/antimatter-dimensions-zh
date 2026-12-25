@@ -1,7 +1,7 @@
-Once your antimatter passes 2^1024 (around **1.8e308**) — sometimes called "Infinity" — the world can no longer contain it, and you're forced into a **Big Crunch**. This resets your antimatter, Antimatter Dimensions, Dimension Boosts, and Antimatter Galaxies. The act of crunching is also called "Infinitying".
+当你的反物质超过 2^1024（约 **1.8e308**）——有时被称为“无限”——世界便无法再容纳它，你会被迫进行一次 **大坍缩**。这会重置你的反物质、反物质维度、维度提升和反物质星系。进行大坍缩也被称为“无限化”。
 
-You'll eventually be able to pass **1.8e308**, but until then any larger value displays as **Infinity**.
+你最终将能够越过 **1.8e308**，但在此之前，任何更大的数值都会显示为 **无限**。
 
-Each Infinity gives one **Infinity Point** (IP), spendable on upgrades in the new Infinity tab — purchased top to bottom. You also gain one "Infinity", which is effectively your crunch counter.
+每次无限获得一个 **无限点数**（IP），可用于在新增的无限标签页中从上到下购买升级。你还会获得一个“无限”，它实际上就是你的大坍缩计数器。
 
-The "Multiply Infinity Points from all sources by 2" upgrade can be bought multiple times, but each purchase costs **10×** more IP than the last. You must complete the Achievement "No DLC required" before you can start buying this upgrade.
+“来自所有来源的无限点数乘以 2”这一升级可以多次购买，但每次购买的花费都比上一次多 **10 倍** IP。你必须先完成成就“无需 DLC”才能开始购买此升级。

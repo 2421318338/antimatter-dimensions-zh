@@ -1,23 +1,23 @@
-When you reach **1e4000 EP** and have completed the first **13** rows of Achievements, you'll be able to purchase the Time Study that unlocks **Reality**. Unlocking it opens a new tab where you can find the button to make a new Reality.
+当你达到 **1e4000 EP** 并完成前 **13** 行成就后，就可以购买解锁 **现实** 的时间研究。解锁后会打开一个新标签页，其中有开始新现实的按钮。
 
-Starting a new Reality resets almost the entire game up to this point, but in exchange grants you a new currency — **Reality Machines** (RM) — plus a Glyph and a Perk Point.
+开始新现实会重置此前几乎整个游戏，但作为交换，你会获得一种新货币——**现实机器**（RM）——外加一个符文和一个特权点。
 
-Unlike previous resets, you also lose the first **13** rows of Achievements (all pre-Reality Achievements and their rewards). You still keep all values under the **General** section of Statistics and all your best challenge times.
+与先前的重置不同，你还会失去前 **13** 行成就（所有现实前的成就及其奖励）。你仍会保留统计中 **通用** 部分的所有数值以及所有最佳挑战用时。
 
-After your first Reality, the Glyphs tab gives you a button to restart the current Reality without changing the upcoming Glyph choices. **This restart does not award any rewards — even if you'd otherwise be able to complete the Reality.**
+第一次现实之后，符文标签页会给你一个按钮，可以在不改变即将获得的符文选项的情况下重新开始当前现实。**此重开不给予任何奖励——即使你本来能够完成该现实。**
 
-You need to redo each Achievement's requirements to re-earn the reward. You also passively unlock the next incomplete Achievement every **30 minutes** without any effort, even if you don't meet the requirement. This automatic completion can be disabled, in which case the timer counts down to zero and pauses, immediately completing another Achievement when unpaused. The timer continues to progress at the same rate while offline.
+你需要重新满足每个成就的条件才能再次获得其奖励。此外，每 **30 分钟** 你会被动解锁下一个未完成的成就，无需努力，即使你不满足条件。此自动完成可以关闭；关闭后计时器归零即暂停，重新开启时会立即完成另一个成就。计时器在离线期间以相同速率继续推进。
 
-## Resources
+## 资源
 
-- **Reality Machines** are spent on different upgrades throughout the Reality tab and are your primary currency from this point on.
-- **Glyphs** are equippable items you must place in slots to use their boosts.
-- **Perk Points** are spent in the Perks subtab.
+- **现实机器** 用于现实标签页中的各种升级，是从此往后的主要货币。
+- **符文** 是必须放入槽位才能使用其加成的可装备物品。
+- **特权点** 在特权子标签页中花费。
 
-## Scaling
+## 缩放
 
-RM scales purely off EP. The Reality button tells you how much EP you need for the next RM. The first **10** RM scale linearly in the exponent between **1e4000 EP** and **1e16000/3 EP**; past that, **RM = 1000^(log₁₀(EP) / 4000 − 1)**, which exceeds linear gain above the threshold.
+RM 完全按 EP 缩放。现实按钮会告诉你下一个 RM 需要多少 EP。前 **10** 个 RM 的指数在 **1e4000 EP** 与 **1e16000/3 EP** 之间线性缩放；超过后，**RM = 1000^(log₁₀(EP) / 4000 − 1)**，在阈值之上会超过线性增长。
 
-Glyph level scales off a combination of EP, Replicanti, and Dilated Time, with a minimum of **1**. Glyph type, effects, and rarity are randomised.
+符文等级由 EP、复制器和膨胀时间的组合缩放，最低为 **1**。符文类型、效果和稀有度都是随机的。
 
-You always gain **1 Perk Point** per Reality.
+每次现实你总是获得 **1 点特权点**。

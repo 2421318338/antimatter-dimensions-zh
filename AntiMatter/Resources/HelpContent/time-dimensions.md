@@ -1,7 +1,7 @@
-After your first Eternity, you unlock **Time Dimensions**. You buy them with Eternity Points; they produce **Time Shards**, which provide additional Tickspeed Upgrades. These bonus Tickspeed Upgrades don't increase in cost. Time Dimensions, Time Shards, and the Tickspeed Upgrades they grant are kept across Infinities — but reset every Eternity.
+第一次永恒后，你会解锁 **时间维度**。它们用永恒点数购买，生产 **时间碎片**，时间碎片提供额外的计数频率升级。这些奖励计数频率升级的费用不会上涨。时间维度、时间碎片及它们给予的计数频率升级会在无限之间保留——但每次永恒都会重置。
 
-Like the other dimensions, the 2nd Time Dimension produces the 1st, and so on. Like Infinity Dimensions, the *produced* amount resets to whatever you've purchased after each Eternity, but the multipliers from purchases stay.
+与其他维度一样，第 2 时间维度生产第 1 时间维度，依此类推。与无限维度一样，每次永恒后*产出*数量会重置为你已购买的数量，但购买带来的倍率会保留。
 
-Each purchase increases the multiplier of that specific Time Dimension by **×4**. The cost multiplier between upgrades has a base value, but is increased by **×1.5** at certain EP thresholds and by **×2.2** (of the base) at a higher threshold. These increases apply retroactively, so the cost jumps when you reach those thresholds. They apply only to the first four dimensions. Beyond a third threshold, each purchase counts as four purchases for the purpose of cost increases, making prices climb much faster.
+每次购买使该时间维度的倍率乘以 **×4**。升级之间的费用倍率有一个基础值，但在特定的 EP 阈值会乘以 **×1.5**，在更高的阈值会乘以 **×2.2**（基于基础值）。这些提升会追溯生效，因此达到这些阈值时费用会突然跳涨。它们只作用于前四个维度。超过第三个阈值后，每次购买在计算费用增长时按四次购买计，价格攀升会快得多。
 
-Time Shards unlock further Tickspeed Upgrades by passing per-step thresholds. Each next step costs **33%** more Time Shards than the last, or **25%** with the relevant Time Study. After **300,000** free Tickspeed Upgrades, the multiplier between each successive free upgrade gradually grows — roughly **×1.35** more per **50,000** upgrades.
+时间碎片通过跨越每一级的阈值来解锁更多计数频率升级。每一级比上一级多花费 **33%** 的时间碎片，拥有相关时间研究时为 **25%**。在 **300,000** 次免费计数频率升级之后，每两个相邻免费升级之间的倍率会逐渐增大——每 **50,000** 次升级大约再乘以 **×1.35**。

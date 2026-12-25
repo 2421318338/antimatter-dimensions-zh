@@ -1,9 +1,9 @@
-Eternity Challenges are unlocked by the Time Study Tree. Each requires a certain amount of Time Theorems plus a secondary requirement you must meet to unlock the challenge in the first place.
+永恒挑战通过时间研究树解锁。每个挑战都需要一定数量的时间定理，外加一项你必须满足才能解锁该挑战的次要条件。
 
-When you enter an Eternity Challenge, your goal becomes reaching a target IP. After completing the challenge, you do not need to have the EC's *Time Study* unlocked for the reward to apply. The rewards are similar to Time Studies but often stronger and permanent — you don't spend Time Theorems to keep the effect.
+进入永恒挑战后，你的目标变为达到目标 IP。完成挑战后，奖励生效不需要该 EC 的*时间研究*仍处于解锁状态。奖励与时间研究类似，但通常更强且永久——你无需花费时间定理来保留效果。
 
-You can only have one Eternity Challenge unlocked at a time.
+同一时间只能解锁一个永恒挑战。
 
-Each EC can be completed up to **five** times. After each completion, the reward grows stronger but the goal for the next completion also rises. The secondary unlock requirement increases each time too. The Time Theorem cost does not increase.
+每个 EC 最多可完成 **五次**。每次完成后，奖励会增强，但下一次完成的目标也会提高。次要解锁条件每次也会提高。时间定理的费用不会增加。
 
-Completing an EC's secondary requirement *removes* it as a study requirement until you next complete that EC — so you only need to satisfy the secondary requirement *once*. You can therefore unlock an EC with one set of studies and then respec into a different set to actually beat it. **EC11 and EC12 are exceptions**: their Dimension path restrictions remain even after a respec.
+完成某 EC 的次要条件会*消除*它作为研究前提的要求，直到你下一次完成该 EC——所以你只需满足次要条件*一次*。因此你可以用一套研究解锁一个 EC，然后洗点换成另一套来实际击败它。**EC11 与 EC12 是例外**：它们对维度路径的限制在洗点后依然保留。

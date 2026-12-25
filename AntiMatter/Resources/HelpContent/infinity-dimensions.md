@@ -1,17 +1,17 @@
-## Unlocking Infinity Dimensions
+## 解锁无限维度
 
-Infinity Dimensions unlock by reaching certain antimatter thresholds.
+无限维度通过达到特定的反物质阈值来解锁。
 
-## Purchasing
+## 购买
 
-Infinity Dimensions are only purchasable in sets of **10** and cost Infinity Points. Each set gives a permanent multiplier — similar to Antimatter Dimensions — but the size of the multiplier depends on which Infinity Dimension you're buying.
+无限维度只能按 **10** 个一组购买，花费无限点数。每组提供永久倍率——与反物质维度类似——但倍率的大小取决于你购买的是哪个无限维度。
 
-## Production
+## 产出
 
-Each Infinity Dimension produces the next lower one, just like Antimatter Dimensions.
+每个无限维度都生产其下一阶，与反物质维度一样。
 
-Every crunch, the *produced* amount of each Infinity Dimension is reset to whatever you've purchased. While the production doesn't carry between crunches, the multipliers you bought do.
+每次大坍缩时，每个无限维度的*产出*数量会被重置为你已购买的数量。产出不会在坍缩之间保留，但你购买的倍率会保留。
 
-## Notable details
+## 值得注意的细节
 
-Instead of producing antimatter, the **1st Infinity Dimension** produces a separate resource called **Infinity Power**, which is applied to all Antimatter Dimensions as `power^7`. Infinity Dimensions themselves are *not* affected by Tickspeed Upgrades.
+**第 1 无限维度** 不生产反物质，而是生产一种名为 **无限能量** 的独立资源，它以 `power^7` 作用于所有反物质维度。无限维度本身*不*受计数频率升级影响。

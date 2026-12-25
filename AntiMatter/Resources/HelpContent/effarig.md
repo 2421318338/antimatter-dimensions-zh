@@ -1,11 +1,11 @@
-**Effarig** is the second Celestial you encounter. They unlock by pouring at least **1e24 RM** into Teresa's container.
+**鹿颈长** 是你遇到的第二位天神。通过在特蕾莎的容器中倒入至少 **1e24 RM** 解锁。
 
-Effarig introduces a currency called **Relic Shards**, gained by using different *kinds* of Glyph effects during a Reality. The number of distinct effects active during the Reality strongly affects Relic Shard gain; EP also affects it to a much lesser degree. Relic Shards are the currency for Effarig's unlocks, and you'll gain them from every Reality from now on.
+鹿颈长引入了一种名为**遗物碎片**的货币，通过在一次现实中使用不同*种类*的符文效果获得。现实中激活的不同效果数量对遗物碎片收益影响很大；EP 也有较小程度的影响。遗物碎片是鹿颈长解锁内容的货币，从此以后每次现实都会获得。
 
-Using Relic Shards, you can purchase multiple upgrades (see **Advanced Glyph Mechanics**) that improve your Glyphs and let you filter them by effect and rarity for fully-automated Realities.
+使用遗物碎片，你可以购买多项升级（见**高级符文机制**）来强化符文，并按效果和稀有度筛选，实现全自动现实。
 
-## Effarig's Reality
+## 鹿颈长的现实
 
-Effarig's final unlock is their own Reality at **1e20 Relic Shards**. Their Reality is divided into three layers — **Infinity**, **Eternity**, and **Reality**. You must complete each layer before getting access to the next. Completing Effarig's **Eternity** unlocks the next Celestial.
+鹿颈长的最终解锁是在 **1e20 遗物碎片** 时开放他们自己的现实。他们的现实分为三层——**无限**、**永恒**和**现实**。你必须完成每一层才能进入下一层。完成鹿颈长的**永恒**层会解锁下一位天神。
 
-Completing Effarig's Reality unlocks a new Glyph type — **Effarig Glyphs**. They have **7** possible effects, viewable in the Glyph filter settings. You can only have one Effarig Glyph equipped at a time. Without further unlocks, Effarig Glyphs can have at most **4** effects, and the **RM multiplier** and **Glyph instability** effects cannot appear on the same Glyph. Reaching Effarig level **10** within Ra removes both of these restrictions.
+完成鹿颈长的现实会解锁一种新符文类型——**鹿颈长符文**。它有 **7** 种可能效果，可在符文筛选设置中查看。同一时间只能装备一个鹿颈长符文。在进一步解锁之前，鹿颈长符文最多只能有 **4** 个效果，且 **RM 倍率**与**符文不稳定性**效果不能出现在同一个符文上。在太阳神内达到鹿颈长等级 **10** 会移除这两项限制。

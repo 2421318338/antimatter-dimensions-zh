@@ -1,9 +1,9 @@
-**Teresa** is the first Celestial, unlocked by Achievement 147 — which requires obtaining all Reality Upgrades.
+**特蕾莎** 是第一位天神，通过成就 147 解锁——该成就需要获得所有现实升级。
 
-On Teresa's tab there's a bar with a **Pour RM** button above it. This places your Reality Machines into Teresa's container for a Reality Machine multiplier. **RM poured into the container cannot be retrieved.** When you reach **1e14 RM** inside the container, you unlock **Teresa's Reality**.
+特蕾莎的标签页上有一个进度条，上方有 **倒入 RM** 按钮。这会把你的现实机器放入特蕾莎的容器中，以换取现实机器倍率。**倒入容器的 RM 无法取回。** 当容器内达到 **1e14 RM** 时，解锁 **特蕾莎的现实**。
 
-Completing Teresa's Reality multiplies your Glyph Sacrifice based on the antimatter you gained during the run.
+完成特蕾莎的现实会根据本次运行中获得的反物质，乘以你的符文献祭效果。
 
-Completing Teresa's Reality is only the first step — you need to keep pouring RM to progress further. Once you reach **1e24 RM** in the container, you unlock the next Celestial.
+完成特蕾莎的现实只是第一步——你需要继续倒入 RM 才能进一步推进。当容器内达到 **1e24 RM** 时，解锁下一位天神。
 
-Teresa's Reality can be entered again after completing it. The reward gets stronger if you reach a higher antimatter total on a repeat run.
+特蕾莎的现实在完成后可以再次进入。若重复运行中达到更高的反物质总量，奖励会更强。

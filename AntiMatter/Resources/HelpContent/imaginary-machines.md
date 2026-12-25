@@ -1,10 +1,10 @@
-Once you're able to gain at least **1e160 Reality Machines** in a single Reality, you unlock a new resource — **Imaginary Machines** (iM). RM also becomes hard-capped at **1e160**: you can no longer gain any more past that limit.
+一旦你能在单次现实中获得至少 **1e160 现实机器**，就会解锁一种新资源——**虚幻机器**（iM）。RM 也会被硬性限制在 **1e160**：超过该上限后无法再获得更多。
 
-Unlocking iM opens the **Imaginary Upgrades** tab. Each upgrade has a condition you must fulfill to unlock plus an iM cost to actually purchase. The first two rows of upgrades can be repeatedly bought. The other three rows are one-time upgrades.
+解锁 iM 会开启 **虚幻升级** 标签页。每项升级都有一个必须满足的解锁条件，以及实际购买所需的 iM 费用。前两行升级可以重复购买，其余三行是一次性升级。
 
-## Two iM values
+## 两个 iM 数值
 
-- **iM Cap** — the maximum amount of iM you can ever have, based on the highest RM amount you *could* have gotten if there were no RM cap. This updates continuously, so it immediately increases if you ever surpass your previous highest uncapped RM.
-- **Current iM** — passively rises toward your iM cap, slowing down exponentially as it approaches the cap. By default, the *gap* between your current iM and your cap halves every minute. This growth rate is unaffected by any modifiers to game speed.
+- **iM 上限** — 你最多能拥有的 iM 数量，基于若没有 RM 上限时你*本可*获得的最高 RM 数量。它会持续更新，因此一旦你超越此前未封顶的最高 RM，它就会立即提高。
+- **当前 iM** — 被动向你的 iM 上限增长，接近上限时增速指数级放缓。默认情况下，当前 iM 与上限之间的*差距*每分钟减半。此增长率不受任何游戏速度修正影响。
 
-Imaginary Upgrades will eventually unlock the final two Celestials.
+虚幻升级最终会解锁最后两位天神。

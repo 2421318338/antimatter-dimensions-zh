@@ -1,15 +1,15 @@
-**Pelle** is unlocked by purchasing the last Imaginary Upgrade. Pelle's tab contains a button to **Doom your Reality**. To Doom your Reality, you must have completed all **17** rows of Achievements available to you, plus attained **25,000** of each Alchemy Resource.
+**佩勒** 通过购买最后一个虚幻升级解锁。佩勒的标签页中有一个**毁灭你的现实**按钮。要毁灭你的现实，你必须完成所有 **17** 行可用的成就，并且每种炼金术资源都达到 **25,000**。
 
-Dooming starts a new **Doomed Reality**, resetting almost the entire game up to Reality — and giving you no rewards from your current Reality's progress.
+毁灭会开启一个新的**末日现实**，重置现实之前几乎整个游戏——并且不会给予你当前现实进度带来的任何奖励。
 
-When you enter the Doomed Reality, you keep all values under the **General** and **Reality** sections of the Statistics tab, plus all your best Challenge times. Inside Doomed Realities, many upgrades, Time Studies, Challenge rewards, Celestial rewards, Perks, and other mechanics are disabled or grant no reward. View the **Show effects in Doomed Reality** sheet on the Pelle tab for the full list.
+进入末日现实时，你会保留统计标签页**通用**和**现实**部分下的所有数值，以及所有最佳挑战用时。在末日现实中，许多升级、时间研究、挑战奖励、天神奖励、特权及其他机制被禁用或不给奖励。在佩勒标签页的**显示末日现实效果**面板中可查看完整列表。
 
-## Remnants and Reality Shards
+## 残余与现实碎片
 
-**Remnants** are a new currency gained on **Armageddon** resets. Remnant gain is based on your best ever antimatter, IP, and EP across all Doomed Realities. Remnants produce **Reality Shards**, which can be spent on **Pelle Upgrades**.
+**残余**是在**末日决战**重置时获得的新货币。残余收益基于你在所有末日现实中有史以来最多的反物质、IP 和 EP。残余产生**现实碎片**，可用于购买**佩勒升级**。
 
-## Pelle Upgrades
+## 佩勒升级
 
-Pelle Upgrades fall into two categories. The five upgrades in the **first row** are repeatedly buyable but eventually cap out. They boost different aspects of the game, easing progression within Doomed Realities.
+佩勒升级分为两类。**第一行**的五个升级可重复购买，但最终有上限。它们强化游戏的不同方面，让末日现实中的推进更轻松。
 
-The upgrades in the lower rows offer automation and quality-of-life improvements. Things unlocked from these upgrades **cannot be unlocked by their usual methods** — for instance, no Normal Challenges grant autobuyers in a Doomed Reality, because the autobuyers are gated behind Pelle Upgrades instead. You can toggle a button above the upgrades panel to show or hide bought upgrades.
+下面几行的升级提供自动化和便利性改进。通过这些升级解锁的东西**无法用通常方式解锁**——例如，在末日现实中普通挑战不再给予自动购买器，因为自动购买器改为由佩勒升级解锁。你可以用升级面板上方的按钮显示或隐藏已购买的升级。

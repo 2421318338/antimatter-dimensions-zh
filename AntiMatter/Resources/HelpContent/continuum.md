@@ -1,5 +1,5 @@
-When you unlock Lai'tela, your Antimatter Dimensions and Tickspeed Upgrades switch to a new mode of production called **Continuum**. Continuum gives the same effect as before but allows for fractional purchases — partial Dimension or Tickspeed Upgrades. These fractional purchases are given for free without spending antimatter, and provide a proportional share of their multiplier.
+解锁莱特拉后，你的反物质维度和计数频率升级会切换到一种名为 **连续统** 的新生产模式。连续统提供与之前相同的效果，但允许小数购买——部分维度或计数频率升级。这些小数购买无需花费反物质即可免费获得，并按比例提供其倍率份额。
 
-The purchase buttons for Antimatter Dimensions and Tickspeed Upgrades change to display the number of upgrades you would buy if Continuum were off, and the purchase count scales smoothly with antimatter. Example: with **2e7** antimatter, you'll get a Continuum value of about **5.3** for tickspeed (initial cost **1000**, ×**10** per upgrade) since you can buy it **5** times and are about **30%** of the way to the next. Tickspeed Continuum then gives a boost equal to **(upgrade multiplier)^5.3**.
+反物质维度和计数频率升级的购买按钮会改为显示若关闭连续统时你本可购买的数量，购买数量会随反物质平滑缩放。例如：拥有 **2e7** 反物质时，计数频率的连续统值约为 **5.3**（初始费用 **1000**，每次 ×**10**），因为你可以购买 **5** 次，且距下一次约 **30%**。计数频率连续统于是提供相当于 **(升级倍率)^5.3** 的加成。
 
-Some upgrades multiply Continuum value directly, which boosts production without affecting cost scaling. These upgrades **will not function if Continuum is disabled** on the Autobuyers page — disabling Continuum can result in a loss of production. Continuum makes the Antimatter Dimension and Tickspeed autobuyers obsolete, so all their related autobuyer settings are hidden on the Autobuyers tab while Continuum is active.
+某些升级会直接乘以连续统值，从而在不影响费用缩放的情况下提升产出。如果在自动购买器页面**关闭连续统**，这些升级将不会生效——关闭连续统可能导致产出损失。连续统使反物质维度和计数频率自动购买器过时，因此连续统启用期间，自动购买器标签页中所有相关的自动购买器设置都会被隐藏。

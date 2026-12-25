@@ -1,39 +1,39 @@
-The **Black Hole** speeds up the game on a periodic cycle. The game runs at normal speed for some duration, then has a burst of extremely fast play for a short period, then returns to normal — repeating.
+**黑洞** 按周期加速游戏。游戏先以正常速度运行一段时间，然后短时间爆发极快的游玩速度，再恢复正常——如此循环。
 
-Black Hole speedups are much stronger than tickspeed because they affect *everything equally*, including things only partly affected by tickspeed (Infinity / Time Dimensions), things normally unaffected (DT/TT generation), and time-spent effects (idle path IP/EP multipliers).
+黑洞的加速比计数频率强得多，因为它*一视同仁地*影响一切，包括只部分受计数频率影响的内容（无限 / 时间维度）、通常不受影响的内容（DT/TT 生成），以及基于已用时间的效果（怠惰路径的 IP/EP 倍率）。
 
-While most features are sped up, some specifically refer to **real time** rather than **game time** — for example the Perks that auto-complete Eternity Challenges over time. Anywhere it doesn't specify, assume **game time**. Note that this also matters for things where you'd *prefer* lower time spent (e.g. the Reality Upgrade "Replicative Rapidity").
+虽然大多数特性都被加速，但有些特指**现实时间**而非**游戏时间**——例如会随时间自动完成永恒挑战的特权。凡未注明处，均按**游戏时间**理解。注意，这对你*希望*用时更短的东西也很重要（例如现实升级“复制迅捷”）。
 
-## Upgrades
+## 升级
 
-Black Hole upgrades cost **Reality Machines**. There are three per Black Hole:
+黑洞升级花费**现实机器**。每个黑洞有三项：
 
-- **Interval** — how long the Black Hole stays inactive between bursts. **−20%** per upgrade.
-- **Power** — how much faster the game runs during a burst. **+35%** per upgrade.
-- **Duration** — how long each burst lasts. **+30%** per upgrade.
+- **间隔** — 爆发之间黑洞保持非激活的时长。每次升级 **−20%**。
+- **强度** — 爆发期间游戏加速多少。每次升级 **+35%**。
+- **持续时间** — 每次爆发持续多久。每次升级 **+30%**。
 
-## Second Black Hole
+## 第二个黑洞
 
-**100 days** of *game time* after unlocking the first Black Hole, you can buy a Reality Upgrade for a second Black Hole. The timer on Black Hole 2 only advances while Black Hole 1 is active. For example: BH1 has a 4-minute duration and BH2 has an 8-minute interval — BH2 only activates every two cycles of BH1, no matter how short BH1's interval is. The header readout already factors this in; the Black Hole tab also shows how much BH1-active time is needed for BH2 to activate.
+解锁第一个黑洞后经过 **100 天** *游戏时间*，你可以购买一个现实升级来获得第二个黑洞。黑洞 2 的计时器只在黑洞 1 激活时推进。例如：BH1 持续 4 分钟，BH2 间隔 8 分钟——无论 BH1 的间隔多短，BH2 每两个 BH1 周期才激活一次。顶栏读数已经考虑这一点；黑洞标签页也会显示 BH2 激活需要多少 BH1 激活时间。
 
-## Permanence
+## 永久激活
 
-When a Black Hole is active for at least **99.99%** of the time, it becomes permanently active. Tracked separately per Black Hole.
+当黑洞至少有 **99.99%** 的时间处于激活状态时，它会变为永久激活。每个黑洞分别追踪。
 
-## Offline behaviour
+## 离线行为
 
-Black Hole cycles continue normally while offline, and their speed boosts apply fully as if the game were running. Offline simulation uses different tick lengths for inactive vs active periods to reduce inaccuracy during bursts. See **Offline Progress** for more.
+离线时黑洞周期照常继续，其加速完全生效，如同游戏在运行。离线模拟对非激活与激活时段使用不同的刻长，以减少爆发期间的不准确。详见**离线进度**。
 
-## Pause / Unpause
+## 暂停 / 继续
 
-Black Holes can be paused, halting their interval/duration cycle. Unpausing takes **5 real-time seconds** to reach max speed (the acceleration time still advances the cycle, so pausing ultimately loses some boosted time). Both Black Holes pause/unpause together. The Black Hole tab has a toggle to automatically pause them **5 real-time seconds** before activation.
+黑洞可以暂停，中止其间隔/持续时间周期。继续需要 **5 秒现实时间** 达到最大速度（加速期间周期仍在推进，因此暂停最终会损失一些加速时间）。两个黑洞一起暂停/继续。黑洞标签页有一个开关，可在激活前 **5 秒现实时间** 自动暂停。
 
-## Upgrade costs
+## 升级费用
 
-- **Interval** — Base **15 RM**, ×**3.5** per upgrade.
-- **Power** — Base **20 RM**, ×**2** per upgrade.
-- **Duration** — Base **10 RM**, ×**4** per upgrade.
+- **间隔** — 基础 **15 RM**，每次升级 ×**3.5**。
+- **强度** — 基础 **20 RM**，每次升级 ×**2**。
+- **持续时间** — 基础 **10 RM**，每次升级 ×**4**。
 
-Above **1e30 RM** the cost multiplier between purchases increases by an additive **+0.2** per upgrade. Above **1.8e308 RM**, a new scaling takes over: upgrades behave as if their initial cost were **1e310** and the multiplier grows from **×1e6** to **×1e7** to **×10** between successive purchases.
+超过 **1e30 RM** 后，每次购买之间的费用倍率每次升级加算 **+0.2**。超过 **1.8e308 RM** 后，启用新的缩放：升级的初始费用视为 **1e310**，倍率在连续购买之间从 **×1e6** 增至 **×1e7** 再增至 **×10**。
 
-**Black Hole 2:** all upgrades have an initial cost **×1000** higher than Black Hole 1, with the same cost multipliers.
+**黑洞 2：** 所有升级的初始费用比黑洞 1 高 **×1000**，费用倍率相同。

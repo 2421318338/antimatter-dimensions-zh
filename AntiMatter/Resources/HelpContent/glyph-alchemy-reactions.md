@@ -1,15 +1,15 @@
-Alchemy Resources can be combined together in certain reactions to create new **compound resources**, unlocked at higher Effarig levels. Reactions run once per Reality and are unaffected by real-time amplification.
+炼金术资源可以在特定反应中组合，生成新的**复合资源**，在更高的鹿颈长等级解锁。反应每次现实运行一次，不受实时增幅影响。
 
-Reactions have higher yields and run faster when your reagent amounts are higher. The cap on a compound resource is equal to the lowest cap among its reagents. For a reaction to occur, the current amount of every reagent must be greater than the current amount of the produced compound.
+试剂数量越高，反应产率越高、运行越快。复合资源的上限等于其各试剂中最低的上限。反应的发生要求每种试剂的当前数量都大于所生成复合物的当前数量。
 
-## How speed scales
+## 速度如何缩放
 
-Reaction speed is proportional to the amount of *usable* reagents — but only the reagent amounts *above* the current product amount count.
+反应速度与*可用*试剂的量成正比——但只有*高于*当前产物数量的那部分试剂计入。
 
-- With **10,000** of all reagents and **7500** of the product, only **2500** of the reagents are eligible — that's what determines the reaction speed.
-- With **0** of the product, *all* reagent is eligible and the reaction runs **×4** faster.
-- With **10,000** of the product, no reagent can be used and the reaction does not run at all.
+- 所有试剂均为 **10,000**、产物为 **7500** 时，只有 **2500** 的试剂可用——反应速度就由它决定。
+- 产物为 **0** 时，*全部*试剂都可用，反应运行快 **×4**。
+- 产物为 **10,000** 时，没有试剂可用，反应完全不会运行。
 
-## Activating reactions
+## 激活反应
 
-Tap the circle for a reaction's product to toggle activation. When a reaction is running, you'll see moving lines from the reagents to the product. If a connection is drawn as a *solid* line, that reagent's current amount is too low (relative to the product's amount) for the reaction to proceed.
+点击某个反应产物的圆圈可切换是否激活。反应运行时，你会看到从试剂流向产物移动的线条。如果某条连接画成*实线*，说明该试剂的当前数量（相对产物数量）过低，反应无法进行。

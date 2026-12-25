@@ -1,5 +1,5 @@
-Once you **Break Infinity**, the **1.8e308** antimatter cap is gone — you can start gaining more than **1 IP** per crunch depending on how far past it you push.
+一旦你 **打破无限**，**1.8e308** 的反物质上限就会消失——根据你超出该值多远，每次大坍缩可以开始获得超过 **1 IP**。
 
-You now gain about **1.78 IP** for crunching at **1.8e308** antimatter. IP gained scales by **×10** for every additional factor of **1.8e308** you reach (continuously). The final value is rounded down to the nearest integer *after* all multipliers apply.
+现在在 **1.8e308** 反物质时进行大坍缩约可获得 **1.78 IP**。每多达到一个 **1.8e308** 的倍率（连续计算），获得的 IP 就乘以 **×10**。最终数值在所有乘数生效*之后*再向下取整。
 
-After breaking, the antimatter cost of all Dimensions starts increasing faster once they pass **1.8e308**. The cost *between* upgrades increases by **×10** *per upgrade* above **1.8e308**, and a similar scaling applies to Tickspeed Upgrade costs.
+打破无限后，所有维度的反物质费用在超过 **1.8e308** 后开始加速增长。超过 **1.8e308** 后，每级升级*之间*的费用增幅为 **×10**，计数频率升级的费用也有类似的缩放。

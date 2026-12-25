@@ -1,20 +1,20 @@
-Autobuyers automatically purchase Dimensions, upgrades, or trigger prestiges. All of them live in the **Autobuyers** subtab of the **Automation** tab.
+自动购买器会自动购买维度、升级或触发威望重置。它们都在**自动机**标签页的**自动购买器**子标签中。
 
-Antimatter Dimension autobuyers and the Tickspeed autobuyer can be unlocked just by reaching total antimatter thresholds. Most other autobuyers require completing challenges or buying specific upgrades.
+反物质维度自动购买器和计数频率自动购买器只需达到总反物质阈值即可解锁。大多数其他自动购买器需要完成挑战或购买特定升级。
 
-## Common controls
+## 通用控件
 
-- **Interval** — cooldown before the autobuyer tries another purchase. Dimension + Tickspeed autobuyer intervals can only be upgraded once their associated challenge has been beaten.
-- **Bulk Buy** — once an Antimatter Dimension autobuyer's interval reaches its minimum (**100 ms**), further upgrades instead double the max amount purchasable per tick. Can be disabled.
-- **Buy quantity (Antimatter Dimensions)** — autobuyers can be set to buy single Dimensions or buy until 10. Bulk buy is disabled when set to singles.
-- **Buy quantity (Tickspeed)** — single upgrade per activation, or buy max once Challenge 9 has been beaten.
-- **Dimension Boost settings** — set a max boost count, a minimum number of Antimatter Galaxies before boosts are bought regardless, and (when unlocked) an exact-bulk-buy count. Hitting the Galaxy threshold makes the autobuyer ignore the max-boost limit.
-- **Max Galaxies** — cap on the Antimatter Galaxy autobuyer.
-- **IP on crunch** — once you Break Infinity, you can require a minimum IP gain before the autobuyer crunches.
-- **Sacrifice** — this autobuyer's interval is already maxed, so it can fire every tick.
-- **Dynamic Amount** — upgraded prestige autobuyers have a threshold-trigger mode. Turning on Dynamic Amount makes the threshold auto-increase when you unlock upgrades or achievements that multiply it.
+- **间隔** — 自动购买器下一次尝试购买前的冷却时间。维度与计数频率自动购买器的间隔只有在对应挑战被击败后才能升级。
+- **批量购买** — 反物质维度自动购买器的间隔达到最小值（**100 毫秒**）后，后续升级改为将每刻最大可购买量翻倍。可以关闭。
+- **购买数量（反物质维度）** — 自动购买器可设为购买单个维度或买到 10。设为单个时批量购买会被禁用。
+- **购买数量（计数频率）** — 每次激活升级一次，或在击败挑战 9 后购买最大值。
+- **维度提升设置** — 设置最大提升次数、在何时无视该次数先购买反物质星系的最少数量，以及（解锁后）精确的批量购买数量。达到星系阈值时，自动购买器会忽略最大提升次数限制。
+- **最大星系** — 反物质星系自动购买器的上限。
+- **大坍缩 IP** — 打破无限后，你可以要求自动购买器在大坍缩前至少获得多少 IP。
+- **献祭** — 该自动购买器的间隔已满，因此每刻都能触发。
+- **动态数量** — 升级后的威望自动购买器拥有阈值触发模式。开启动态数量后，当你解锁会乘以该阈值的升级或成就时，阈值会自动提高。
 
-## Master switches
+## 总开关
 
-- **Pause/Resume** — pauses or resumes all autobuyers without changing individual settings.
-- **Enable/Disable All** — toggles every autobuyer's individual on/off switch.
+- **暂停/继续** — 暂停或继续所有自动购买器，而不改变各自的设置。
+- **全部启用/禁用** — 切换所有自动购买器各自的开关。

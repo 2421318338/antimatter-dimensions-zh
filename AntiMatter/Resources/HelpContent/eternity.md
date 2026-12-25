@@ -1,5 +1,5 @@
-Once you reach **1.8e308 IP**, you can **Eternity**. Eternity resets everything before this point *except* challenge times, Achievements, and the General section of Statistics. You get access to a lot of new content after your first Eternity.
+达到 **1.8e308 IP** 后，你可以进行 **永恒**。永恒会重置此前的所有内容，*除了*挑战用时、成就和统计中的通用部分。第一次永恒后，你会解锁大量新内容。
 
-You can pass **1.8e308 IP** without anything being forced on you — unlike the first time you reached **1.8e308** antimatter. The more IP you had before going Eternal, the more Eternity Points you receive. You also gain one "Eternity" (the counter).
+与第一次达到 **1.8e308** 反物质不同，超过 **1.8e308 IP** 不会有任何内容被强制触发。进入永恒前拥有的 IP 越多，获得的永恒点数就越多。你还会获得一次“永恒”（计数器）。
 
-EP gain scales similarly to IP gain, but off IP rather than antimatter. The base is roughly **1.62 EP** at **1.8e308 IP**, multiplied by **5** for every factor of **1.8e308** more. The result is always rounded down, so you'll get **1 EP** at the threshold but won't reach **2 EP** until about **1e349 IP**.
+EP 收益的缩放方式与 IP 类似，但基于 IP 而非反物质。在 **1.8e308 IP** 时基础约为 **1.62 EP**，每多一个 **1.8e308** 的倍率就乘以 **5**。结果总是向下取整，因此你在阈值处只会得到 **1 EP**，直到约 **1e349 IP** 才会达到 **2 EP**。

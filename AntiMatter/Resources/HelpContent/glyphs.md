@@ -1,32 +1,32 @@
-A **Glyph** is an equippable item with four attributes.
+**符文** 是具有四项属性的可装备物品。
 
-- **Type** — the Glyph's flavour (e.g. "Glyph of Power"). This determines which effects it can have.
-- **Level** — how strong the Glyph is. Scales with how much of various resources you obtained in the Reality you got it from.
-- **Rarity** — a percentage between **0%** and **100%** that also affects strength. Random per Glyph, but influenced by various upgrades. Ranges are named (Common, Uncommon, etc.).
-- **Effects** — the boosts you get from equipping it. A Glyph can have up to four effects. Higher level and rarity tend to mean more effects.
+- **类型** — 符文的种类（例如“力量符文”）。它决定该符文可能拥有哪些效果。
+- **等级** — 符文的强度。根据你获得它的那次现实中取得的各种资源量缩放。
+- **稀有度** — 介于 **0%** 与 **100%** 之间的百分比，同样影响强度。每个符文随机决定，但受各种升级影响。区间有名称（普通、罕见等）。
+- **效果** — 装备后获得的加成。一个符文最多可拥有四个效果。等级和稀有度越高，效果通常越多。
 
-Your first Glyph has a fixed effect and rarity, but its level scales with your progression before any Reality content. Once you receive a Glyph, its attributes can't be changed.
+你的第一个符文拥有固定的效果和稀有度，但其等级会根据你在任何现实内容之前的进度缩放。一旦获得符文，其属性便无法更改。
 
-## Equipping
+## 装备
 
-Tap a Glyph in your inventory to open its details, then **Equip**. You can also drag a Glyph from the inventory to an empty active slot. When equipped, Glyph icons become circular and their effects are added to the **Current Effects** panel.
+点击库存中的符文打开详情，然后 **装备**。你也可以把符文从库存拖到空的激活槽位。装备后，符文图标变为圆形，其效果会加入 **当前效果** 面板。
 
-Equipping multiple Glyphs with the same effect combines them: effects with **+** sum their values; effects with **×** multiply.
+装备多个具有相同效果的符文会合并它们：带 **+** 的效果数值相加；带 **×** 的效果相乘。
 
-You can equip Glyphs into *empty* slots at any time during a Reality. Dragging a Glyph into an already-occupied slot will *swap* the equipped one — but that restarts the current Reality.
+在现实期间，你随时可以把符文装备到*空*槽位。把符文拖到已被占用的槽位会*交换*已装备的符文——但这会重新开始当前现实。
 
-## Protected rows
+## 保护行
 
-The first rows of your inventory are **protected** slots. New Glyphs are never placed there (even if your inventory is full), and Sort / Auto-clean buttons leave them alone. The number of protected rows is adjustable via the stepper on the Glyphs tab. If your inventory fills up, any new Glyphs are automatically deleted (or sacrificed if you've unlocked sacrifice).
+库存的前几行是**受保护**的槽位。新符文绝不会放进去（即使库存已满），排序 / 自动清理按钮也不会动它们。受保护的行数可通过符文标签页上的步进器调整。如果库存满了，任何新符文会被自动删除（若已解锁献祭，则被献祭）。
 
-## Deleting and sacrifice
+## 删除与献祭
 
-Tap any inventory Glyph to open the details sheet — sacrifice or move-to-protected-row actions are there. Until you've unlocked Glyph Sacrifice from a Reality Upgrade, **deleting Glyphs gives no benefit** beyond freeing inventory space.
+点击库存中的任意符文打开详情面板——献祭或移到受保护行的操作都在那里。在通过现实升级解锁符文献祭之前，**删除符文除了腾出库存空间外没有任何好处**。
 
-## Glyph selection on Reality
+## 现实时的符文选择
 
-Once you've unlocked Glyph Sacrifice, you can disable the Glyph Selection modal that appears at the start of each Reality. With it disabled, completing a Reality will pick a random Glyph from the available options.
+解锁符文献祭后，你可以关闭每次现实开始时出现的符文选择弹窗。关闭后，完成现实会从可用选项中随机挑选一个符文。
 
-## Inspecting
+## 查看
 
-Tap any group of circular Glyphs (equipped, sacrifice records, upcoming peek) to bring up a detailed summary that shows all of them at once with shorter descriptions — handy for sharing with others.
+点击任意一组圆形符文（已装备、献祭记录、即将出现的预览）可打开详细摘要，一次性显示所有符文及较短的描述——便于与他人分享。

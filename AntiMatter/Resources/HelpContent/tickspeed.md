@@ -1,13 +1,13 @@
-Production in the game happens on each "tick", initially once per second. Buying **Tickspeed Upgrades** speeds Antimatter Dimensions up — as if multiple ticks pass each second.
+游戏中的产出按“刻”进行，初始每秒一次。购买 **计数频率升级** 会加速反物质维度——相当于每秒经过更多的刻。
 
-## Tickspeed
+## 计数频率
 
-States how many game ticks are occurring every second. Fractional ticks are accounted for — part of a tick still boosts production. The displayed tickspeed time is simulated; the game's actual update rate is set in Options.
+表示每秒发生多少次游戏刻。不足一刻的部分也会计入——一刻的一部分同样会提升产出。显示的计数频率时间是模拟值；游戏实际的更新频率在选项中设置。
 
-## Cost
+## 费用
 
-The cost of antimatter to multiply ticks/sec by the displayed multiplier. Without any Antimatter Galaxies the cost increase per purchase is roughly **×1.125**.
+以反物质支付，将每秒刻数乘以所显示的倍率。没有任何反物质星系时，每次购买的费用增长约为 **×1.125**。
 
-## Buy Max
+## 全部购买
 
-Buys the maximum number of Tickspeed Upgrades you can afford with current antimatter.
+以当前反物质购买尽可能多的计数频率升级。

@@ -1,7 +1,7 @@
-When you reach **100%** Recursion / Dispersion / Destruction, you unlock the **Galaxy Generator** — which passively generates Galaxies.
+当递归 / 扩散 / 毁灭（Recursion / Dispersion / Destruction）达到 **100%** 时，你会解锁 **星系生成器**——它会被动生成星系。
 
-Generated Galaxies are like Replicanti Galaxies and Tachyon Galaxies: they affect tickspeed as if they were Antimatter Galaxies *but do not* increase the cost of your next Antimatter Galaxy.
+生成的星系与复制器星系、超光速粒子星系类似：它们像反物质星系一样影响计数频率，但*不会*提高下一个反物质星系的花费。
 
-You also unlock five new upgrades. The first increases the base amount of generated Galaxies. The other four give multipliers to that base amount. The first two upgrades can be purchased with antimatter and Generated Galaxies. **Replicanti and Tachyon Galaxies cannot be spent on these upgrades.**
+你还会解锁五个新升级。第一个提高生成星系的基础数量，另外四个为该基础数量提供倍率。前两个升级可用反物质和生成的星系购买。**复制器星系和超光速粒子星系不能用于购买这些升级。**
 
-The Galaxy Generator has a maximum number of Galaxies it can generate, which can only be raised by draining Rifts once the current cap has been reached.
+星系生成器能生成的星系有最大数量限制，只有达到当前上限后通过抽取裂隙才能提高。

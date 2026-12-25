@@ -1,7 +1,7 @@
-Normal Challenges unlock after your first Infinity. They change in-game mechanics in different ways to make Infinity harder. To complete a challenge, you must reach **1.8e308** antimatter again under its modified rules.
+普通挑战在第一次无限后解锁。它们以不同方式改变游戏机制，使无限更难达成。要完成一个挑战，你必须在它修改后的规则下再次达到 **1.8e308** 反物质。
 
-Each completed Normal Challenge awards either a new autobuyer or an upgrade to an existing one. You can run them multiple times — but only the first completion grants the reward. You can exit a challenge at any time via the **Exit Challenge** button.
+每完成一个普通挑战，会奖励一个新的自动购买器，或对已有自动购买器的升级。你可以多次进行挑战——但只有首次完成才给予奖励。任何时候都可以通过 **退出挑战** 按钮退出。
 
-Your first Infinity counts as the first Normal Challenge — so it's already complete when you unlock the challenges tab.
+你的第一次无限算作第一个普通挑战——因此当你解锁挑战标签页时，它已经完成了。
 
-The rightmost column of Infinity Upgrades is disabled while inside any challenge.
+在任何挑战内，无限升级最右一列都会被禁用。

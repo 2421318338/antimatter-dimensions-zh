@@ -1,7 +1,7 @@
-Once you get all of the Reality Upgrades, the first **Celestial** is unlocked. This adds a new tab next to Reality. The first subtab — **Celestial Navigation** — shows a map that updates as you progress. Only part of the map is visible when first unlocked; new content reveals gradually, typically with a visual indicator of your progress toward the next step.
+当你获得所有现实升级后，第一位**天神**解锁。这会在现实旁新增一个标签页。第一个子标签——**天神导航**——显示一张随进度更新的地图。刚解锁时只有部分地图可见；新内容会逐步显现，通常带有指向下一步进度的视觉提示。
 
-Each Celestial has unique mechanics and upgrades. You need to defeat all seven to beat the game. Unlocking or defeating a Celestial has different conditions depending on the Celestial.
+每位天神都有独特的机制和升级。你需要击败全部七位才能通关。解锁或击败天神的条件因天神而异。
 
-All Celestials have their own Celestial Reality, but how the Reality matters to each Celestial — and to the rest of the game — depends on the Celestial.
+所有天神都有自己的天神现实，但现实对每位天神——以及对游戏其余部分——的意义取决于该天神。
 
-Celestials are timeless entities. Unless otherwise stated, any new mechanics introduced by Celestials are not affected by game speed multipliers and instead refer specifically to **real time** rather than game time.
+天神是超越时间的实体。除非另有说明，天神引入的任何新机制都不受游戏速度倍率影响，而是特指**现实时间**而非游戏时间。

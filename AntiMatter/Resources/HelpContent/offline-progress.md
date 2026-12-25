@@ -1,23 +1,23 @@
-Antimatter Dimensions has a catch-up mechanic that simulates the game's behaviour while it was closed. The simulation is only approximately accurate — the math is too complex to run at full fidelity in a reasonable time — and at the end you'll see a summary of how things changed while you were gone.
+反物质维度有一套追赶机制，会模拟游戏在关闭期间的行为。这种模拟只是近似准确——数学太复杂，无法在合理时间内以完整精度运行——结束时你会看到一份离开期间变化的摘要。
 
-If the game is open but the app gets suspended for a long period, returning to it will trigger the same offline catch-up. This can be unreliable across devices; if you'd rather have the missed time applied as a single tick, you can disable offline progress in **Options → Gameplay Options**.
+如果游戏开着但应用被长时间挂起，返回时同样会触发离线追赶。这在不同设备上可能不太可靠；如果你更希望把错过的时间当作一刻结算，可以在 **选项 → 游戏玩法选项** 中关闭离线进度。
 
-## Ticks
+## 刻
 
-The game updates once per "tick": Dimensions produce, autobuyers fire, multipliers recalculate, and the UI refreshes. The default is roughly **30 ticks per second**, configurable in Options.
+游戏每“刻”更新一次：维度生产、自动购买器触发、乘数重新计算、界面刷新。默认约为 **每秒 30 刻**，可在选项中调整。
 
-During offline catch-up, ticks are stretched to span the time you were away. With **1000** offline ticks and an hour of absence, each simulation tick covers about **3.6 seconds** of game time. For most resources this produces nearly identical results to running live, but autobuyers will only fire once every 3.6 seconds during the catch-up — meaningful at points in the game where rapid autobuyer activity matters.
+在离线追赶期间，刻会被拉长以覆盖你离开的时间。**1000** 离线刻加一小时的离开时间，每刻模拟约 **3.6 秒** 的游戏时间。对大多数资源而言，结果与实时运行几乎相同，但自动购买器在追赶期间只能每 3.6 秒触发一次——在需要自动购买器频繁触发的阶段，这有实际影响。
 
-## Tick count
+## 刻数
 
-Offline tick count is adjustable in **Options → Gameplay Options**, between **500** and **1,000,000**. Lower counts simulate faster but less accurately; higher counts are more accurate but take longer. A single tick can cover at most one day of game time, so very long absences (over a year) may not fully catch up.
+离线刻数可在 **选项 → 游戏玩法选项** 中调整，范围从 **500** 到 **1,000,000**。数值越低模拟越快但越不精确；越高越精确但耗时更长。单刻最多覆盖一天的游戏时间，因此极长的离线（超过一年）可能无法完全追赶。
 
-iOS also caps the simulator at **10,000 effective ticks per session** regardless of the slider — JavaScriptCore on iOS doesn't have a JIT compiler, and uncapped late-game sims become unusable. If a catch-up is taking too long, the on-screen progress bar offers **Speed up** (halve remaining ticks) and **Skip** (jump to the last 10) buttons.
+无论滑块如何设置，iOS 还会把模拟器限制在 **每次会话最多 10,000 个有效刻**——iOS 上的 JavaScriptCore 没有 JIT 编译器，不加限制的后盘模拟会慢到不可用。如果追赶耗时过长，屏幕上的进度条会提供 **加速**（将剩余刻数减半）和 **跳过**（直接跳到最后的 10 刻）按钮。
 
-## Black Hole behaviour offline
+## 离线时的黑洞行为
 
-Once the Black Hole is unlocked, the simulator runs game time per tick rather than real time per tick. This may make Black Holes appear to be active for more of the catch-up than they really are, but the game is running active periods more slowly and skipping past inactive ones because they contribute less production. The result is generally in your favour compared to constant-real-time ticks.
+解锁黑洞后，模拟器每刻推进的是游戏时间而不是现实时间。这可能会让黑洞在追赶中显得比实际更长时间处于激活状态，但游戏会放慢激活期、跳过非激活期，因为后者对产出贡献较少。与始终按现实时间计算刻相比，结果通常对你更有利。
 
-## Turning it off
+## 关闭离线进度
 
-Offline progress can be disabled entirely (Options → Gameplay Options) — for diagnostic purposes, or for an "online only" playthrough. While disabled, total time played also pauses when the app is closed.
+离线进度可以完全关闭（选项 → 游戏玩法选项）——用于诊断，或进行“仅在线”的一局。关闭后，应用关闭期间总游玩时间也会暂停。

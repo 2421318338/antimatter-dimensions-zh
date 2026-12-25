@@ -1,9 +1,9 @@
-**Pelle Strikes** are triggered by certain events in the Doomed Reality. The first Strike is encountered by reaching Infinity for the first time within a Doomed Reality. More Strikes occur as you progress further. Each Strike adds a nerf to a specific part of the game — tap the Strike name to see exactly what it does.
+**佩勒打击** 由末日现实中的特定事件触发。第一次打击在末日现实中首次达到无限时出现。随着推进会有更多打击。每次打击都会对游戏的某个特定部分施加削弱——点击打击名称可查看具体效果。
 
-Each Pelle Strike also unlocks a **Rift bar**.
+每次佩勒打击还会解锁一个**裂隙条**。
 
-Rifts can be activated by tapping them to toggle between **Idle** and **Filling**. Only **two** Rifts can be Filling at any given time. When active, Rifts consume **3%** of a Rift-specific resource per second. Each Rift offers a unique effect based on the total amount filled.
+点击裂隙可在**怠惰**与**充填**之间切换激活状态。同一时间最多只能有**两个**裂隙处于充填状态。激活时，裂隙每秒消耗 **3%** 的裂隙专属资源。每个裂隙根据累计充填量提供独特效果。
 
-Once you've passed the Eternity Strike, Decay / Collapse / Disarray (whichever it cycles as) caps its effect at **1e2000** drained Replicanti.
+通过永恒打击后，衰变 / 崩溃 / 混乱（按其循环到的那个）会把效果上限封在消耗 **1e2000** 复制器处。
 
-Each Rift also offers **three milestone rewards** for filling them up to a certain percentage.
+每个裂隙还提供**三个里程碑奖励**，用于将其充填到特定百分比。

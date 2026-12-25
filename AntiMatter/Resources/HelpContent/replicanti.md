@@ -1,11 +1,11 @@
-Replicanti is another resource you unlock at **1e140 IP**. Rather than producing something else, Replicanti produces *itself* up to a maximum of **1.8e308**. They produce at their own pace, unaffected by Tickspeed Upgrades. Each individual Replicanti has an initial **1%** chance of producing another every Replicanti tick (initially every second), and both the chance and the interval can be upgraded with IP.
+复制器是你在 **1e140 IP** 时解锁的另一种资源。复制器不生产其他东西，而是*自我*复制，上限为 **1.8e308**。它们按照自己的节奏生产，不受计数频率升级影响。每个复制器在每个复制器刻（初始为每秒一次）有 **1%** 的初始概率产生另一个复制器，概率与间隔都可以用 IP 升级。
 
-If you've purchased the Replicanti Galaxy upgrade, you can spend a full Replicanti count to gain a "free" Replicanti Galaxy — your Replicanti count resets to **1**. This Galaxy acts as if it were an Antimatter Galaxy *but does not increase the cost of the next Antimatter Galaxy*. It still resets the same things an Antimatter Galaxy resets.
+如果你购买了复制器星系升级，可以消耗全部复制器数量来获得一个“免费”的复制器星系——你的复制器数量重置为 **1**。这个星系的作用相当于反物质星系，*但不会提高下一个反物质星系的花费*。它重置的内容与反物质星系相同。
 
-Replicanti give a multiplier to all Infinity Dimensions, reaching a maximum of about **×1.05 million** at **1.8e308** Replicanti.
+复制器为所有无限维度提供倍率，在 **1.8e308** 个复制器时达到约 **×105 万** 的最大值。
 
-## Upgrade costs
+## 升级费用
 
-- **Chance** — Base **1e150 IP**, ×**1e15 IP** per upgrade.
-- **Interval** — Base **1e140 IP**, ×**1e10 IP** per upgrade.
-- **Galaxy** — Base **1e170 IP**, ×**1e25 IP** per upgrade plus an additional **×100,000 IP** per upgrade (scaling like Distant Antimatter Galaxies). Above **100** Replicanti Galaxies the per-upgrade additive grows to **×1e55**. Above **1000** the scaling switches from quadratic to cubic, with the **×1e55** multiplier itself increasing by **×1e5** per upgrade.
+- **概率** — 基础 **1e150 IP**，每次升级 ×**1e15 IP**。
+- **间隔** — 基础 **1e140 IP**，每次升级 ×**1e10 IP**。
+- **星系** — 基础 **1e170 IP**，每次升级 ×**1e25 IP**，并且每次升级额外 ×**100,000 IP**（缩放方式类似遥远反物质星系）。超过 **100** 个复制器星系后，每次升级的加算部分增至 **×1e55**。超过 **1000** 个后，缩放从二次变为三次，**×1e55** 乘数本身每次升级增加 **×1e5**。

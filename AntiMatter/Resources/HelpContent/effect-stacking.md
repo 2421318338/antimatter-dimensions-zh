@@ -1,11 +1,11 @@
-Most upgrades and effects in Antimatter Dimensions fall into three categories.
+反物质维度中的大多数升级与效果可分为三类。
 
-- **Additive**: written with a **+** (or the word "increase") followed by a number. Multiple additive effects sum up. These sometimes also show up as subtractive cost reductions.
-- **Multiplicative**: written with a **×** (or the word "multiply") followed by a number, or sometimes as two numbers joined by **➜**. Different multiplicative sources always combine by multiplying. Negative effects in this category apply as division.
-- **Power**: written with **^** followed by a number. Power effects apply in sequence — equivalent to multiplying their values together and applying a single final power. Negative effects here are powers less than 1.
+- **加算**：用 **+**（或“增加”一词）后跟数字表示。多个加算效果相加。它们有时也表现为费用减免（subtractive）。
+- **乘算**：用 **×**（或“乘以”一词）后跟数字表示，有时也写成两个由 **➜** 连接的数字。不同乘算来源总是相乘。此类中的负面效果以除法生效。
+- **幂算**：用 **^** 后跟数字表示。幂效果依次生效——等价于将其数值相乘后只应用一次最终幂。此处的负面效果是小于 1 的幂。
 
-Unless an upgrade or reward explicitly says it *replaces* an older value, every effect stacks. When an upgrade does replace a value, the replacement happens *before* the categories are applied. To get the final result, combine each category individually, then apply them in this order: additive, then multiplicative, then power.
+除非某项升级或奖励明确表示它*替换*了旧数值，否则所有效果都会叠加。当升级确实替换数值时，替换发生在各分类效果应用*之前*。要得出最终结果，先分别汇总每一类，然后按此顺序应用：加算 → 乘算 → 幂算。
 
-Dilation (and any Dilation-like effect) applies *after* all of the above are stacked.
+膨胀（以及任何类似膨胀的效果）在上述所有叠加*之后*才应用。
 
-Glyph effects have two stacking layers — how they stack with each other, and how the total stacks with the rest of the game. These don't have to match. For example, the **Antimatter Dimension Power** glyph effect stacks *additively with itself*, but the total is then added to a base of **1** and applied as a *power effect* to Antimatter Dimensions.
+符文效果有两层叠加方式——它们彼此如何叠加，以及合计值如何与游戏其余部分叠加。这两者不必一致。例如，**反物质维度强度** 符文效果与自身按*加算*叠加，但其合计值随后会加到基数 **1** 上，并作为*幂效果*作用于反物质维度。

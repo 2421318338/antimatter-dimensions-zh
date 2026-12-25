@@ -1,5 +1,5 @@
-A **Dimension Boost** resets your antimatter and Antimatter Dimensions, but unlocks another Antimatter Dimension and boosts your Dimension multipliers.
+**维度提升** 会重置你的反物质和反物质维度，但会解锁下一阶级的反物质维度，并提升你的维度倍率。
 
-The 1st Dimension Boost requires **20** 4th Dimensions; the 2nd requires **20** 5th Dimensions; and so on. After unlocking all **8** Dimensions, each further boost costs **15** more 8th Dimensions than the last and no longer unlocks a Dimension — but continues to add to your Dimension multipliers.
+第 1 次维度提升需要 **20** 个第 4 维度；第 2 次需要 **20** 个第 5 维度；依此类推。解锁全部 **8** 个维度后，此后每次提升都需要比上一次多 **15** 个第 8 维度，且不再解锁维度——但会继续增加你的维度倍率。
 
-You gain a **×2** multiplier to the 1st Dimension for every Dimension Boost you have. Each higher Dimension gets the multiplier applied one fewer time, down to **0**. With 3 Boosts: 1st Dimension **×8**, 2nd **×4**, 3rd **×2**, and the rest unaffected.
+每拥有一次维度提升，第 1 维度获得 **×2** 倍率。每高一阶的维度，倍率应用的次数少一次，直到第 **0** 次。拥有 3 次提升时：第 1 维度 **×8**，第 2 维度 **×4**，第 3 维度 **×2**，其余不受影响。

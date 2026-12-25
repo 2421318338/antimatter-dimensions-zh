@@ -1,7 +1,7 @@
-**Tesseracts** are a resource you unlock by completing The Nameless Ones' Reality.
+**超立方体** 是你通过完成无名氏的现实来解锁的资源。
 
-Infinity Dimensions are normally capped at **2,000** total purchases, which caps how large their multipliers can get because eventually you can't upgrade them any more. Tesseracts raise this cap by spending Infinity Points.
+无限维度通常总共只能购买 **2,000** 次，这限制了其倍率能变得多大，因为最终你无法再升级它们。超立方体通过花费无限点数来提高这一上限。
 
-The cost of Tesseracts increases super-exponentially, but each successive Tesseract is significantly stronger than the last to make up for it. Tesseract count is **never reset** — once purchased, you don't need to reach the IP cost again to take advantage of the raised cap in later Realities.
+超立方体的费用呈超指数增长，但每个后续超立方体都比上一个强得多，以作补偿。超立方体数量**永不重置**——一旦购买，你在之后的现实中无需再次达到该 IP 费用，就能享受提高后的上限。
 
-The Infinity Dimensions tab shows your current Tesseract count and the cost of the next one. Your IP display will also show a percentage toward the next Tesseract. When you can afford a Tesseract, the post-break Big Crunch button highlights and brings you to the Infinity Dimension tab when tapped.
+无限维度标签页会显示你当前的超立方体数量和下一个的费用。你的 IP 显示也会给出距下一个超立方体的百分比进度。当你能负担一个超立方体时，打破无限后的大坍缩按钮会高亮，点击后会带你前往无限维度标签页。

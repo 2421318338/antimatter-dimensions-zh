@@ -1,10 +1,10 @@
-**Perks** unlock with Reality. Each Perk has a unique effect, but most are quality-of-life improvements. Every Perk costs just **1 Perk Point** to buy.
+**特权** 随现实解锁。每个特权都有独特效果，但大多数是便利性改进。每个特权只需 **1 特权点** 购买。
 
-You gain **1 Perk Point** per Reality, spent on the Perks tree. You start at "You can now choose from 4 Glyphs on Reality" and can only unlock Perks directly adjacent to ones you already own. The tree contains loops, which you can traverse in either direction.
+每次现实你获得 **1 特权点**，用于特权树。你从“现在现实中可以从 4 个符文中选择”开始，只能解锁与已拥有特权直接相邻的特权。树中包含环路，可以朝任意方向走。
 
-Perk nodes come in two shapes:
+特权节点有两种形状：
 
-- **Circle** — a normal Perk.
-- **Diamond** — also gives **Automator Points** in addition to its normal effect.
+- **圆形** — 普通特权。
+- **菱形** — 除普通效果外还提供**自动机点数**。
 
-Node colours roughly indicate which part of the game the Perk affects most.
+节点颜色大致表示该特权主要影响游戏的哪一部分。

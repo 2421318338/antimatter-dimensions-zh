@@ -1,16 +1,16 @@
-A short tour of what you can configure. Each item below lives in **Options**, with its own description right next to the control.
+简略介绍你可以配置的选项。以下每一项都在 **选项** 中，控件旁边自带说明。
 
-- **News Ticker** — toggle the scrolling messages and adjust how fast they move. Some messages unlock achievements as you see them.
-- **Notation** — pick how very large numbers are displayed (Scientific, Engineering, Letters, and others).
-- **Refresh Rate** — how often the UI updates. Defaults to 30 fps. Lower values save battery.
-- **Update Rate** — how often the game simulation ticks. Defaults to 33 ms (≈30 ticks per second). Lower is smoother; higher saves battery.
-- **Automatic tab switching** — when on, entering or exiting a challenge automatically jumps to the Antimatter Dimensions tab. Turn off if you'd rather stay where you are.
-- **Offline Progress** — toggle whether time spent away from the app advances the simulation when you return. The companion **Offline Ticks** slider controls how many simulation steps the catch-up uses. Higher = more accurate, slower.
-- **Automator Log Max** — caps how many Automator log entries stay in memory. Visible only after you unlock the Automator.
-- **Hardware Keyboard Shortcuts** — list of every keyboard shortcut the game responds to when an external keyboard is connected. The list filters by what your progression has unlocked.
-- **iCloud Sync** — opt-in cross-device sync. See the **Your savefile** entry for the full reconciliation story.
-- **Button haptics** — gentle vibration on button taps (iPhone only).
-- **Color glyph effect text** — tints active glyph effects in their type's color. Cosmetic.
-- **Show altered glyph details** — shows the addition/empower/boost sacrifice thresholds on the Glyphs tab. Only meaningful after unlocking Altered Glyphs (Ra reward).
+- **新闻滚动条** — 开关滚动消息并调节其滚动速度。有些消息在你看到时会解锁成就。
+- **计数法** — 选择超大数字的显示方式（科学计数法、工程计数法、字母计数法等）。
+- **刷新率** — 界面更新的频率。默认为 30 帧/秒。调低可省电。
+- **更新速率** — 游戏模拟推进的频率。默认为 33 毫秒（约每秒 30 刻）。调低更流畅；调高更省电。
+- **自动切换标签页** — 开启后，进入或退出挑战时会自动跳转到反物质维度标签页。如果你更想留在原处，可以关闭。
+- **离线进度** — 开关是否在返回游戏时模拟你离开期间的进程。配套的 **离线刻数** 滑块控制追赶模拟使用的步数。越高越精确，但越慢。
+- **自动机日志上限** — 限制内存中保留的自动机日志条数。解锁自动机后才可见。
+- **外接键盘快捷键** — 列出连接外接键盘时游戏响应的所有快捷键。列表会按你当前进度已解锁的内容筛选。
+- **iCloud 同步** — 可选启用的跨设备同步。完整说明见 **你的存档** 条目。
+- **按钮触感反馈** — 点击按钮时轻微振动（仅 iPhone）。
+- **给符文效果文本上色** — 用各效果所属类型的颜色为生效的符文效果文本着色。纯外观选项。
+- **显示改变后的符文详情** — 在符文标签页显示转化/强化/增幅献祭的阈值。解锁改变后的符文（太阳神奖励）后才有意义。
 
-Everything in this list lives in **Options**.
+此列表中的一切都在 **选项** 中。

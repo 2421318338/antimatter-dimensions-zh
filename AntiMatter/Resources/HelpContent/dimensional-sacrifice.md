@@ -1,5 +1,5 @@
-**Dimensional Sacrifice unlocks after your fifth Dimension Boost.**
+**维度献祭在你的第五次维度提升后解锁。**
 
-Sacrificing immediately resets the owned quantity of all non-8th Dimensions to zero, without reducing the multiplier or current cost. In return, it multiplies the 8th Dimension Multiplier by the displayed value. It takes time to get back to your previous production, but you end up with a net increase.
+献祭会立即将所有非第 8 维度的已拥有数量重置为零，但不会降低倍率或当前费用。作为回报，它把第 8 维度倍率乘以所显示的数值。回到先前的产出水平需要一些时间，但最终会获得净增长。
 
-The Sacrifice multiplier scales with the number of 1st Dimensions you had at the time of sacrifice, and the scaling improves with certain Achievements and challenge rewards. The multiplier is kept across sacrifices — sacrificing once at **×10** and then once at **×4** gives the same total as **×8** then **×5**: in both cases you end up at **×40**.
+献祭倍率取决于献祭时所拥有的第 1 维度数量，某些成就与挑战奖励会改善这一缩放。倍率会在多次献祭之间保留——先以 **×10** 献祭一次再以 **×4** 献祭一次，与先 **×8** 再 **×5** 结果相同：两种情况最终都是 **×40**。

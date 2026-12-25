@@ -1,7 +1,7 @@
-**Glyph Alchemy** unlocks at Effarig level **2** within Ra. It lets you consume Glyphs by *refining* them into Alchemy Resources associated with their type. You refine Glyphs by setting your Sacrifice Type to something other than "Always Sacrifice" on the Glyphs tab, then sacrificing normally.
+**符文炼金术** 在太阳神内鹿颈长等级 **2** 时解锁。它让你通过将符文*提炼*为与其类型对应的炼金术资源来消耗符文。在符文标签页把献祭类型设为“总是献祭”以外的选项，然后正常献祭，即可提炼符文。
 
-Each Alchemy Resource has a unique effect, visible on the Alchemy tab.
+每种炼金术资源都有独特效果，可在炼金术标签页查看。
 
-In addition to their other attributes, Glyphs now have a **refinement value** which determines how much of the associated Alchemy Resource they're worth. The value is based on the cube of the Glyph's level — scaled so that a level **10,000** Glyph corresponds to **10,000** Alchemy Resources. A single Glyph only gives **5%** of this value when refined. These figures are for **100%** rarity Glyphs; lower-rarity Glyphs share the same cap but contribute proportionally less. A **50%** rarity Glyph, for example, gives only half as much.
+除其他属性外，符文现在还拥有**提炼值**，决定它值多少对应的炼金术资源。该值基于符文等级的立方——经缩放后，等级 **10,000** 的符文对应 **10,000** 炼金术资源。单个符文提炼时只给出该值的 **5%**。这些数字针对稀有度 **100%** 的符文；较低稀有度的符文共享同一上限，但贡献按比例减少。例如稀有度 **50%** 的符文只给一半。
 
-Alchemy Resources can't be gained indefinitely. There's a per-resource cap based on the *highest* refinement value of all Glyphs of that type you've refined. Example: if your highest-level refined Time Glyph was level **8000** (refinement value: that level's cube, scaled), your Time Resource cap stays at that value until you refine another Time Glyph with a higher refinement value — no matter how many lower-level Time Glyphs you refine.
+炼金术资源不能无限获取。每种资源有一个上限，取决于你提炼过的该类型所有符文中的*最高*提炼值。例如：你提炼过的最高等级时间符文为等级 **8000**（提炼值：该等级立方经缩放），那么你的时间资源上限就保持在该值，直到你提炼出提炼值更高的时间符文——无论你提炼多少低等级时间符文。

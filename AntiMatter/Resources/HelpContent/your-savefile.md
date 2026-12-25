@@ -1,53 +1,53 @@
-Your save lives on this device. The game writes it automatically every few seconds, and you can copy it elsewhere using **Export Save** in Options. This page covers everything you can do with saves on iOS.
+你的存档保存在本设备上。游戏每隔几秒会自动写入存档，你也可以通过选项中的 **导出存档** 将它复制到别处。本页介绍 iOS 上所有与存档相关的操作。
 
-## Save Slots
+## 存档槽
 
-You have **three save slots**, listed in Options. Each slot is fully independent — switching slots loads that slot's progress; importing a save only replaces the slot you're currently on; hard reset only wipes the current slot.
+你有 **三个存档槽**，列在选项中。每个槽位完全独立——切换槽位会加载该槽位存档的进度；导入存档只会替换你当前所在的槽位；硬重置只会清空当前槽位。
 
-Tap a slot to bring up its menu:
+点击一个槽位可打开它的菜单：
 
-- **Switch** — make this slot the active one. Your current progress stays in its slot, untouched.
-- **Rename** — give the slot a label so you can tell them apart at a glance.
-- **Export** — copies this slot's save to the clipboard.
-- **Restore from Backup** — open the rolling backup list (see below). Restoring is only allowed on the active slot, so switch first if you want to restore a different slot.
-- **Delete** — wipes a non-active slot. Hidden on the slot you're playing — switch away first if you really want to delete that one.
+- **切换** — 将该槽位设为当前槽位。你当前槽位的进度会原封不动地留在原处。
+- **重命名** — 给槽位起个名字，方便一眼分辨。
+- **导出** — 将该槽位的存档复制到剪贴板。
+- **从备份恢复** — 打开展示滚动备份列表（见下文）。只有当前槽位才能恢复，所以想恢复其他槽位请先切换过去。
+- **删除** — 清空一个非当前槽位。当前正在玩的槽位上不会显示此选项——如果你确实想删除它，请先切换到别的槽位。
 
-Empty slots show a single **Start New Game Here** action.
+空槽位只显示一个 **在此开始新游戏** 操作。
 
-## Rolling Backups
+## 滚动备份
 
-Every save slot keeps **eight automatic backups** written on a rolling schedule — four while you're playing (roughly every minute, five minutes, twenty minutes, and an hour), three while you're away (after ten minutes, an hour, and five hours), plus one reserve. Older backups overwrite themselves, so the list always reflects the last several save points.
+每个存档槽都会保留 **八份自动备份**，按滚动计划写入——游玩过程中四份（大约每分钟、每五分钟、每二十分钟、每一小时），离线期间三份（十分钟、一小时、五小时之后），再加一份备用。较旧的备份会被新备份覆盖，因此列表始终反映最近若干个存档时间点。
 
-To restore one, open the slot menu and tap **Restore from Backup**. You'll see each backup with the time it was written and a short summary. Tap to restore — the current save is replaced with the backup, the same way an import works.
+要恢复某份备份，打开槽位菜单并点击 **从备份恢复**。你会看到每份备份的写入时间和简要摘要。点击即可恢复——当前存档会被备份替换，方式与导入相同。
 
-Backups are per-slot. Restoring is only allowed on the active slot; the menu reminds you to switch slots first if needed.
+备份按槽位分别保存。只有当前槽位可以恢复；如果需要，菜单会提醒你先切换槽位。
 
-## iCloud Sync
+## iCloud 同步
 
-**iCloud sync is off by default.** Turn it on in Options → iCloud Sync. Your progress never leaves the device unless you turn it on yourself.
+**iCloud 同步默认关闭。** 请在选项 → iCloud 同步中开启。除非你亲自开启，否则你的进度绝不会离开本设备。
 
-The first time you enable iCloud sync with progress on both your device and iCloud, the game asks which one to keep. Pick **Upload local** to push this device's save up, or **Download iCloud save** to pull the cloud's save down. There's no automatic merge — you choose.
+第一次在设备与 iCloud 上都有进度时启用 iCloud 同步，游戏会询问保留哪一份。选择 **上传本地** 将本设备的存档推送上去，或选择 **下载 iCloud 存档** 将云端存档拉取下来。两者之间不会自动合并——由你选择。
 
-Once enabled, the active slot uploads to iCloud when the app goes to the background. When you reopen the app, the game checks iCloud for changes. The reconciliation rule is **playtime wins**: whichever save has more real-time-played is considered authoritative. So if you played on your iPad, then opened the app on your iPhone, the iPhone notices iCloud has more playtime and quietly loads it.
+启用后，当应用进入后台时，当前槽位会上传至 iCloud。当你重新打开应用时，游戏会检查 iCloud 是否有变化。合并规则是 **游玩时长优先**：游玩时长更长的存档被视为权威版本。因此，如果你在 iPad 上玩过，之后又在 iPhone 上打开应用，iPhone 会发现 iCloud 的游玩时长更长，并悄悄加载它。
 
-You'll only see a conflict prompt when something genuinely ambiguous happens — cloud has more playtime but the local save is further along in progression. That's the "you reset or something went wrong upstream" case, and the prompt lets you pick which version to keep. Local progress is never silently overwritten.
+只有在确实出现模棱两可的情况时才会弹出冲突提示——云端游玩时长更长，但本地存档的进度更靠前。这属于“你重置了游戏或者上游出了什么问题”的情形，弹窗会让你选择保留哪一版。本地进度绝不会被悄无声息地覆盖。
 
-The **Sync now** button forces a fresh check against iCloud. Useful if you want to verify reconciliation without backgrounding the app.
+**立即同步** 按钮会强制重新检查 iCloud。如果你想验证合并结果而不必将应用切到后台，这会很有用。
 
-## Export and Import
+## 导出与导入
 
-**Export Save** copies a long string of characters to your clipboard. That string contains the entire save. You can paste it into a notes app, a message to a friend, or import it into the web version of the game — the save format is shared with the web build.
+**导出存档** 会将一长串字符复制到剪贴板。这串字符包含完整的存档。你可以把它粘贴到笔记应用、发给朋友，或者导入到网页版游戏中——存档格式与网页版共通。
 
-**Import Save** does the opposite: paste the save string into the prompt and the game loads it into the **current slot**, replacing whatever was there. The game checks the format before overwriting; if the text isn't a valid save, the import is rejected with no changes made.
+**导入存档** 则相反：将存档字符串粘贴到输入框，游戏会把它加载到 **当前槽位**，替换原有的内容。游戏会在覆盖前检查格式；如果文本不是有效存档，导入会被拒绝且不做任何更改。
 
-A valid save string starts with `AntimatterDimensionsSavefile` and ends with a similar marker. If your clipboard's contents got truncated (some messaging apps cut long pastes), the import will fail with an explanation.
+有效的存档字符串以 `AntimatterDimensionsSavefile` 开头，并以类似的标记结尾。如果你的剪贴板内容被截断（有些聊天应用会截断长粘贴内容），导入会失败并给出说明。
 
-## Hard Reset
+## 硬重置
 
-**Hard Reset** wipes your save and starts a brand-new game. It's intentionally hard to trigger by accident — you'll see a warning alert, then have to type the exact phrase _"Shrek is love, Shrek is life"_ to confirm.
+**硬重置** 会清空你的存档并开始一局全新的游戏。它被刻意设计成难以误触——你会先看到警告弹窗，然后必须准确输入短语 _“Shrek is love, Shrek is life”_ 才能确认。
 
-Hard Reset only affects the active slot. Other slots are untouched. There's no undo, but a freshly-hard-reset slot can be replaced with an Import or a backup restore from a different slot.
+硬重置只影响当前槽位，其他槽位不受影响。此操作无法撤销，但刚硬重置的槽位可以通过导入或从其他槽位的备份恢复来替换。
 
-## Speedrun Mode
+## 速通模式
 
-If you've completed the full game at least once, Options shows a **Speedrun Mode** entry that runs a guided fresh-game start with milestone timing. Starting a Speedrun resets the active slot, but a small set of carryover state survives: full-game completion records, Automator scripts, and Glyph cosmetic preferences. Everything else — antimatter, dimensions, glyphs, perks, achievements — starts from zero.
+如果你至少完整通关过一次游戏，选项中会显示 **速通模式** 入口，它会开启一个带里程碑计时的引导式新游戏流程。开始速通会重置当前槽位，但有一小部分状态会保留：全流程完成记录、自动机脚本以及符文外观偏好。其他一切——反物质、维度、符文、特长、成就——都从零开始。

@@ -1,9 +1,9 @@
-**Time Dilation** is unlocked by purchasing the Time Study just below EC11 and EC12. The study requires **5000** unspent Time Theorems with a tree that can reach it, **13,000 total TT**, and both EC11 and EC12 each completed five times.
+**时间膨胀** 通过购买 EC11 与 EC12 正下方的那项时间研究来解锁。该研究需要 **5000** 个未花费的时间定理、能到达它的研究树、**13,000 总 TT**，并且 EC11 与 EC12 各完成五次。
 
-Dilating time starts a modified Eternity in which all of your Antimatter / Infinity / Time Dimension multiplier *exponents* and the Tickspeed multiplier *exponent* are raised to **^0.75** — significantly reducing them. If you can still reach **1.8e308 IP** in this Dilated Eternity, you complete it and earn a new resource: **Tachyon Particles**.
+时间膨胀会开启一次修改后的永恒：你所有反物质 / 无限 / 时间维度的倍率*指数*以及计数频率倍率*指数*都被提升到 **^0.75**——大幅降低它们。如果你在这次膨胀永恒中仍能达到 **1.8e308 IP**，你就完成了它，并获得一种新资源：**超光速粒子**。
 
-You can Dilate as many times as you want, but Tachyon Particles can't be "farmed" like other resources. Tachyon Particles are never reduced — only increased — and the increase is capped by your TP multipliers and the antimatter you reach in the current Dilation. You generally can't increase your TP unless you've gained a TP multiplier *or* you can significantly outperform your previous antimatter inside Dilation.
+你可以任意次进行时间膨胀，但超光速粒子不能像其他资源那样被“刷”。超光速粒子从不减少——只会增加——其增量受你的 TP 倍率和本次膨胀中达到的反物质限制。通常，除非你获得了 TP 倍率，*或者*在膨胀中能显著超越先前的反物质，否则无法提高 TP。
 
-Tachyon Particles generate another resource called **Dilated Time** (DT). DT converts into **Tachyon Galaxies** by crossing thresholds — similar to free Tickspeed Upgrades from Time Dimensions. Tachyon Galaxies behave like Replicanti Galaxies: they affect tickspeed like Antimatter Galaxies *but do not* increase the cost of your next Antimatter Galaxy.
+超光速粒子会产生另一种称为 **膨胀时间**（DT）的资源。DT 通过跨越阈值转换为 **超光速粒子星系**——类似于时间维度给予的免费计数频率升级。超光速粒子星系的作用与复制器星系相同：它们像反物质星系一样影响计数频率，但*不会*提高下一个反物质星系的花费。
 
-Unlocking Time Dilation also unlocks upgrades you can purchase with DT. The first and third upgrades in the first row are infinitely rebuyable. The second is also rebuyable but reaches a cap.
+解锁时间膨胀还会解锁可用 DT 购买的升级。第一行的第一个和第三个升级可无限重复购买。第二个也可重复购买，但有上限。

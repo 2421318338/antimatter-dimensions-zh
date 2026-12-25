@@ -1,29 +1,29 @@
-## Glyph Level Adjustment
+## 符文等级调整
 
-Purchasable for **5000 Relic Shards**. Lets you set weights for each contributing resource (EP, DT, Replicanti, Eternities) — how much each affects the level of Glyphs you gain on Reality.
+花费 **5000 遗物碎片** 购买。可让你为每种贡献资源（EP、DT、复制器、永恒次数）设置权重——即每项对你现实中获得的符文等级影响多大。
 
-## Automatic Glyph Filtering
+## 自动符文筛选
 
-Purchasable for **2e10 Relic Shards**. Assigns a score to each Glyph choice and picks the highest, then compares against a threshold and either keeps it or sacrifices it. The basic modes:
+花费 **2e10 遗物碎片** 购买。为每个符文选项分配一个分数并选取最高者，然后与阈值比较，决定保留还是献祭。基础模式：
 
-- **Lowest total sacrifice** — score = how much sacrifice value you have of that Glyph's type. Glyph types with the *lowest* sacrifice total get the highest score. No threshold; always sacrifices.
-- **Number of effects** — score = number of effects. Ties broken by higher rarity. Threshold is a number you type.
-- **Rarity Threshold** — score = rarity %. Threshold is set per Glyph type.
+- **最低总献祭** — 分数 = 你拥有该符文类型的献祭值。献祭总值*最低*的符文类型得最高分。无阈值；总是献祭。
+- **效果数量** — 分数 = 效果数量。同分时稀有度更高者优先。阈值由你输入的数字决定。
+- **稀有度阈值** — 分数 = 稀有度 %。阈值按符文类型分别设置。
 
-Two advanced modes:
+两种高级模式：
 
-- **Specified Effect** — score = rarity, compared against your rarity threshold, but the score drops by **200** per missing required effect. Lets you require certain effects and a minimum effect count. Setting impossible conditions (e.g. 6 effects on a Power Glyph) forbids that Glyph *type* from being selected.
-- **Effect Score** — score = rarity + per-effect bonuses you configure. Useful tricks:
-  - Give a weaker effect a value of **5** to keep Glyphs without it as long as they're rare enough to compensate.
-  - Set a large negative score on an unwanted effect to forbid Glyphs with it.
-  - Set an impossible condition (threshold **999** with all effects worth **0**) to forbid entire types.
+- **指定效果** — 分数 = 稀有度，与你的稀有度阈值比较，但每缺少一个所需效果分数降低 **200**。可让你要求特定效果及最低效果数量。设置不可能的条件（例如力量符文要求 6 个效果）会禁止选择该符文*类型*。
+- **效果评分** — 分数 = 稀有度 + 你配置的各效果加成。实用技巧：
+  - 给较弱的效果设为 **5**，只要符文足够稀有能弥补，就能保留没有该效果的符文。
+  - 给不想要的效果设很大的负分，以禁止带它的符文。
+  - 设置不可能的条件（所有效果为 **0** 时阈值设为 **999**）以禁止整个类型。
 
-The Glyph Filter mode is **global** — you can't filter Power Glyphs with one mode and Time Glyphs with another. Each filter mode remembers its own settings if you switch.
+符文筛选模式是**全局**的——不能对力量符文用一种模式、对时间符文用另一种。切换时每种筛选模式会记住各自的设置。
 
-Unlocking the Glyph Filter also exposes the *highest Glyph score among your upcoming choices* as a comparable currency in the Automator. You can make the Filter force an immediate Reality (once available) if no upcoming choice would be kept — as long as the Reality autobuyer is on.
+解锁自动符文筛选还会把*你即将出现的选项中最高的符文分数*作为一种可比较的货币暴露给自动机。你可以让筛选在没有任何选项会被保留时强制立即进行现实（若可用）——前提是现实自动购买器已开启。
 
-## Glyph Presets
+## 符文预设
 
-Purchasable for **1e14 Relic Shards**. Adds **7** slots that save your currently equipped Glyphs as a "preset". You cannot overwrite a slot; delete it first. Loading a preset finds each saved Glyph in your inventory and equips it. If any Glyph in the preset can't be found, a warning shows and the rest equip anyway.
+花费 **1e14 遗物碎片** 购买。增加 **7** 个槽位，可把你当前装备的符文保存为“预设”。槽位不能覆盖；请先删除。加载预设会在你的库存中寻找每个已保存的符文并装备它。如果预设中某个符文找不到，会显示警告，其余符文仍会装备。
 
-When loading you can be **Level** and/or **Rarity** sensitive. The best Glyph that matches the preset's requirements will be the one equipped. Tap any group of circular Glyphs to bring up a summary of the whole set.
+加载时可以选择对**等级**和/或**稀有度**敏感。符合预设要求的最佳符文会被装备。点击任意一组圆形符文可查看整套的摘要。

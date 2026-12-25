@@ -1,18 +1,18 @@
-**Ra** is the fifth Celestial, unlocked by completing all of V's Achievements. Ra uses their memories to revive positive effects from previous Celestials in stronger forms. Over time, you unlock the previous four Celestials *within* Ra. Each one offers additional upgrades themed around their original mechanics.
+**太阳神** 是第五位天神，通过完成 V 的所有成就解锁。太阳神用其记忆将之前天神的正面效果以更强形式复活。随着时间推移，你会在太阳神*内部*解锁前四位天神。每一位都提供围绕其原机制的主题升级。
 
-Each previous Celestial inside Ra gains **levels** by using **memories**. Memories are generated passively over time from **Memory Chunks**. Memory Chunks can only be gained while inside Ra's Reality, where Chunks are generated passively based on certain resource totals.
+太阳神内部的每位前天神通过使用**记忆**获得**等级**。记忆由**记忆块**随时间被动生成。记忆块只能在太阳神的现实内获得，其中记忆块根据特定资源总量被动生成。
 
-If you're storing real time, you will not gain Memory Chunks inside Ra's Reality — but Memories continue to be generated normally.
+如果你正在储存现实时间，你在太阳神的现实内不会获得记忆块——但记忆仍会正常生成。
 
-Reaching a total of **20** levels across all Celestials unlocks **Remembrance**, which lets you pick a particular Celestial to gain more Chunks for while inside Ra's Reality.
+所有天神累计达到 **20** 级会解锁**追忆**，让你可以指定一位天神，在太阳神的现实内为其获得更多记忆块。
 
-Memories can be spent on three things — an increase to Memory Chunk gain, an increase to Memory gain, and leveling up the Celestial itself. You start with only Teresa unlocked. Each subsequent Celestial inside Ra unlocks once you reach **level 8** with the previous Celestial. Levels are capped at **25**.
+记忆可用于三件事——提高记忆块获取、提高记忆获取，以及提升该天神本身的等级。起初只解锁特蕾莎。每当前一位天神达到 **等级 8** 时，太阳神内的下一位天神解锁。等级上限为 **25**。
 
-## What each Celestial does inside Ra
+## 每位天神在太阳神内的作用
 
-- **Teresa** unlocks the ability to *charge* your Infinity Upgrades, making them much stronger. Also improves Glyph effects once you reach certain thresholds in Glyph sacrifice value.
-- **Effarig** (level **2**) unlocks **Glyph Alchemy** — see its own help entries — and later makes Effarig Glyphs stronger while gradually removing almost all random elements of Glyph generation.
-- **The Nameless Ones** unlocks additional Black-Hole-charging mechanics and makes Black Holes significantly stronger.
-- **V** unlocks **Triad Studies** — new studies near the bottom of the tree that cost Space Theorems. Each Triad Study requires you to also have the three nearby studies. Also unlocks a smaller set of more difficult V-Achievements that give extra Space Theorems.
+- **特蕾莎** 解锁*充能*无限升级的能力，使其强得多。在符文献祭值达到特定阈值后还会强化符文效果。
+- **鹿颈长**（等级 **2**）解锁**符文炼金术**——见相关帮助条目——之后会强化鹿颈长符文，并逐渐移除符文生成中几乎所有的随机因素。
+- **无名氏** 解锁额外的黑洞充能机制，并使黑洞显著增强。
+- **V** 解锁**三元研究**——树底部附近花费空间定理的新研究。每项三元研究还要求你拥有附近的三个研究。还会解锁一组规模较小、难度更高的 V-成就，给予额外空间定理。
 
-Ra will not directly unlock the next Celestial.
+太阳神不会直接解锁下一位天神。

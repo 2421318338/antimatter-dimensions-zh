@@ -1,36 +1,36 @@
-The Automator runs scripts that drive the game for you. Once unlocked, it can buy dimensions, trigger prestiges, wait for milestones, and loop indefinitely — useful for the long stretches of late-game where you'd otherwise be tapping the same buttons every few seconds.
+自动机会运行脚本，替你操控游戏。解锁后，它可以购买维度、触发威望重置、等待里程碑并无限循环——对于后期那些你否则每几秒就要点同样按钮的漫长阶段非常有用。
 
-## Unlocking
+## 解锁
 
-The Automator unlocks at **100 Automator Points**. Points come from specific Perks, specific Reality Upgrades, the number of Realities you've completed (+2 per Reality, up to 50), and unlocking Black Holes (+10). The Automation tab shows your current breakdown.
+自动机在 **100 自动机点数** 时解锁。点数来自特定的特权、特定的现实升级、你完成的现实次数（每次现实 +2，最多 50）以及解锁黑洞（+10）。自动机标签页会显示当前的明细。
 
-Until you reach 100 points, the Automation tab displays a progress screen with every source listed — green for sources you've already earned, red for ones you haven't. Once you hit 100, the screen flips over to the editor.
+在达到 100 点之前，自动机标签页会显示一个进度界面，列出所有来源——已获得的为绿色，未获得的为红色。达到 100 后，界面会切换为编辑器。
 
-## Using the Editor
+## 使用编辑器
 
-The Automator tab has three areas:
+自动机标签页分为三个区域：
 
-- **Editor** — write or modify scripts. Syntax highlighting is built in.
-- **Scripts** — switch between scripts, rename them, or create a new one. Each save slot has its own script library.
-- **Errors / Log / Docs** — switch the right-hand panel between the in-progress error list, the execution log, and the full command reference.
+- **编辑器** — 编写或修改脚本。内置语法高亮。
+- **脚本** — 在脚本间切换、重命名或新建脚本。每个存档槽都有自己的脚本库。
+- **错误 / 日志 / 文档** — 在右侧面板间切换当前错误列表、执行日志和完整命令参考。
 
-Use the play / pause / step / rewind controls at the top of the editor to run a script. "Follow execution" auto-scrolls the editor to highlight the currently-running line.
+使用编辑器顶部的播放 / 暂停 / 单步 / 回退控件来运行脚本。“跟随执行”会自动滚动编辑器以高亮当前运行的行。
 
-## Commands
+## 命令
 
-The full command reference lives **inside the Automator tab** in the **Docs** panel — open the Automator and tap the panel toggle. Commands include things like `buy dimension`, `wait pending completions`, `if currency >= value`, `start ec`, `unlock dilation`, and dozens more. Every command is documented with its parameters, an example, and the surrounding category.
+完整命令参考位于**自动机标签页内**的**文档**面板——打开自动机并点击面板切换按钮。命令包括 `buy dimension`、`wait pending completions`、`if currency >= value`、`start ec`、`unlock dilation` 等数十个。每条命令都附带参数、示例和所属类别的文档。
 
-The Docs panel is the canonical place for command syntax; we don't duplicate it here so the two pages can't get out of sync.
+文档面板是命令语法的权威出处；我们不在这里重复，以免两处内容不同步。
 
-## Importing and Exporting Scripts
+## 导入与导出脚本
 
-Scripts are stored in your save, but you can also share them.
+脚本存储在你的存档中，但你也可以分享它们。
 
-- **Export** — copies the currently-selected script to the clipboard as a long Base64 string starting with `AntimatterDimensions`. Paste it into a notes app or send it to a friend.
-- **Import** — paste a script string into the import prompt. The game shows a preview (script name, line count, defined constants and presets, any errors) before you commit. You can also choose whether to import the script's constants.
+- **导出** — 将当前选中的脚本以 `AntimatterDimensions` 开头的长 Base64 字符串复制到剪贴板。粘贴到笔记应用或发给朋友。
+- **导入** — 将脚本字符串粘贴到导入输入框。游戏会在确认前显示预览（脚本名称、行数、定义的常量和预设、任何错误）。你还可以选择是否导入脚本的常量。
 
-Imports come from the clipboard, so anything you paste from the web version's export works on iOS, and vice versa.
+导入来自剪贴板，因此从网页版导出的任何内容在 iOS 上都能用，反之亦然。
 
-## Speed
+## 速度
 
-Each Reality you complete makes the Automator tick faster (more commands per second). The current rate is shown at the bottom of the unlock screen and in the editor's status bar after you've unlocked it.
+每完成一次现实，自动机运行得更快（每秒更多命令）。当前速率显示在解锁界面底部，解锁后则显示在编辑器的状态栏中。
