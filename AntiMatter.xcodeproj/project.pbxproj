@@ -95,6 +95,7 @@
 			knownRegions = (
 				en,
 				Base,
+				"zh-Hans",
 			);
 			mainGroup = C56AE5B12F7C846E00D2A1CF;
 			minimizedProjectReferenceProxies = 1;
