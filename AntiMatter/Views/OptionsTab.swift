@@ -49,7 +49,7 @@ struct OptionsTab: View {
 
                     GameButton(borderColor: .green) {
                         engine.save()
-                        engine.enqueueToast(type: "info", text: "Game saved")
+                        engine.enqueueToast(type: "info", text: "游戏已保存")
                     } label: {
                         Text("Save Game")
                             .font(.subheadline.weight(.semibold))
@@ -69,7 +69,7 @@ struct OptionsTab: View {
                     GameButton(borderColor: .green) {
                         let text = UIPasteboard.general.string ?? ""
                         if text.isEmpty {
-                            engine.enqueueToast(type: "error", text: "Clipboard is empty")
+                            engine.enqueueToast(type: "error", text: "剪贴板为空")
                         } else {
                             clipboardSave = text
                             showImportConfirm = true
@@ -226,7 +226,7 @@ struct OptionsTab: View {
                 if resetPhrase == Self.requiredPhrase, let sidebar = sidebarState {
                     engine.hardReset(sidebarState: sidebar)
                 } else if resetPhrase != Self.requiredPhrase {
-                    engine.enqueueToast(type: "error", text: "Incorrect phrase — reset cancelled")
+                    engine.enqueueToast(type: "error", text: "短语不正确 — 重置已取消")
                 }
             }
             Button("Cancel", role: .cancel) {
@@ -238,7 +238,7 @@ struct OptionsTab: View {
                 }
             }
         } message: {
-            Text("Type \"\(Self.requiredPhrase)\" to confirm. This is irreversible.")
+            Text("输入“\(Self.requiredPhrase)”以确认。此操作不可逆。")
         }
     }
 
@@ -252,14 +252,14 @@ struct OptionsTab: View {
     /// speedrun fresh save use the Hard Reset button below.
     private var speedrunSection: some View {
         let active = engine.speedrunQuick.isActive
-        let title = active ? "Restart Speedrun Save" : "Start a Speedrun Save"
+        let title = active ? "重启速通存档" : "开始速通存档"
         return VStack(spacing: 10) {
             Text("Speedrun Mode")
                 .font(.headline)
             if active {
                 let name = engine.speedrunQuick.name
                 if !name.isEmpty {
-                    Text("Current run: \(name)")
+                    Text("当前速通：\(name)")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -334,7 +334,7 @@ struct OptionsTab: View {
     /// practice).
     private static let appVersionDisplay: String = {
         let short = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? ""
-        return short.isEmpty ? "" : "Version \(short)"
+        return short.isEmpty ? "" : "版本 \(short)"
     }()
 
     // MARK: - Game Settings (matches web Options)
@@ -346,7 +346,7 @@ struct OptionsTab: View {
 
             VStack(spacing: 6) {
                 HStack {
-                    Text("Update rate: \(Int(updateRateMs)) ms")
+                    Text("更新间隔：\(Int(updateRateMs)) ms")
                         .font(.subheadline.weight(.medium).monospacedDigit())
                     Spacer()
                 }
@@ -437,7 +437,7 @@ struct OptionsTab: View {
                 showNotationDialog = true
             } label: {
                 HStack {
-                    Text(GameNotation(rawValue: engine.notationName)?.rawValue ?? engine.notationName)
+                    Text(GameNotation(rawValue: engine.notationName)?.displayName ?? engine.notationName)
                         .foregroundStyle(.primary)
                     Spacer()
                     Image(systemName: "chevron.up.chevron.down")
@@ -455,7 +455,7 @@ struct OptionsTab: View {
                 titleVisibility: .visible
             ) {
                 ForEach(GameNotation.allCases, id: \.self) { n in
-                    Button(n.rawValue) { engine.setNotation(n.rawValue) }
+                    Button(n.displayName) { engine.setNotation(n.rawValue) }
                 }
                 Button("Cancel", role: .cancel) {}
             }
@@ -493,10 +493,10 @@ struct OptionsTab: View {
 
     private var refreshRateDescription: String {
         switch uiRefreshRate {
-        case 10: "Maximum battery savings — lightest on your device"
-        case 15: "Great battery life — recommended for most players"
-        case 20: "Balanced — smoother updates with moderate battery use"
-        default: "Smoothest — highest refresh rate, uses more battery"
+        case 10: "最省电——对设备负担最轻"
+        case 15: "续航出色——适合大多数玩家"
+        case 20: "均衡——画面更流畅，耗电适中"
+        default: "最流畅——刷新率最高，耗电更多"
         }
     }
 }
@@ -562,7 +562,7 @@ private struct CreditsSheet: View {
                 .padding()
             }
             .background(GameColor.baseBackground)
-            .adaptiveSheetTitle("Credits")
+            .adaptiveSheetTitle("制作名单")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }

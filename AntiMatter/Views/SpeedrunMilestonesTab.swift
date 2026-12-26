@@ -27,7 +27,7 @@ struct SpeedrunMilestonesTab: View {
             VStack(alignment: .leading, spacing: 14) {
                 runHeader
                 Toggle(isOn: $displayAll) {
-                    Text(verbatim: "Describe all milestones")
+                    Text(verbatim: "描述所有里程碑")
                         .font(.subheadline)
                 }
                 .onChange(of: displayAll) { _, newValue in
@@ -52,20 +52,20 @@ struct SpeedrunMilestonesTab: View {
     @ViewBuilder
     private var runHeader: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(verbatim: "Speedrun")
+            Text(verbatim: "速通")
                 .font(.title2.weight(.bold))
                 .foregroundStyle(GameColor.celestials)
             let q = engine.speedrunQuick
             if q.isActive {
-                Text(verbatim: "Run: \(q.name.isEmpty ? "—" : q.name)")
+                Text(verbatim: "速通：\(q.name.isEmpty ? "—" : q.name)")
                     .font(.subheadline)
-                Text(verbatim: "Time since start: \(formatElapsed(q.elapsedMs, hasStarted: q.hasStarted))")
+                Text(verbatim: "开始后经过时间：\(formatElapsed(q.elapsedMs, hasStarted: q.hasStarted))")
                     .font(.subheadline)
-                Text(verbatim: history.isSegmented ? "Segment type: Segmented" : "Segment type: Single-segment")
+                Text(verbatim: history.isSegmented ? "分段类型：分段式" : "分段类型：单段式")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             } else {
-                Text(verbatim: "No active speedrun.")
+                Text(verbatim: "没有进行中的速通。")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -94,7 +94,7 @@ struct SpeedrunMilestonesTab: View {
         engine.loadSpeedrunHistory { state in self.history = state }
         engine.loadSpeedrunMilestonesMeta { all, startStr, started in
             self.displayAll = all
-            self.startTimeStr = startStr.isEmpty ? "Speedrun not started yet." : startStr
+            self.startTimeStr = startStr.isEmpty ? "速通尚未开始。" : startStr
             self.hasStarted = started
         }
     }

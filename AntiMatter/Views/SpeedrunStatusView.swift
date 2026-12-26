@@ -74,10 +74,10 @@ struct SpeedrunStatusView: View {
         // Name is resolved JS-side from GameDatabase.speedrunMilestones (see
         // _nativeSpeedrunQuick). Fall back to the id only in the rare window
         // before the JS name is populated.
-        let name = s.mostRecentName.isEmpty ? "Milestone #\(s.mostRecentId)" : s.mostRecentName
+        let name = s.mostRecentName.isEmpty ? "里程碑 #\(s.mostRecentId)" : s.mostRecentName
         let split = formatElapsed(s.mostRecentMs, hasStarted: true)
         // Compact prefix to fit the iPhone subtitle row width.
-        return "last: \(name) (\(split))"
+        return "上次：\(name)（\(split)）"
     }
 
     private func formatElapsed(_ ms: Double, hasStarted: Bool) -> String {

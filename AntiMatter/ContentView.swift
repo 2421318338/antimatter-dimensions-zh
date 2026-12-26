@@ -163,7 +163,7 @@ struct GameShell: View {
     /// inside `ChallengeHeaderRow` (challenge OR celestial reality).
     private var headerHasChallengeBanner: Bool {
         let inChallenge = !engine.challengeDisplayText.isEmpty &&
-            !engine.challengeDisplayText.contains("no active challenges")
+            !engine.challengeDisplayText.contains("无激活挑战")
         return inChallenge || !engine.currentCelestialReality.isEmpty
     }
 
@@ -360,7 +360,7 @@ private struct ChallengeHeaderRow: View {
 
     private var isInChallenge: Bool {
         !engine.challengeDisplayText.isEmpty &&
-        !engine.challengeDisplayText.contains("no active challenges")
+        !engine.challengeDisplayText.contains("无激活挑战")
     }
 
     private var isInCelestialReality: Bool {
@@ -384,7 +384,7 @@ private struct ChallengeHeaderRow: View {
     private var exitText: String {
         if isInChallenge { return "Exit Challenge" }
         if engine.pelleDoomed { return "" }
-        if isInCelestialReality { return "Exit Reality" }
+        if isInCelestialReality { return "退出现实" }
         return ""
     }
 
@@ -411,14 +411,14 @@ private struct ChallengeHeaderRow: View {
                 // Web `HeaderChallengeEffects.vue` — visible while
                 // `Enslaved.canTickHintTimer`, counting down to the
                 // 5-hour threshold that unlocks the hints system.
-                Text("The Nameless Ones are helping you look for cracks in their Reality — they can give you some advice in \(engine.enslavedHintTimerText)")
+                Text("无名氏正在帮你寻找他们现实中的裂痕 — 他们会在 \(engine.enslavedHintTimerText) 后给你一些建议")
                     .font(.system(size: 11, weight: .medium).monospacedDigit())
                     .foregroundStyle(GameColor.enslaved.readableOnDark())
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
             if !engine.laitelaRunEntropyText.isEmpty {
-                Text("Entropy: \(engine.laitelaRunEntropyText)")
+                Text("熵：\(engine.laitelaRunEntropyText)")
                     .font(.system(size: 11, weight: .medium).monospacedDigit())
                     .foregroundStyle(GameColor.laitela.readableOnDark())
             }
@@ -435,8 +435,8 @@ private struct ChallengeHeaderRow: View {
         // Web `HeaderChallengeDisplay.vue` rewrites the banner to add
         // "Good luck." when in Pelle's permanent Doomed Reality.
         let bannerText: String = engine.pelleDoomed && !isInChallenge
-            ? "You are currently in a Doomed Reality. Good luck."
-            : "You are currently in \(combinedLabel)"
+            ? "你当前身处末日现实。祝你好运。"
+            : "你当前身处 \(combinedLabel)"
         return HStack(spacing: 8) {
             Text(bannerText)
                 .font(.system(size: 12, weight: .bold))
@@ -533,7 +533,7 @@ private struct BlackHoleHeaderRow: View {
                 GameButton(theme: .enslaved, isEnabled: engine.headerCanDischarge) {
                     engine.dischargeEnslavedBlackHole()
                 } label: {
-                    Text("Discharge: \(engine.headerStoredTimeText)")
+                    Text("释放：\(engine.headerStoredTimeText)")
                         .font(.system(size: 11, weight: .bold).monospacedDigit())
                         .padding(.vertical, 6)
                         .lineLimit(1)
@@ -603,7 +603,7 @@ struct GameHeaderView: View {
                     // Left column — EP display / Unlock ID / Eternity button
                     VStack(spacing: 6) {
                         if engine.eternityUnlocked {
-                            Text("\(Text(engine.currentEP).foregroundStyle(GameColor.eternity).font(.system(size: 17, weight: .bold).monospacedDigit())) Eternity \(engine.currentEP == "1" ? "Point" : "Points")")
+                            Text("\(Text(engine.currentEP).foregroundStyle(GameColor.eternity).font(.system(size: 17, weight: .bold).monospacedDigit())) 永恒点数")
                                 .foregroundStyle(.white.opacity(0.7))
                                 .font(.system(size: 13).monospacedDigit())
                         }
@@ -677,7 +677,7 @@ struct GameHeaderView: View {
                     // Right column — IP + Big Crunch button
                     VStack(spacing: 6) {
                         if engine.infinityUnlocked {
-                            Text("\(Text(engine.currentIP).foregroundStyle(colorInfinity).font(.system(size: 17, weight: .bold).monospacedDigit())) Infinity \(engine.currentIP == "1" ? "Point" : "Points")")
+                            Text("\(Text(engine.currentIP).foregroundStyle(colorInfinity).font(.system(size: 17, weight: .bold).monospacedDigit())) 无限点数")
                                 .foregroundStyle(.white.opacity(0.7))
                                 .font(.system(size: 13).monospacedDigit())
                         }
@@ -728,13 +728,13 @@ struct GameHeaderView: View {
     private var nextIDText: String {
         if inf.nextIDCanUnlock {
             return inf.nextIDHasIPUnlock
-                ? "Unlock a new type of Dimension."
-                : "Unlock a new Infinity Dimension."
+                ? "解锁一种新维度。"
+                : "解锁一个新的无限维度。"
         }
         if inf.nextIDHasIPUnlock {
-            return "Reach \(inf.nextIDIPRequirement) Infinity Points and \(inf.nextIDAmRequirement) antimatter to unlock a new type of Dimension."
+            return "达到 \(inf.nextIDIPRequirement) IP 和 \(inf.nextIDAmRequirement) 反物质以解锁一种新维度。"
         }
-        return "Reach \(inf.nextIDAmRequirement) antimatter to unlock a new Infinity Dimension."
+        return "达到 \(inf.nextIDAmRequirement) 反物质以解锁一个新的无限维度。"
     }
 
 }
@@ -764,57 +764,57 @@ private struct EternityButtonView: View {
             VStack(spacing: 2) {
                 if !canEternity {
                     // Cannot eternity — show goal
-                    Text("Reach \(inf.eternityGoal)")
+                    Text("达到 \(inf.eternityGoal)")
                         .font(.system(size: 12, weight: .bold))
-                    Text("Infinity Points")
+                    Text("无限点数")
                         .font(.system(size: 11, weight: .semibold))
                 } else if !inf.eternityUnlocked {
                     // First time — flavor text
-                    Text("Other times await...\nI need to become Eternal")
+                    Text("其他时刻在等待……\n我需要成为永恒")
                         .font(.system(size: 12, weight: .bold))
                         .multilineTextAlignment(.center)
                 } else if inf.isInEternityChallenge {
                     // In Eternity Challenge
                     if !canEternity {
                         // Can't eternity yet — show IP goal
-                        Text("Other challenges await...")
+                        Text("其他挑战在等待……")
                             .font(.system(size: 12, weight: .bold))
-                        Text("Reach \(inf.eternityGoal) IP")
+                        Text("达到 \(inf.eternityGoal) IP")
                             .font(.system(size: 11, weight: .medium))
                     } else if inf.ecFullyCompleted {
-                        Text("Other challenges await...")
+                        Text("其他挑战在等待……")
                             .font(.system(size: 12, weight: .bold))
-                        Text("(This challenge is already fully completed)")
+                        Text("（此挑战已全部完成）")
                             .font(.system(size: 11, weight: .medium))
                     } else {
-                        Text("Other challenges await...")
+                        Text("其他挑战在等待……")
                             .font(.system(size: 12, weight: .bold))
-                        Text("\(inf.ecGainedCompletions) completion\(inf.ecGainedCompletions == 1 ? "" : "s") on Eternity")
+                        Text("永恒时将获得 \(inf.ecGainedCompletions) 次完成")
                             .font(.system(size: 11, weight: .medium))
                         if !inf.ecFailedRestriction.isEmpty {
                             Text(inf.ecFailedRestriction)
                                 .font(.system(size: 10, weight: .medium))
                         } else if inf.ecHasMoreCompletions && !inf.ecNextGoalAt.isEmpty {
-                            Text("Next goal at \(inf.ecNextGoalAt) IP")
+                            Text("下一个目标：\(inf.ecNextGoalAt) IP")
                                 .font(.system(size: 10, weight: .medium))
                         }
                     }
                 } else if inf.isDilationActive {
                     // Dilation — show tachyon particle gain
-                    Text("Eternity for \(inf.dilationTachyonGain)")
+                    Text("永恒获得 \(inf.dilationTachyonGain)")
                         .font(.system(size: 12, weight: .bold))
-                    Text("Tachyon Particles")
+                    Text("超光速粒子")
                         .font(.system(size: 11, weight: .semibold))
                 } else {
                     // Normal — show EP gain and rates
-                    Text("Eternity for \(inf.gainedEP) EP")
+                    Text("永恒获得 \(inf.gainedEP) EP")
                         .font(.system(size: 12, weight: .bold))
                     if inf.showEPRate {
-                        Text("Current: \(inf.currentEPRate) EP/min")
+                        Text("当前：\(inf.currentEPRate) EP/分")
                             .font(.system(size: 10, weight: .medium))
-                        Text("Peak: \(inf.peakEPRate) EP/min")
+                        Text("峰值：\(inf.peakEPRate) EP/分")
                             .font(.system(size: 10, weight: .medium))
-                        Text("at \(inf.peakEPRateVal) EP")
+                        Text("@ \(inf.peakEPRateVal) EP")
                             .font(.system(size: 10, weight: .medium))
                     }
                 }
@@ -848,17 +848,17 @@ private struct RealityButtonView: View {
         VStack(spacing: 2) {
             if !hasStudy {
                 // Post-Reality reset: study not yet re-bought
-                Text("Purchase the study in the Eternity tab to unlock a new Reality")
+                Text("在永恒标签页购买该研究以解锁新现实")
                     .font(.system(size: 12, weight: .bold))
                     .multilineTextAlignment(.center)
             } else if !canReality {
                 // Study bought but EP too low
-                Text("Get 1e4000 Eternity Points to unlock a new Reality")
+                Text("获得 1e4000 永恒点数以解锁新现实")
                     .font(.system(size: 12, weight: .bold))
                     .multilineTextAlignment(.center)
             } else {
                 // Can reality
-                Text("Make a new Reality")
+                Text("创造新现实")
                     .font(.system(size: 13, weight: .bold))
                 Text("\(inf.gainedRM) \(inf.machineStats)")
                     .font(.system(size: 11, weight: .medium).monospacedDigit())
@@ -891,7 +891,7 @@ private struct PelleRealityShardsReadout: View {
     let engine: GameEngine
 
     var body: some View {
-        Text("You have \(Text(engine.pelleRealityShardsText).foregroundStyle(GameColor.pelle.readableOnDark()).fontWeight(.bold)) Reality Shards.")
+        Text("你拥有 \(Text(engine.pelleRealityShardsText).foregroundStyle(GameColor.pelle.readableOnDark()).fontWeight(.bold)) 现实碎片。")
             .font(.system(size: 14))
             .foregroundStyle(.white.opacity(0.85))
             .multilineTextAlignment(.center)
@@ -911,12 +911,12 @@ private struct PelleArmageddonHeaderButton: View {
     var body: some View {
         let canArm = engine.pelleCanArmageddon
         VStack(spacing: 2) {
-            Text("You cannot escape a Doomed Reality!")
+            Text("你无法逃离末日现实！")
                 .font(.system(size: 12, weight: .bold))
                 .multilineTextAlignment(.center)
-            Text("Armageddon for \(Text(engine.pelleRemnantsGainText).foregroundStyle(GameColor.pelle.readableOnDark()).fontWeight(.bold)) Remnants")
+            Text("末日决战消耗 \(Text(engine.pelleRemnantsGainText).foregroundStyle(GameColor.pelle.readableOnDark()).fontWeight(.bold)) 残余")
                 .font(.system(size: 13, weight: .bold).monospacedDigit())
-            Text("Reality Shards \(Text(engine.pelleRealityShardsPerSecText).foregroundStyle(GameColor.pelle.readableOnDark())) ➔ \(Text(engine.pelleRealityShardsRateAfterText).foregroundStyle(GameColor.pelle.readableOnDark()))")
+            Text("现实碎片 \(Text(engine.pelleRealityShardsPerSecText).foregroundStyle(GameColor.pelle.readableOnDark())) ➔ \(Text(engine.pelleRealityShardsRateAfterText).foregroundStyle(GameColor.pelle.readableOnDark()))")
                 .font(.system(size: 11, weight: .medium).monospacedDigit())
         }
         .foregroundStyle(canArm ? GameColor.pelle.readableOnDark() : .gray)
@@ -957,23 +957,23 @@ private struct BigCrunchButtonView: View {
         } label: {
             VStack(spacing: 2) {
                 if tessGlow {
-                    Text("You have enough Infinity Points\nto buy a Tesseract")
+                    Text("你的无限点数足够\n购买一个超立方体")
                 } else if inf.canCrunch {
                     if inf.inAntimatterChallenge {
-                        Text("Big Crunch to\ncomplete the challenge")
+                        Text("进行大坍缩以\n完成挑战")
                     } else if inf.showIPRate {
-                        Text("Big Crunch for \(inf.gainedIP) IP")
-                        Text("Current: \(inf.currentIPRate) IP/min")
+                        Text("大坍缩获得 \(inf.gainedIP) IP")
+                        Text("当前：\(inf.currentIPRate) IP/分")
                             .font(.system(size: 10, weight: .regular))
-                        Text("Peak: \(inf.peakIPRate) IP/min")
+                        Text("峰值：\(inf.peakIPRate) IP/分")
                             .font(.system(size: 10, weight: .regular))
-                        Text("at \(inf.peakIPRateVal) IP")
+                        Text("@ \(inf.peakIPRateVal) IP")
                             .font(.system(size: 10, weight: .regular))
                     } else {
-                        Text("Big Crunch for\n\(inf.gainedIP) Infinity Points")
+                        Text("大坍缩获得\n\(inf.gainedIP) 无限点数")
                     }
                 } else {
-                    Text("Reach \(inf.infinityGoal)\nantimatter")
+                    Text("达到 \(inf.infinityGoal)\n反物质")
                 }
             }
             .font(.system(size: 12, weight: .bold))
@@ -1006,7 +1006,7 @@ private struct BigCrunchButtonView: View {
 private struct AntimatterReadout: View {
     let engine: GameEngine
     var body: some View {
-        Text("You have \(Text(engine.antimatter).foregroundStyle(GameColor.antimatter).font(.system(size: 28, weight: .bold).monospacedDigit())) antimatter.")
+        Text("你拥有 \(Text(engine.antimatter).foregroundStyle(GameColor.antimatter).font(.system(size: 28, weight: .bold).monospacedDigit())) 反物质。")
             .foregroundStyle(.white)
             .font(.system(size: 15).monospacedDigit())
             .multilineTextAlignment(.center)
@@ -1017,7 +1017,7 @@ private struct AntimatterReadout: View {
 private struct AntimatterRateReadout: View {
     let engine: GameEngine
     var body: some View {
-        Text("You are getting \(engine.antimatterPerSec) antimatter per second.")
+        Text("你每秒获得 \(engine.antimatterPerSec) 反物质。")
             .font(.system(size: 13).monospacedDigit())
             .foregroundStyle(.white.opacity(0.6))
     }
@@ -1028,7 +1028,7 @@ private struct AntimatterRateReadout: View {
 private struct RealityMachinesReadout: View {
     let engine: GameEngine
     var body: some View {
-        Text("You have \(Text(engine.currentRMHeaderDisplay).foregroundStyle(GameColor.reality)) Reality Machines.")
+        Text("你拥有 \(Text(engine.currentRMHeaderDisplay).foregroundStyle(GameColor.reality)) 现实机器。")
             .foregroundStyle(.white.opacity(0.6))
             .font(.system(size: 13).monospacedDigit())
     }
@@ -1041,8 +1041,8 @@ private struct TickspeedReadout: View {
     let engine: GameEngine
     var body: some View {
         VStack(spacing: 2) {
-            Text("ADs produce \(engine.tickspeedMultiplier) faster per Tickspeed upgrade")
-            Text("Total Tickspeed: \(engine.tickspeedPerSecond) / sec")
+            Text("每次计数频率升级使反物质维度生产速度 ×\(engine.tickspeedMultiplier)")
+            Text("总计数频率：\(engine.tickspeedPerSecond)/秒")
         }
         .font(.system(size: 11).monospacedDigit())
         .foregroundStyle(.white.opacity(0.5))

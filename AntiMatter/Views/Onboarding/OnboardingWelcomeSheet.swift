@@ -37,7 +37,7 @@ struct OnboardingWelcomeSheet: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(GameColor.baseBackground.ignoresSafeArea())
-            .adaptiveSheetTitle("Welcome")
+            .adaptiveSheetTitle("欢迎")
         }
         .presentationDetents([.medium, .large])
     }

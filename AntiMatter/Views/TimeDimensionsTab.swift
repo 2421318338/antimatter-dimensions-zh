@@ -103,17 +103,17 @@ private struct TimeDimensionsInfoSection: View {
         DisclosureGroup(isExpanded: $infoExpanded) {
             VStack(spacing: 4) {
                 // "You've gained X Tickspeed upgrades from Y Time Shards."
-                Text("You've gained \(Text("\(info.totalTickspeedUpgrades)").foregroundStyle(GameColor.eternity)) Tickspeed upgrades from \(Text(info.timeShards).foregroundStyle(GameColor.eternity)) Time Shards.")
+                Text("你从 \(Text(info.timeShards).foregroundStyle(GameColor.eternity)) 个时间碎片中获得了 \(Text("\(info.totalTickspeedUpgrades)").foregroundStyle(GameColor.eternity)) 次加速器升级。")
                     .foregroundStyle(.secondary)
                     .font(.subheadline.monospacedDigit())
 
                 // "Next upgrade at {threshold}, increasing by {mult}."
-                Text("Next upgrade at \(Text(info.upgradeThreshold).foregroundStyle(GameColor.eternity)), increasing by \(Text(info.multPerTickspeed).foregroundStyle(GameColor.eternity)).")
+                Text("下一次升级在 \(Text(info.upgradeThreshold).foregroundStyle(GameColor.eternity))，提高 \(Text(info.multPerTickspeed).foregroundStyle(GameColor.eternity))。")
                     .foregroundStyle(.secondary)
                     .font(.caption.monospacedDigit())
 
                 // "You are getting {rate} Time Shards per second."
-                Text("You are getting \(Text(info.shardsPerSecond).foregroundStyle(GameColor.eternity)) Time Shards per second.")
+                Text("你每秒获得 \(Text(info.shardsPerSecond).foregroundStyle(GameColor.eternity)) 个时间碎片。")
                     .foregroundStyle(.secondary)
                     .font(.caption.monospacedDigit())
             }
@@ -121,7 +121,7 @@ private struct TimeDimensionsInfoSection: View {
             .frame(maxWidth: .infinity)
             .padding(.top, 2)
         } label: {
-            Text("You've gained \(Text("\(info.totalTickspeedUpgrades)").foregroundStyle(GameColor.eternity)) Tickspeed upgrades.")
+            Text("你获得了 \(Text("\(info.totalTickspeedUpgrades)").foregroundStyle(GameColor.eternity)) 次加速器升级。")
                 .foregroundStyle(.secondary)
                 .font(.subheadline.monospacedDigit())
         }
@@ -293,7 +293,7 @@ private struct TimeDimensionRow: View, Equatable {
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.5)
                         } else {
-                            Text("Cost: \(dim.cost) EP")
+                            Text("花费：\(dim.cost) EP")
                                 .font(.caption.weight(.semibold).monospacedDigit())
                                 .lineLimit(2)
                                 .minimumScaleFactor(0.6)

@@ -25,7 +25,7 @@ struct GlyphSetRecordsTab: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 if state.records.isEmpty {
-                    Text(verbatim: "No glyph set records yet.")
+                    Text(verbatim: "还没有符文套装记录。")
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, alignment: .center)
                         .padding(.top, 60)

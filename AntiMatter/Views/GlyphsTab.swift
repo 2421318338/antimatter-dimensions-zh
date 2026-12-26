@@ -359,7 +359,7 @@ private struct GlyphsTabContent: View {
                     .padding(.horizontal, 8)
 
                     if state.peekLevel > 0 {
-                        Text("Level \(state.peekLevel)")
+                        Text("等级 \(state.peekLevel)")
                             .font(.caption.monospacedDigit())
                             .foregroundStyle(.secondary)
                     }
@@ -376,7 +376,7 @@ private struct GlyphsTabContent: View {
                 }
             }
         } else {
-            Text("Purchase the Reality study to see\nthis Reality's Glyph choices")
+            Text("购买现实研究以查看\n本现实的符文选择")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -393,7 +393,7 @@ private struct GlyphsTabContent: View {
     private var resetRealityButton: some View {
         // While Doomed, this same button restarts the current Armageddon
         // (Pelle's only "reset" affordance) — relabel to match.
-        let label = engine.pelleDoomed ? "Start this Armageddon over" : "Start this Reality over"
+        let label = engine.pelleDoomed ? "重新开始本次末日决战" : "重新开始本次现实"
         return GameButton(borderColor: GameColor.badPink, isEnabled: true) {
             engine.resetReality()
         } label: {
@@ -487,30 +487,30 @@ private struct GlyphsTabContent: View {
             // Pelle-themed (red) for visual consistency with the rest of the
             // doomed UI surface (banners, struck-through milestones, etc).
             return AmplifyCopy(
-                text: "You cannot amplify Doomed Realities.",
+                text: "无法增幅末日现实。",
                 theme: .pelle, isEnabled: false
             )
         }
         if e.amplifyIsInCelestialReality {
             return AmplifyCopy(
-                text: "You cannot amplify Celestial Realities.",
+                text: "无法增幅天神现实。",
                 theme: .enslaved, isEnabled: false
             )
         }
         if !e.amplifyCanAmplify && !e.amplifyIsActive {
             return AmplifyCopy(
-                text: "Not enough stored real time to amplify.",
+                text: "储存的现实时间不足，无法增幅。",
                 theme: .enslaved, isEnabled: false
             )
         }
         if e.amplifyIsActive {
             return AmplifyCopy(
-                text: "Will be amplified — All rewards ×\(e.amplifyRatio)",
+                text: "将被增幅 — 所有奖励 ×\(e.amplifyRatio)",
                 theme: .enslaved, isEnabled: true
             )
         }
         return AmplifyCopy(
-            text: "Amplify this Reality — All rewards ×\(e.amplifyRatio)",
+            text: "增幅此现实 — 所有奖励 ×\(e.amplifyRatio)",
             theme: .enslaved, isEnabled: true
         )
     }
@@ -811,7 +811,7 @@ private struct GlyphsTabContent: View {
         let colorsOn = state.glyphTextColors
         let content = VStack(alignment: .center, spacing: 6) {
             if engine.pelleDoomed {
-                Text("Glyph Rarity is set to \(pelle.glyphRarityText) and Level is capped at \(levelText).")
+                Text("符文稀有度设为 \(pelle.glyphRarityText)，等级上限为 \(levelText)。")
                     .font(.caption)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(GameColor.pelle.readableOnDark())
@@ -846,7 +846,7 @@ private struct GlyphsTabContent: View {
                 // Only the word "Italic" is itself italic — it demonstrates
                 // the style applied to capped effects below. Web
                 // `CurrentGlyphEffects.vue:108`.
-                Text("\(Text("Italic").italic()) effects have been slightly reduced due to a softcap")
+                Text("\(Text("斜体").italic()) 效果因软上限而略微降低")
                     .font(.caption2)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.secondary)
@@ -907,19 +907,18 @@ private struct GlyphsTabContent: View {
         var parts: [Text] = []
         if hasEffarig {
             let c = GameColor.effarig.readableOnDark()
-            parts.append(Text("Effarig").foregroundStyle(colorsOn ? c : .white))
+            parts.append(Text("鹿颈长").foregroundStyle(colorsOn ? c : .white))
         }
         if hasReality {
             let c = GameColor.reality.readableOnDark()
-            parts.append(Text("Reality").foregroundStyle(colorsOn ? c : .white))
+            parts.append(Text("现实").foregroundStyle(colorsOn ? c : .white))
         }
-        let pluralSuffix = parts.count > 1 ? " each." : "."
-        var result = Text("You cannot have more than one ")
+        var result = Text("不能同时装备超过一个 ")
         for (i, p) in parts.enumerated() {
-            if i > 0 { result = Text("\(result)\(Text(" or "))") }
+            if i > 0 { result = Text("\(result)\(Text("或"))") }
             result = Text("\(result)\(p)")
         }
-        result = Text("\(result)\(Text(" Glyph equipped" + pluralSuffix))")
+        result = Text("\(result)\(Text(" 符文。"))")
         return result
     }
 
@@ -976,7 +975,7 @@ private struct GlyphsTabContent: View {
                         // Pre-formatted JS-side via `formatX(teresaMult, 2, 2)` —
                         // a Double `5.15e46` rendered by Swift's `%.2f` would
                         // produce the raw 47-digit string.
-                        Text("Glyph sacrifice values are multiplied by \(state.teresaMultText); Teresa was last done at \(state.lastMachinesText).")
+                        Text("符文献祭值乘以 \(state.teresaMultText)；特蕾莎上次完成于 \(state.lastMachinesText)。")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -1057,31 +1056,31 @@ private struct GlyphsTabContent: View {
                     .italic()
                     .foregroundStyle(.secondary)
             } else {
-                Text("Glyph types will have one of their effects improved when their Glyph type's total sacrifice value is above:")
+                Text("当某符文类型的总献祭值超过以下数值时，该类型符文的某个效果会得到提升：")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
 
-                Text("\(state.additionThresholdText) - an additional secondary effect")
+                Text("\(state.additionThresholdText) - 额外的次要效果")
                     .font(.caption.weight(.semibold).monospacedDigit())
                     .foregroundStyle(colorsOn ? addColor : .white)
                     .glyphTextHalo(color: addColor, enabled: colorsOn)
                     .fixedSize(horizontal: false, vertical: true)
 
-                Text("\(state.empowermentThresholdText) - formula drastically improved")
+                Text("\(state.empowermentThresholdText) - 公式大幅提升")
                     .font(.caption.weight(.semibold).monospacedDigit())
                     .foregroundStyle(colorsOn ? empColor : .white)
                     .glyphTextHalo(color: empColor, enabled: colorsOn)
                     .fixedSize(horizontal: false, vertical: true)
 
-                Text("\(state.boostingThresholdText) - a boost depending on Glyph Sacrifice")
+                Text("\(state.boostingThresholdText) - 根据符文献祭提供增益")
                     .font(.caption.weight(.semibold).monospacedDigit())
                     .foregroundStyle(colorsOn ? bstColor : .white)
                     .glyphTextHalo(color: bstColor, enabled: colorsOn)
                     .fixedSize(horizontal: false, vertical: true)
 
                 if !state.maxSacrificeText.isEmpty {
-                    Text("All effects from Glyph Sacrifice can no longer be increased once they reach \(state.maxSacrificeText).")
+                    Text("符文献祭的所有效果达到 \(state.maxSacrificeText) 后便无法再提高。")
                         .font(.caption2.monospacedDigit())
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -1202,9 +1201,9 @@ private struct GlyphsTabContent: View {
     /// 0 = Sacrifice, 1 = Refine, 2 = Refine to cap, then sacrifice.
     private var sacrificeTypeCard: some View {
         let options: [(Int, String, String)] = [
-            (0, "Always sacrifice",        "flame.fill"),
-            (1, "Always refine",           "flask.fill"),
-            (2, "Refine to cap,\nthen sacrifice", "arrow.triangle.branch")
+            (0, "始终献祭",        "flame.fill"),
+            (1, "始终精炼",           "flask.fill"),
+            (2, "精炼至上限，\n然后献祭", "arrow.triangle.branch")
         ]
         let current = engine.effarigGlyphFilter?.trashMode ?? 0
         return VStack(alignment: .leading, spacing: 8) {
@@ -1296,18 +1295,18 @@ private struct GlyphsTabContent: View {
                             sortButton("Sort by Effect", font: buttonFont, padV: buttonPadV) { engine.sortGlyphsByEffect() }
                             sortButton("Sort by Score", font: buttonFont, padV: buttonPadV) { engine.sortGlyphsByScore() }
                         }
-                        sortButton("Collapse Empty", font: buttonFont, padV: buttonPadV) { engine.collapseEmptyGlyphSlots() }
+                        sortButton("折叠空行", font: buttonFont, padV: buttonPadV) { engine.collapseEmptyGlyphSlots() }
                     } else {
                         HStack(spacing: 6) {
                             sortButton("Sort by Effect", font: buttonFont, padV: buttonPadV) { engine.sortGlyphsByEffect() }
-                            sortButton("Collapse Empty", font: buttonFont, padV: buttonPadV) { engine.collapseEmptyGlyphSlots() }
+                            sortButton("折叠空行", font: buttonFont, padV: buttonPadV) { engine.collapseEmptyGlyphSlots() }
                         }
                     }
                 }
 
                 // Protected rows
                 HStack(spacing: compact ? 10 : 6) {
-                    Text("Protected: \(state.protectedRows) row\(state.protectedRows == 1 ? "" : "s")")
+                    Text("已保护：\(state.protectedRows) 行")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
 
@@ -1338,7 +1337,7 @@ private struct GlyphsTabContent: View {
                     .allowsHitTesting(state.protectedRows < state.totalSlots / 10 - 1)
                 }
                 #if DEBUG
-                sortButton("Give 4× Each Type (Lvl 10000, Max Rarity)", font: buttonFont, padV: buttonPadV) {
+                sortButton("每种类型给予 4×（等级 10000，最高稀有度）", font: buttonFont, padV: buttonPadV) {
                     // Single eval handles all types — cheaper than 24 separate
                     // jsAsync hops, and lets the type list be conditional on
                     // whether Effarig Glyphs are unlocked. For each glyph we
@@ -1395,8 +1394,8 @@ private struct GlyphsTabContent: View {
         let toggleFont: Font = compact ? .subheadline : .subheadline
 
         let modes: [String] = {
-            var m = ["None", "Level", "Power", "Effect"]
-            if state.hasGlyphFilter { m.append("Score") }
+            var m = ["无", "等级", "威力", "效果"]
+            if state.hasGlyphFilter { m.append("评分") }
             return m
         }()
         let modeIdx = min(max(state.autoSortMode, 0), modes.count - 1)
@@ -1413,7 +1412,7 @@ private struct GlyphsTabContent: View {
             .padding(.bottom, 2)
 
             VStack(spacing: compact ? 8 : 6) {
-                sortButton("Auto-sort Mode: \(modes[modeIdx])", font: buttonFont, padV: buttonPadV) {
+                sortButton("自动排序模式：\(modes[modeIdx])", font: buttonFont, padV: buttonPadV) {
                     let next = (modeIdx + 1) % modes.count
                     engine.setGlyphAutoSort(next)
                 }
@@ -1464,20 +1463,20 @@ private struct GlyphsTabContent: View {
         let buttonFont: Font = compact ? .subheadline.weight(.medium) : .caption.weight(.medium)
         let buttonPadV: CGFloat = compact ? 10 : 10
         let headerFont: Font = compact ? .subheadline.weight(.bold) : .subheadline.weight(.bold)
-        let verb = state.isRefining ? "Refine" : (state.sacrificeUnlocked ? "Sacrifice" : "Delete")
+        let verb = state.isRefining ? "精炼" : (state.sacrificeUnlocked ? "献祭" : "删除")
 
         return VStack(alignment: .leading, spacing: compact ? 10 : 8) {
-            Text("Remove weaker Glyphs")
+            Text("移除较弱的符文")
                 .font(headerFont)
                 .foregroundStyle(.secondary)
                 .padding(.bottom, 2)
 
             VStack(spacing: compact ? 8 : 6) {
-                sortButton("Purge Glyphs", font: buttonFont, padV: buttonPadV) { engine.purgeGlyphs() }
-                sortButton("Harsh Purge Glyphs", font: buttonFont, padV: buttonPadV) { engine.harshPurgeGlyphs() }
-                sortButton("\(verb) all unprotected Glyphs", font: buttonFont, padV: buttonPadV) { engine.deleteAllUnprotectedGlyphs() }
+                sortButton("清除符文", font: buttonFont, padV: buttonPadV) { engine.purgeGlyphs() }
+                sortButton("严格清除符文", font: buttonFont, padV: buttonPadV) { engine.harshPurgeGlyphs() }
+                sortButton("\(verb)所有未保护的符文", font: buttonFont, padV: buttonPadV) { engine.deleteAllUnprotectedGlyphs() }
                 if state.hasGlyphFilter {
-                    sortButton("\(verb) all Glyphs rejected by filtering", font: buttonFont, padV: buttonPadV) { engine.deleteAllRejectedGlyphs() }
+                    sortButton("\(verb)所有被过滤拒绝的符文", font: buttonFont, padV: buttonPadV) { engine.deleteAllRejectedGlyphs() }
                 }
             }
         }
@@ -1766,7 +1765,7 @@ private struct PeekGlyphsSheet: View {
                         .font(.title2.weight(.bold))
 
                     if level > 0 {
-                        Text("Projected Glyph Level: \(level)")
+                        Text("预计符文等级：\(level)")
                             .font(.headline.monospacedDigit())
                             .foregroundStyle(GameColor.reality)
                     }
@@ -1934,10 +1933,10 @@ private struct GlyphInstabilityNotice: View {
             Text("Glyphs are becoming unstable.")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.secondary)
-            Text("Glyph levels higher than \(fmt(instabilityThreshold)) are harder to reach.")
+            Text("高于 \(fmt(instabilityThreshold)) 级的符文等级更难达到。")
                 .font(.caption)
                 .foregroundStyle(.secondary)
-            Text("This effect is even stronger above level \(fmt(hyperInstabilityThreshold)).")
+            Text("高于 \(fmt(hyperInstabilityThreshold)) 级时此效果更强。")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -1955,7 +1954,7 @@ private struct PelleGlyphsDisabledBanner: View {
             Text("Glyph equipping is disabled while Doomed.")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(GameColor.pelle.readableOnDark())
-            Text("Buy the \"Re-enable Glyph equipping\" Pelle upgrade to restore it.")
+            Text("购买“重新启用符文装备”佩勒升级以恢复。")
                 .font(.caption)
                 .foregroundStyle(.white.opacity(0.85))
         }

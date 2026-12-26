@@ -63,7 +63,7 @@ struct PelleGalaxyGeneratorPanel: View {
                 .font(.system(size: metrics.isCompact ? 22 : 32, weight: .bold, design: .monospaced))
                 .foregroundStyle(GameColor.pelle.readableOnDark())
             if gg.isUnlocked {
-                Text("Phase \(gg.phase + 1) of 4")
+                Text("阶段 \(gg.phase + 1)/4")
                     .font(.caption2.monospacedDigit())
                     .foregroundStyle(.secondary)
             }
@@ -94,7 +94,7 @@ struct PelleGalaxyGeneratorPanel: View {
         let big = Font.system(size: bigSize, weight: .bold, design: .monospaced)
         let small = Font.system(size: smallSize)
         let valueColor = GameColor.pelleSecondary
-        let line = Text("\(Text("You have a total of ").font(small).foregroundStyle(.secondary))\(Text(gg.galaxiesText).font(big).foregroundStyle(valueColor))\(Text(" Galaxies.  ").font(small).foregroundStyle(.secondary))\(Text("+" + gg.gainPerSecText).font(big).foregroundStyle(valueColor))")
+        let line = Text("\(Text("你总共有 ").font(small).foregroundStyle(.secondary))\(Text(gg.galaxiesText).font(big).foregroundStyle(valueColor))\(Text(" 个星系。  ").font(small).foregroundStyle(.secondary))\(Text("+" + gg.gainPerSecText).font(big).foregroundStyle(valueColor))")
         return line
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity)
@@ -106,13 +106,13 @@ struct PelleGalaxyGeneratorPanel: View {
     private var barLabel: String {
         if gg.isCapped {
             if gg.capRiftCycledName.isEmpty {
-                return gg.sacrificeActive ? "Sacrificing…" : "Generation capped"
+                return gg.sacrificeActive ? "正在献祭…" : "生成已达上限"
             }
             return gg.sacrificeActive
-                ? "Getting rid of all that \(gg.capRiftCycledName)…"
-                : "Sacrifice your \(gg.capRiftCycledName)"
+                ? "正在清除所有那些 \(gg.capRiftCycledName)…"
+                : "献祭你的 \(gg.capRiftCycledName)"
         }
-        return "\(gg.generatedGalaxiesText) / \(gg.capText) Galaxies generated"
+        return "\(gg.generatedGalaxiesText) / \(gg.capText) 个星系已生成"
     }
 
     private var generationBar: some View {
@@ -150,12 +150,12 @@ struct PelleGalaxyGeneratorPanel: View {
                     .lineLimit(2)
                     .minimumScaleFactor(0.6)
                 if gg.sacrificeActive && !gg.sacrificeProgressText.isEmpty {
-                    Text("Drained: \(gg.sacrificeProgressText)" +
+                    Text("已汲取：\(gg.sacrificeProgressText)" +
                          (gg.phaseCompletionText.isEmpty ? "" : "  •  \(gg.phaseCompletionText)"))
                         .font(.system(size: metrics.isCompact ? 9 : 11).monospacedDigit())
                         .foregroundStyle(.white.opacity(0.85))
                 } else if !gg.timeToCapText.isEmpty && !gg.isCapped {
-                    Text("Cap in \(gg.timeToCapText)")
+                    Text("上限还需 \(gg.timeToCapText)")
                         .font(.system(size: metrics.isCompact ? 9 : 11).monospacedDigit())
                         .foregroundStyle(.white.opacity(0.85))
                 }
@@ -238,7 +238,7 @@ private struct PelleGalaxyGenUpgradeCard: View {
                     }
                     .multilineTextAlignment(.center)
                 }
-                Text("Cost: \(upgrade.costText) \(upgrade.costCurrencyName)")
+                Text("花费：\(upgrade.costText) \(upgrade.costCurrencyName)")
                     .font(.system(size: isCompact ? 10 : 11).monospacedDigit())
                     .foregroundStyle(.white.opacity(0.9))
                     .multilineTextAlignment(.center)

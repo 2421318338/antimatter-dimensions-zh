@@ -27,13 +27,13 @@ private enum FilterMode: Int, CaseIterable {
 
     var name: String {
         switch self {
-        case .lowestSacrifice: "Lowest Sacrifice Total"
-        case .effectCount: "Effect Count"
-        case .rarityThreshold: "Rarity Threshold"
-        case .specifiedEffect: "Specified Effects"
-        case .effectScore: "Effect Score"
-        case .lowestAlchemy: "Lowest Alchemy Resource"
-        case .alchemyValue: "Alchemy Value"
+        case .lowestSacrifice: "最低献祭总量"
+        case .effectCount: "效果数量"
+        case .rarityThreshold: "稀有度阈值"
+        case .specifiedEffect: "指定效果"
+        case .effectScore: "效果评分"
+        case .lowestAlchemy: "最低炼金资源"
+        case .alchemyValue: "炼金值"
         }
     }
 
@@ -84,7 +84,7 @@ struct EffarigGlyphFilterSheet: View {
                 }
                 .padding(16)
             }
-            .adaptiveSheetTitle("Glyph Filter")
+            .adaptiveSheetTitle("符文筛选器")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     HStack(spacing: 12) {
@@ -222,7 +222,7 @@ struct EffarigGlyphFilterSheet: View {
     private var modeBody: some View {
         switch currentMode {
         case .lowestSacrifice:
-            infoCard(text: "Glyph score is assigned based on type. Priority is given to Glyphs belonging to the type of which you have the least total Glyph Sacrifice value.\n\nThis mode never keeps Glyphs, but will instead always sacrifice the Glyph it chooses.")
+            infoCard(text: "符文评分根据类型分配。优先保留总符文献祭值最低的类型的符文。\n\n此模式从不保留符文，而是始终献祭它选中的符文。")
 
         case .effectCount:
             effectCountCard
@@ -237,10 +237,10 @@ struct EffarigGlyphFilterSheet: View {
             typePickerSection(mode: .effectScore)
 
         case .lowestAlchemy:
-            infoCard(text: "Glyph score is assigned based on current Alchemy Resource totals. Priority is given to the Glyph type with the lowest associated alchemy resource total.\n\nThis mode never keeps Glyphs.")
+            infoCard(text: "符文评分根据当前炼金资源总量分配。优先保留关联炼金资源总量最低的符文类型。\n\n此模式从不保留符文。")
 
         case .alchemyValue:
-            infoCard(text: "Glyphs will be assigned values based on current refinement value, accounting for the type-specific resource caps. Priority is given to Glyphs which are worth the most alchemy resources; Glyphs which would cause you to hit a cap are effectively worth less.\n\nThis mode never keeps Glyphs.")
+            infoCard(text: "符文将根据当前精炼值分配评分，并计入各类型资源上限。优先保留价值最高的炼金资源符文；会导致你触及上限的符文价值实际上更低。\n\n此模式从不保留符文。")
         }
     }
 

@@ -17,7 +17,7 @@ struct ReplicantiTab: View {
             VStack(spacing: 16) {
                 if engine.pelleDoomed {
                     PelleSimpleDisabledBanner(
-                        text: "Pre-Doom Replicanti speed multipliers are disabled. Replicanti slows down dramatically above 1.80e308."
+                        text: "末日前的复制器速度倍率已被禁用。复制器在超过 1.80e308 后会急剧减慢。"
                     )
                 }
                 if engine.replicantiUnlocked {
@@ -46,12 +46,12 @@ private struct ReplicantiDescriptionSection: View {
         let state = engine.gameState.replicanti
         VStack(spacing: 6) {
             // "You have {amount} Replicanti, translated to"
-            Text("You have \(Text(state.amount).foregroundStyle(GameColor.replicanti)) Replicanti, translated to")
+            Text("你拥有 \(Text(state.amount).foregroundStyle(GameColor.replicanti)) 个复制器，可转化为")
                 .foregroundStyle(.white)
                 .font(.subheadline.monospacedDigit())
 
             // "a {mult} multiplier on all Infinity Dimensions."
-            Text("a \(Text(state.mult).foregroundStyle(GameColor.replicanti)) multiplier on all Infinity Dimensions.")
+            Text("对所有无限维度提供 \(Text(state.mult).foregroundStyle(GameColor.replicanti)) 倍率。")
                 .foregroundStyle(.white)
                 .font(.subheadline.monospacedDigit())
         }
@@ -82,7 +82,7 @@ private struct ReplicantiUnlockSection: View {
                 VStack(spacing: 2) {
                     Text("Unlock Replicanti")
                         .font(.subheadline.weight(.semibold))
-                    Text("Cost: \(state.unlockCost) IP")
+                    Text("花费：\(state.unlockCost) IP")
                         .font(.caption)
                 }
                 .foregroundStyle(.white)
@@ -233,7 +233,7 @@ private struct ReplicantiGalaxyCostInfo: View {
             Text("The Max Replicanti Galaxy upgrade can be purchased endlessly, but costs increase")
                 .font(.caption)
                 .foregroundStyle(.secondary)
-            Text("more rapidly above \(state.distantRG) Replicanti Galaxies and even more so above \(state.remoteRG) Replicanti Galaxies.")
+            Text("在超过 \(state.distantRG) 个遥远复制器星系后增长更快，超过 \(state.remoteRG) 个极远复制器星系后更快。")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -279,9 +279,9 @@ private struct ReplicantiGalaxySection: View {
                     engine.replicantiGalaxy()
                 } label: {
                     VStack(spacing: 2) {
-                        Text("\(state.galaxyResetText) for a Replicanti Galaxy")
+                        Text("\(state.galaxyResetText)以获得复制器星系")
                             .font(.subheadline.weight(.semibold))
-                        Text("Currently: \(state.galaxiesBought)\(state.galaxiesExtra > 0 ? "+\(state.galaxiesExtra)" : "")")
+                        Text("当前：\(state.galaxiesBought)\(state.galaxiesExtra > 0 ? "+\(state.galaxiesExtra)" : "")")
                             .font(.caption.monospacedDigit())
                     }
                     .multilineTextAlignment(.center)
@@ -294,7 +294,7 @@ private struct ReplicantiGalaxySection: View {
 
                 if state.galaxyAutoUnlocked {
                     HStack(spacing: 6) {
-                        Text("Auto Galaxy\(!state.galaxyAutoEnabled ? " (disabled)" : "")")
+                        Text("自动星系\(!state.galaxyAutoEnabled ? "（已禁用）" : "")")
                             .font(.caption2.weight(.medium))
                             .foregroundStyle(state.galaxyAutoEnabled ? .white : .white.opacity(0.5))
                         Toggle(isOn: Binding(

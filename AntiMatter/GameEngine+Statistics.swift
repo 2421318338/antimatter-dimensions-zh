@@ -93,7 +93,7 @@ extension GameEngine {
         }
         let matterScaleRaw = (obj["matterScale"] as? [Any]) ?? []
         var matterScale = matterScaleRaw.compactMap { $0 as? String }
-        if matterScale.isEmpty { matterScale = ["There is no antimatter yet."] }
+        if matterScale.isEmpty { matterScale = ["还没有反物质。"] }
         return StatisticsState(
             totalAntimatter: (obj["totalAntimatter"] as? String) ?? "0",
             realTimePlayed: (obj["realTimePlayed"] as? String) ?? "0 seconds",

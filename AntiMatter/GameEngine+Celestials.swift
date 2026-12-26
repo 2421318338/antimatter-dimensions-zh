@@ -588,7 +588,7 @@ extension GameEngine {
         var typeSummary = ""
         if let types = obj["types"] as? [String: Any], !types.isEmpty {
             let names = types.keys.sorted().joined(separator: ", ")
-            typeSummary = "Per-type settings (rarity / score / effectCount / mask / scores) will be replaced for: \(names)."
+            typeSummary = "将替换以下类型的设置（稀有度 / 评分 / 效果数量 / 掩码 / 分数）：\(names)。"
         }
 
         return GlyphFilterImportPreview(
@@ -932,7 +932,10 @@ extension GameEngine {
         e.isRunning = (obj["isRunning"] as? Bool) ?? false
         let stageRaw = (obj["currentStage"] as? Int) ?? 1
         e.currentStage = EffarigStage(rawValue: stageRaw) ?? .infinity
-        e.currentStageName = (obj["currentStageName"] as? String) ?? "Infinity"
+        e.currentStageName = ((obj["currentStageName"] as? String) ?? "Infinity")
+            .replacingOccurrences(of: "Infinity", with: "无限")
+            .replacingOccurrences(of: "Eternity", with: "永恒")
+            .replacingOccurrences(of: "Reality", with: "现实")
         e.glyphLevelCap = (obj["glyphLevelCap"] as? Int) ?? 100
         e.vIsFlipped = (obj["vIsFlipped"] as? Bool) ?? false
         e.runDescription = (obj["runDescription"] as? String) ?? ""

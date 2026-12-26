@@ -32,11 +32,11 @@ private struct ChallengeRecordsNormalSection: View {
         let records = engine.gameState.challengeRecords
         StatSection(title: "Normal Challenges") {
             ForEach(0..<11, id: \.self) { i in
-                StatRow(label: "Challenge \(i + 2)", value: records.normalTimes[i])
+                StatRow(label: "挑战 \(i + 2)", value: records.normalTimes[i])
             }
             Divider().padding(.horizontal, 14)
             if let sum = records.normalSum {
-                StatRow(label: "Sum of record times", value: sum)
+                StatRow(label: "记录时间总和", value: sum)
             } else {
                 Text("You have not completed all Normal Challenges yet.")
                     .font(.subheadline)
@@ -59,11 +59,11 @@ private struct ChallengeRecordsInfinitySection: View {
         if records.showInfinityChallenges {
             StatSection(title: "Infinity Challenges") {
                 ForEach(0..<8, id: \.self) { i in
-                    StatRow(label: "Infinity Challenge \(i + 1)", value: records.infinityTimes[i])
+                    StatRow(label: "无限挑战 \(i + 1)", value: records.infinityTimes[i])
                 }
                 Divider().padding(.horizontal, 14)
                 if let sum = records.infinitySum {
-                    StatRow(label: "Sum of record times", value: sum)
+                    StatRow(label: "记录时间总和", value: sum)
                 } else {
                     Text("You have not completed all Infinity Challenges yet.")
                         .font(.subheadline)

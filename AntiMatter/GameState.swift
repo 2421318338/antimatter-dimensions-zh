@@ -25,7 +25,7 @@ struct DimensionState: Identifiable, Equatable {
     /// Currency name appended after the cost number — "AM" normally, or
     /// e.g. "1st AD" during Challenge 6 (where ADs cost the dimension two
     /// tiers below them). Mirrors `ModernAntimatterDimensionRow.vue` `costUnit`.
-    var costSuffix: String = "AM"
+    var costSuffix: String = "反物质"
     var isAffordable: Bool
     var isAffordableUntil10: Bool
     var rateOfChange: String?
@@ -36,17 +36,17 @@ struct DimensionState: Identifiable, Equatable {
 
     var id: Int { tier }
 
-    static let tierNames = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th"]
+    static let tierNames = ["第一", "第二", "第三", "第四", "第五", "第六", "第七", "第八"]
 
     static func safeTierName(_ tier: Int) -> String {
         let idx = tier - 1
-        guard tierNames.indices.contains(idx) else { return "\(tier)th" }
+        guard tierNames.indices.contains(idx) else { return "第\(tier)" }
         return tierNames[idx]
     }
 
-    var displayName: String { "\(Self.safeTierName(tier)) Antimatter Dimension" }
+    var displayName: String { "\(Self.safeTierName(tier))反物质维度" }
     /// Shortened name for iPhone: "1st Dimension" instead of "1st Antimatter Dimension"
-    var shortDisplayName: String { "\(Self.safeTierName(tier)) Dimension" }
+    var shortDisplayName: String { "\(Self.safeTierName(tier))维度" }
 }
 
 struct TickspeedState: Equatable {
@@ -65,7 +65,7 @@ struct TickspeedState: Equatable {
 
 /// Shared formatting for dimension tier requirements (DimBoost, Galaxy).
 private func dimensionRequirementText(amount: Int, tier: Int) -> String {
-    "Requires: \(amount) \(DimensionState.safeTierName(tier)) \(UIDevice.current.userInterfaceIdiom == .phone ? "AD" : "Antimatter Dimensions")"
+    "需要：\(amount) 个\(DimensionState.safeTierName(tier))维度"
 }
 
 struct DimBoostState: Equatable {
@@ -410,7 +410,7 @@ struct ReplicantiState: Equatable {
         galaxiesBought: 0, galaxiesExtra: 0, galaxiesMax: 0, canBuyGalaxy: false, unlockCost: "1e140",
         distantRG: "50", remoteRG: "250",
         remainingTimeText: "", galaxyText: "",
-        galaxyResetText: "Reset Replicanti amount",
+        galaxyResetText: "重置复制器数量",
         canSeeGalaxyButton: false,
         chanceAutoUnlocked: false, chanceAutoActive: false,
         intervalAutoUnlocked: false, intervalAutoActive: false,
@@ -508,10 +508,10 @@ struct BigCrunchAutobuyerInfo: Equatable {
 
     var modeLabel: String {
         switch mode {
-        case 0: "Big Crunch at X IP"
-        case 1: "Seconds between Crunches"
-        case 2: "X times highest IP"
-        default: "Big Crunch at X IP"
+        case 0: "大坍缩至 X IP"
+        case 1: "两次大坍缩间隔秒数"
+        case 2: "最高 IP 的 X 倍"
+        default: "大坍缩至 X IP"
         }
     }
 
@@ -566,22 +566,22 @@ struct RealityAutobuyerInfo: Equatable {
 
     var modeLabel: String {
         switch mode {
-        case 0: "Reality Machines"
-        case 1: "Glyph level"
-        case 2: "RM or Level"
-        case 3: "RM and Level"
-        case 4: "Real-time (seconds)"
-        case 5: "Relic Shards"
-        default: "Reality Machines"
+        case 0: "现实机器"
+        case 1: "符文等级"
+        case 2: "现实机器或等级"
+        case 3: "现实机器与等级"
+        case 4: "现实时间（秒）"
+        case 5: "遗物碎片"
+        default: "现实机器"
         }
     }
 
     /// Labels for the two threshold inputs, per web's RealityAutobuyerBox.vue.
     var primaryInputLabel: String {
         switch mode {
-        case 4: "Target Time (seconds)"
-        case 5: "Target Relic Shards"
-        default: "Target Reality Machines"
+        case 4: "目标时间（秒）"
+        case 5: "目标遗物碎片"
+        default: "目标现实机器"
         }
     }
 
@@ -606,10 +606,10 @@ struct EternityAutobuyerInfo: Equatable {
 
     var modeLabel: String {
         switch mode {
-        case 0: "Eternity at X EP"
-        case 1: "Seconds between Eternities"
-        case 2: "X times highest EP"
-        default: "Eternity at X EP"
+        case 0: "永恒至 X EP"
+        case 1: "两次永恒间隔秒数"
+        case 2: "最高 EP 的 X 倍"
+        default: "永恒至 X EP"
         }
     }
 }
@@ -735,7 +735,7 @@ struct AutobuyersState: Equatable {
     static let empty = AutobuyersState(
         isUnlocked: false, allOn: true, allAutobuyersDisabled: false, dimensions: [],
         tickspeed: AutobuyerSingleInfo(
-            name: "Tickspeed", isUnlocked: false, isBought: false, canBeBought: false,
+            name: "加速器", isUnlocked: false, isBought: false, canBeBought: false,
             isActive: false, interval: 500, cost: "1",
             canUpgrade: false, canBeUpgraded: false,
             hasMaxedInterval: false, antimatterCost: "1e140",
@@ -818,8 +818,8 @@ struct InfinityDimState: Identifiable, Equatable {
     let isAutobuyerActive: Bool
 
     var id: Int { tier }
-    var displayName: String { "\(DimensionState.safeTierName(tier)) Infinity Dimension" }
-    var shortDisplayName: String { "\(DimensionState.safeTierName(tier)) Infinity" }
+    var displayName: String { "\(DimensionState.safeTierName(tier))无限维度" }
+    var shortDisplayName: String { "\(DimensionState.safeTierName(tier))无限" }
 
     /// Web parity: row is visible when eternityReached || isUnlocked || canUnlock || amount > 0 || hasPrevTier
     var showRow: Bool { isUnlocked || canUnlock || amRequirementReached || hasPrevTier }
@@ -1023,10 +1023,10 @@ struct StatisticsState: Equatable {
     let bestGlyphRarity: String?
 
     static let empty = StatisticsState(
-        totalAntimatter: "0", realTimePlayed: "0 seconds",
+        totalAntimatter: "0", realTimePlayed: "0 秒",
         saveCreatedTime: Date().timeIntervalSince1970 * 1000,
-        saveAge: "0 seconds",
-        matterScale: ["There is no antimatter yet."],
+        saveAge: "0 秒",
+        matterScale: ["还没有反物质。"],
         totalNews: 0, uniqueNews: 0, secretAchievementCount: 0,
         paperclips: 0, fullGameCompletions: 0, fullTimePlayed: nil,
         isDoomed: false, realTimeDoomed: nil,
@@ -1157,10 +1157,10 @@ struct ChallengeRecordsState: Equatable {
     let infinitySum: String?
 
     static let empty = ChallengeRecordsState(
-        normalTimes: Array(repeating: "Not completed", count: 11),
+        normalTimes: Array(repeating: "未完成", count: 11),
         normalSum: nil,
         showInfinityChallenges: false,
-        infinityTimes: Array(repeating: "Not completed", count: 8),
+        infinityTimes: Array(repeating: "未完成", count: 8),
         infinitySum: nil
     )
 }
@@ -1196,19 +1196,19 @@ enum PrestigeRunDisplayMode: Int, CaseIterable {
 
     var label: String {
         switch self {
-        case .absoluteGain:  "Showing total resource gain"
-        case .rate:          "Showing resource gain rate"
-        case .currency:      "Showing prestige currency"
-        case .prestigeCount: "Showing prestige count"
+        case .absoluteGain:  "显示总资源获得量"
+        case .rate:          "显示资源获得速率"
+        case .currency:      "显示转生货币"
+        case .prestigeCount: "显示转生次数"
         }
     }
 
     var columnHeaders: (String, String) {
         switch self {
-        case .absoluteGain:  ("Gained", "Count")
-        case .rate:          ("Gain Rate", "Count Rate")
-        case .currency:      ("Gained", "Gain Rate")
-        case .prestigeCount: ("Count", "Count Rate")
+        case .absoluteGain:  ("获得", "次数")
+        case .rate:          ("获得速率", "次数速率")
+        case .currency:      ("获得", "获得速率")
+        case .prestigeCount: ("次数", "次数速率")
         }
     }
 
@@ -1248,11 +1248,11 @@ struct PastPrestigeRunsState: Equatable {
 
     static let empty = PastPrestigeRunsState(
         sections: [
-            PrestigeRunsSection(name: "Infinity", plural: "Infinities", currencyLabel: "IP",
+            PrestigeRunsSection(name: "无限", plural: "无限", currencyLabel: "IP",
                                 isUnlocked: false, runs: [], hasChallenge: false),
-            PrestigeRunsSection(name: "Eternity", plural: "Eternities", currencyLabel: "EP",
+            PrestigeRunsSection(name: "永恒", plural: "永恒", currencyLabel: "EP",
                                 isUnlocked: false, runs: [], hasChallenge: false),
-            PrestigeRunsSection(name: "Reality", plural: "Realities", currencyLabel: "RM",
+            PrestigeRunsSection(name: "现实", plural: "现实", currencyLabel: "RM",
                                 isUnlocked: false, runs: [], hasChallenge: false),
         ],
         displayMode: .absoluteGain
@@ -1278,8 +1278,8 @@ struct TimeDimensionInfo: Identifiable, Equatable {
     let isAutoActive: Bool
 
     var id: Int { tier }
-    var displayName: String { "\(DimensionState.safeTierName(tier)) Time Dimension" }
-    var shortDisplayName: String { "\(DimensionState.safeTierName(tier)) Time Dim" }
+    var displayName: String { "\(DimensionState.safeTierName(tier))时间维度" }
+    var shortDisplayName: String { "\(DimensionState.safeTierName(tier))时间" }
 }
 
 struct TimeDimensionsState: Equatable {
@@ -1883,11 +1883,11 @@ struct BlackHoleState: Equatable {
     /// Auto-pause cycle button (web `BlackHoleTab.vue` `pauseModeString`).
     /// Hidden when BH1 is permanent (no activation cycle remains to pause before).
     var autoPauseVisible: Bool = false
-    var autoPauseLabel: String = "Do not pause"       // iPad long form
-    var autoPauseShortLabel: String = "Off"           // iPhone short form
+    var autoPauseLabel: String = "不暂停"       // iPad long form
+    var autoPauseShortLabel: String = "关"           // iPhone short form
 
     static let empty = BlackHoleState(
-        isUnlocked: false, isPaused: false, stateChangeLabel: "Pause",
+        isUnlocked: false, isPaused: false, stateChangeLabel: "暂停",
         blackHoles: [], detailedBH2: "", hasBH2: false, isPermanent: false,
         bh1Power: 180, bh1Duration: 10, bh1CycleLength: 3610, bh1Phase: 0,
         bh1IsActive: false, bh2IsActive: false, areNegative: false
@@ -2156,7 +2156,7 @@ struct GameState: Equatable {
         dimBoostCount: 0,
         tickspeed: TickspeedState(isUnlocked: false, cost: "0", multiplier: "x1", perSecond: "0", isAffordable: false, purchasedCount: 0, freeCount: 0),
         dimBoost: DimBoostState(purchasedBoosts: 0, requirementTier: 4, requirementAmount: 20, isSatisfied: false, canBeBought: false, unlockedByBoost: nil, lockText: nil),
-        galaxy: GalaxyState(count: 0, typeName: "Antimatter Galaxies", countDisplay: "0", requirementTier: 8, requirementAmount: 80, isSatisfied: false, canBeBought: false, lockText: nil),
+        galaxy: GalaxyState(count: 0, typeName: "反物质星系", countDisplay: "0", requirementTier: 8, requirementAmount: 80, isSatisfied: false, canBeBought: false, lockText: nil),
         buy10Mult: "x2.00", buyUntil10: true,
         isSacrificeUnlocked: false, sacrificeMultiplier: nil, sacrificeNextBoost: nil,
         canSacrifice: false, sacrificeDisabledReason: nil,

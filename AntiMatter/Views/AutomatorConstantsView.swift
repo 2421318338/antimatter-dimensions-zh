@@ -25,7 +25,7 @@ struct AutomatorConstantsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Define case-sensitive constants to use in place of numbers or Time Study import strings. These are shared across all scripts (max \(snapshot.maxCount)). Names and values are limited to \(snapshot.maxNameLength) and \(snapshot.maxValueLength) characters. Changes apply once any running script is restarted.")
+                Text("定义区分大小写的常量，用于代替数字或时间研究导入字符串。这些常量在所有脚本间共享（最多 \(snapshot.maxCount) 个）。名称和值分别限制为 \(snapshot.maxNameLength) 和 \(snapshot.maxValueLength) 个字符。任何正在运行的脚本重启后更改生效。")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

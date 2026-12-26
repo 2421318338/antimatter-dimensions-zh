@@ -193,7 +193,7 @@ final class CompactAntimatterDisplayView: UIView {
                 ]
             )
             attr.append(NSAttributedString(
-                string: " antimatter",
+                string: " 反物质",
                 attributes: [
                     .font: Self.suffixFontUI,
                     .foregroundColor: Self.amSuffixUI
@@ -204,17 +204,17 @@ final class CompactAntimatterDisplayView: UIView {
 
         if antimatterPerSec != cachedPerSec {
             cachedPerSec = antimatterPerSec
-            amPerSecLayer.string = "\(antimatterPerSec) AM/s"
+            amPerSecLayer.string = "\(antimatterPerSec) 反物质/秒"
         }
 
         if tickspeedMultiplier != cachedTickMult {
             cachedTickMult = tickspeedMultiplier
-            tickMultLayer.string = "ADs produce \(tickspeedMultiplier) faster"
+            tickMultLayer.string = "反物质维度生产速度 ×\(tickspeedMultiplier)"
         }
 
         if tickspeedPerSecond != cachedTickPS {
             cachedTickPS = tickspeedPerSecond
-            tickPerSecLayer.string = "Total Tickspeed: \(tickspeedPerSecond)/s"
+            tickPerSecLayer.string = "总计数频率：\(tickspeedPerSecond)/秒"
         }
 
         if tickspeedUnlocked != cachedTickUnlocked {

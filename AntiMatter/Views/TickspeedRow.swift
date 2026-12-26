@@ -66,7 +66,7 @@ private struct TickspeedButtonRow: View {
                 GameButton(borderColor: .green, isEnabled: isAffordable) {
                     onBuy()
                 } label: {
-                    Text("Tickspeed: \(cost)")
+                    Text("加速器：\(cost)")
                         .font(.subheadline.monospacedDigit())
                         .lineLimit(1)
                         .minimumScaleFactor(0.5)
@@ -95,7 +95,7 @@ private struct TickspeedButtonRow: View {
                 GameButton(borderColor: .green, isEnabled: isAffordable) {
                     onBuy()
                 } label: {
-                    Text("Tickspeed Cost: \(cost)")
+                    Text("加速器花费：\(cost)")
                         .font(.subheadline.monospacedDigit())
                         .padding(.horizontal, 16)
                         .padding(.vertical, 6)
@@ -132,7 +132,7 @@ private struct TickspeedLabelsRow: View {
     let tickspeedMultiplier: String
 
     var body: some View {
-        Text("Tickspeed: \(tickspeedPerSecond)/s | \(tickspeedMultiplier) faster/upgrade")
+        Text("加速器：\(tickspeedPerSecond)/秒 | 每次升级快 \(tickspeedMultiplier) 倍")
             .font(.caption.monospacedDigit())
             .foregroundStyle(.white.opacity(0.75))
             .multilineTextAlignment(.center)
@@ -160,7 +160,7 @@ struct TickspeedContinuumRow: View {
         VStack(spacing: 4) {
             HStack(spacing: 0) {
                 Spacer()
-                Text("Tickspeed Continuum: \(Self.formatter.string(from: NSNumber(value: value)) ?? "0")")
+                Text("加速器连续统：\(Self.formatter.string(from: NSNumber(value: value)) ?? "0")")
                     .font(metrics.isCompact ? .caption.weight(.medium) : .subheadline.weight(.medium))
                     .foregroundStyle(.white)
                     .monospacedDigit()
@@ -175,7 +175,7 @@ struct TickspeedContinuumRow: View {
             .padding(.horizontal, 12)
 
             if showLabels {
-                Text("Tickspeed: \(tickspeedPerSecond)/s | \(tickspeedMultiplier) faster/upgrade")
+                Text("加速器：\(tickspeedPerSecond)/秒 | 每次升级快 \(tickspeedMultiplier) 倍")
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.white.opacity(0.75))
                     .multilineTextAlignment(.center)

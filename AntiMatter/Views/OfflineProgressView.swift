@@ -24,13 +24,13 @@ struct OfflineProgressView: View {
 
     private var estimatedTimeRemaining: String {
         let elapsed = Date().timeIntervalSince(progress.startTime)
-        guard progress.current > 0, elapsed > 0 else { return "Calculating..." }
+        guard progress.current > 0, elapsed > 0 else { return "计算中…" }
         let rate = Double(progress.current) / elapsed
         let secondsLeft = Double(remaining) / rate
         if secondsLeft < 60 {
-            return "\(Int(secondsLeft))s"
+            return "\(Int(secondsLeft)) 秒"
         } else {
-            return "\(Int(secondsLeft / 60))m \(Int(secondsLeft) % 60)s"
+            return "\(Int(secondsLeft / 60)) 分 \(Int(secondsLeft) % 60) 秒"
         }
     }
 
@@ -52,11 +52,11 @@ struct OfflineProgressView: View {
 
                 VStack(spacing: 8) {
                     HStack {
-                        Text("Ticks: \(formatInt(progress.current)) / \(formatInt(progress.total))")
+                        Text("刻数：\(formatInt(progress.current)) / \(formatInt(progress.total))")
                             .font(.subheadline.monospacedDigit())
                             .foregroundStyle(.white)
                         Spacer()
-                        Text("Remaining: \(estimatedTimeRemaining)")
+                        Text("剩余：\(estimatedTimeRemaining)")
                             .font(.subheadline.monospacedDigit())
                             .foregroundStyle(.secondary)
                     }

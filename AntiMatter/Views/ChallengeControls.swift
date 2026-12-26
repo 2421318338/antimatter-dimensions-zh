@@ -50,7 +50,7 @@ private struct RewardEffectLabel: View, Equatable {
     var body: some View {
         // No line limit / fixed height — long or localized effect text wraps
         // and grows the card (grid equalizes height) instead of truncating.
-        Text("Currently: \(effect)")
+        Text("当前：\(effect)")
             .font(.caption2.weight(.medium).monospacedDigit())
             .foregroundStyle(.yellow.opacity(0.8))
             .fixedSize(horizontal: false, vertical: true)

@@ -22,7 +22,7 @@ struct AlchemyTab: View {
             VStack(spacing: 14) {
                 if engine.pelleDoomed {
                     PelleSimpleDisabledBanner(
-                        text: "Glyph Alchemy is disabled while Doomed."
+                        text: "末日状态下无法使用符文炼金术。"
                     )
                     .padding(.horizontal, 12)
                 }
@@ -78,32 +78,32 @@ private struct AlchemyResourceInfoCard: View {
                     .foregroundStyle(GameColor.ra.readableOnDark())
 
                 if !resource.isUnlocked {
-                    Text("Unlock requirement: \(resource.lockText.isEmpty ? "Not yet unlocked." : resource.lockText)")
+                    Text("解锁条件：\(resource.lockText.isEmpty ? "尚未解锁。" : resource.lockText)")
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.6))
                         .multilineTextAlignment(.center)
                 } else if alchemy.isDoomed {
-                    Text("Destroyed by Pelle")
+                    Text("已被佩勒摧毁")
                         .font(.caption)
                         .foregroundStyle(.red.opacity(0.8))
                 } else {
-                    Text("\(resource.capped ? "Capped" : "Current"): \(Text("\(resource.amount)/\(resource.cap)").foregroundStyle(.white)) (Recent change: \(Text(resource.flowText).foregroundStyle(Self.flowColor(for: resource))))")
+                    Text("\(resource.capped ? "已封顶" : "当前")：\(Text("\(resource.amount)/\(resource.cap)").foregroundStyle(.white))（最近变化：\(Text(resource.flowText).foregroundStyle(Self.flowColor(for: resource)))）")
                         .foregroundStyle(.white.opacity(0.75))
                         .font(.caption.monospacedDigit())
 
                     if resource.isBaseResource {
-                        Text("Base Resource")
+                        Text("基础资源")
                             .font(.caption2.weight(.medium))
                             .foregroundStyle(.white.opacity(0.6))
                     } else if !resource.reactionText.isEmpty {
-                        Text("Reaction: \(resource.reactionActive ? "Active" : "Inactive") (\(resource.reactionText))")
+                        Text("反应：\(resource.reactionActive ? "生效中" : "未生效")（\(resource.reactionText)）")
                             .font(.caption.monospacedDigit())
                             .foregroundStyle(.white.opacity(0.85))
                             .multilineTextAlignment(.center)
                     }
 
                     if !resource.effectText.isEmpty {
-                        Text("Effect: \(resource.effectText)")
+                        Text("效果：\(resource.effectText)")
                             .font(.caption)
                             .foregroundStyle(.white.opacity(0.9))
                             .multilineTextAlignment(.center)
@@ -160,7 +160,7 @@ private struct AlchemyDebugMaxAllButton: View {
         } label: {
             HStack(spacing: 6) {
                 Image(systemName: "ladybug")
-                Text("DEBUG: Max All Alchemy")
+                Text("调试：全部炼金最大化")
             }
             .font(.caption.weight(.medium))
             .foregroundStyle(.orange)
@@ -256,9 +256,9 @@ private struct AlchemyInfoText: View {
     var body: some View {
         let alchemy = engine.gameState.glyphAlchemy
         VStack(spacing: 4) {
-            Text("Glyphs can be refined using your Glyph filter on the Glyphs tab.")
-            Text("Refining caps each resource at \(Self.formatMultiplier(alchemy.capFactor))× its highest refinement value.")
-            Text("Reactions trigger once per Reality, unaffected by stored real time.")
+            Text("可在符文标签页使用符文筛选器来提炼符文。")
+            Text("提炼会将每种资源限制在历史最高提炼值的 \(Self.formatMultiplier(alchemy.capFactor)) 倍。")
+            Text("反应每个现实触发一次，不受储存的现实时间影响。")
         }
         .font(.caption)
         .foregroundStyle(.secondary)
@@ -507,12 +507,12 @@ private struct AlchemyHelpSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    section(title: "Glyph Alchemy Resources", body: resourcesInfo)
-                    section(title: "Glyph Alchemy Reactions", body: reactionsInfo)
+                    section(title: "符文炼金资源", body: resourcesInfo)
+                    section(title: "符文炼金反应", body: reactionsInfo)
                 }
                 .padding(16)
             }
-            .adaptiveSheetTitle("Glyph Alchemy")
+            .adaptiveSheetTitle("符文炼金术")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }
@@ -577,7 +577,7 @@ private struct RealityGlyphCreationSheet: View {
                 }
                 .padding(16)
             }
-            .adaptiveSheetTitle("Reality Glyph Creation")
+            .adaptiveSheetTitle("现实符文创建")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Close") { dismiss() }
@@ -591,7 +591,7 @@ private struct RealityGlyphCreationSheet: View {
 
     private func intro(level: Int) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Create a level \(Text("\(level)").foregroundStyle(GameColor.reality).fontWeight(.bold)) Reality Glyph.")
+            Text("创建等级 \(Text("\(level)").foregroundStyle(GameColor.reality).fontWeight(.bold)) 的现实符文。")
                 .font(.callout)
             Text("Rarity will always be 100% and level scales on your current Reality Resource amount (which is all consumed). All other Alchemy Resources are unaffected. Reality Glyphs have unique effects, some only available at higher Glyph levels. Reality Glyphs can also be sacrificed to increase all Memory Chunk gain. Like Effarig Glyphs, you cannot equip more than one at the same time.")
                 .font(.caption)
@@ -643,9 +643,9 @@ private struct RealityGlyphCreationSheet: View {
     }
 
     private func buttonLabel(_ p: GameEngine.RealityGlyphCreationPreview) -> String {
-        if p.isDoomed { return "You cannot create Reality Glyphs while Doomed" }
-        if p.glyphLevel == 0 { return "Reality Glyph level must be higher than 0" }
-        return "Create a Reality Glyph!"
+        if p.isDoomed { return "末日状态下无法创建现实符文" }
+        if p.glyphLevel == 0 { return "现实符文等级必须大于 0" }
+        return "创建一个现实符文！"
     }
 
     private func load() {
@@ -670,7 +670,7 @@ private struct AlchemyResourceDetailSheet: View {
                         if !resource.isBaseResource {
                             reactionBlock
                         } else {
-                            Text("Base Resource")
+                            Text("基础资源")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -711,7 +711,7 @@ private struct AlchemyResourceDetailSheet: View {
             Text("Unlock requirement")
                 .font(.caption.weight(.bold))
                 .foregroundStyle(.secondary)
-            Text(resource.lockText.isEmpty ? "Not yet unlocked." : resource.lockText)
+            Text(resource.lockText.isEmpty ? "尚未解锁。" : resource.lockText)
                 .font(.callout)
         }
     }

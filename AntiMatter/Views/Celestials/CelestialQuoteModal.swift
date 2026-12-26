@@ -174,7 +174,7 @@ struct CelestialQuoteModal: View {
                         .padding(.bottom, cardSize * 0.05)
                     Spacer()
                     if quote.queueSize > 0 {
-                        Text("+\(quote.queueSize) queued")
+                        Text("已排队 +\(quote.queueSize)")
                             .font(.caption2)
                             .foregroundStyle(celestialColor.opacity(0.6))
                             .padding(.trailing, cardSize * 0.05)
@@ -229,9 +229,9 @@ enum CelestialPalette {
         case "enslaved": "The Nameless Ones"
         case "v":        "V"
         case "ra":       "Ra"
-        case "laitela":  "Lai'tela"
+        case "laitela":  "莱特拉"
         case "pelle":    "Pelle"
-        default:         "Celestial"
+        default:         "天神"
         }
     }
 
@@ -282,7 +282,7 @@ struct CelestialQuoteHistoryView: View {
                         .foregroundStyle(.white)
                         .lineLimit(2)
                     if entry.totalLines > 1 {
-                        Text("\(entry.totalLines) lines")
+                        Text("\(entry.totalLines) 行")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -296,7 +296,7 @@ struct CelestialQuoteHistoryView: View {
             }
             .scrollContentBackground(.hidden)
             .background(accent.opacity(0.1))
-            .adaptiveSheetTitle("\(CelestialPalette.displayName(for: celestialKey)) — History")
+            .adaptiveSheetTitle("\(CelestialPalette.displayName(for: celestialKey)) — 历史")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }

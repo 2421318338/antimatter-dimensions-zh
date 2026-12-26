@@ -18,21 +18,25 @@
     function safeNum(fn) { try { var v = fn(); return typeof v === "number" ? v : 0; } catch (e) { return 0; } }
     function safeStr(fn) { try { var v = fn(); return typeof v === "string" ? v : ""; } catch (e) { return ""; } }
 
-    // Plain TimeSpan.fromMilliseconds → toString() (full form for "real time
-    // played" lines). Returns "0 seconds" on bad input so the UI never shows
-    // empty / NaN.
-    function fmtFull(ms) {
-        try {
-            if (!isFinite(ms) || ms < 0) return "0 seconds";
-            return TimeSpan.fromMilliseconds(ms).toString();
-        } catch (e) { return "0 seconds"; }
+    function _fmtZh(ms) {
+        if (!isFinite(ms) || ms < 0) return "0 秒";
+        var sec = ms / 1000;
+        if (sec < 60) {
+            var ss = sec < 10 ? (Math.round(sec * 10) / 10) : Math.floor(sec);
+            return ss + " 秒";
+        }
+        var s = Math.floor(sec);
+        var m = Math.floor(s / 60); s = s % 60;
+        if (m < 60) return s > 0 ? (m + " 分 " + s + " 秒") : (m + " 分");
+        var h = Math.floor(m / 60); m = m % 60;
+        if (h < 24) return m > 0 ? (h + " 时 " + m + " 分") : (h + " 时");
+        var d = Math.floor(h / 24); h = h % 24;
+        return h > 0 ? (d + " 天 " + h + " 时") : (d + " 天");
     }
-    // Short form for prestige time records ("12.3 minutes" / "1d 2h").
+    function fmtFull(ms) { return _fmtZh(ms); }
     function fmtShort(ms) {
-        try {
-            if (!isFinite(ms) || ms < 0) return null;
-            return TimeSpan.fromMilliseconds(ms).toStringShort();
-        } catch (e) { return null; }
+        if (!isFinite(ms) || ms < 0) return null;
+        return _fmtZh(ms);
     }
 
     function fmtDecimal(value, places, placesUnder1000) {
@@ -95,7 +99,7 @@
                     for (var i = 0; i < arr.length; ++i) matterScale.push(String(arr[i]));
                 }
             } catch (e) {}
-            if (matterScale.length === 0) matterScale.push("There is no antimatter yet.");
+            if (matterScale.length === 0) matterScale.push("还没有反物质。");
 
             // Doom
             var isDoomed = safeBool(function () { return Pelle.isDoomed; });
@@ -107,12 +111,11 @@
                 projectedBanked = null, projectedBankedRate = null;
             if (isInfUnlocked) {
                 var infCount = Currency.infinities.value;
-                infinityCount = fmtCount(infCount) + " " + plural("Infinity", infCount.floor ? infCount.floor() : Math.floor(Number(infCount)));
+                infinityCount = fmtCount(infCount);
                 var banked = Currency.infinitiesBanked.value;
                 var bankedCmp = (banked && typeof banked.gt === "function") ? banked.gt(0) : Number(banked) > 0;
                 if (bankedCmp) {
-                    bankedInfinities = fmtCount(banked.floor ? banked.floor() : Math.floor(Number(banked)))
-                        + " " + plural("Banked Infinity", banked.floor ? banked.floor() : Math.floor(Number(banked)));
+                    bankedInfinities = fmtCount(banked.floor ? banked.floor() : Math.floor(Number(banked)));
                 }
                 var biTime = (bestInf.time !== undefined) ? bestInf.time : 1e15;
                 if (biTime < 999999999999) bestInfTime = fmtShort(biTime);
@@ -131,7 +134,7 @@
                             TimeStudy(191)
                         );
                         if (proj.gt(0)) {
-                            projectedBanked = fmtCount(proj.floor()) + " " + plural("Banked Infinity", proj.floor());
+                            projectedBanked = fmtCount(proj.floor());
                             // bankRate = proj / max(33ms, thisEternity.realTime|.time) * 60000
                             var denomMs = Math.max(33, isReUnlocked
                                 ? ((records.thisEternity && records.thisEternity.realTime) || 33)
@@ -148,7 +151,7 @@
                 thisEtReal = null, bestEPmin = null;
             if (isEtUnlocked) {
                 var etCount = Currency.eternities.value;
-                eternityCount = fmtCount(etCount) + " " + plural("Eternity", etCount.floor ? etCount.floor() : Math.floor(Number(etCount)));
+                eternityCount = fmtCount(etCount);
                 var beTime = (bestEt.time !== undefined) ? bestEt.time : 1e15;
                 if (beTime < 999999999999) bestEtTime = fmtShort(beTime);
                 thisEtTime = fmtShort(records.thisEternity && records.thisEternity.time);
@@ -228,9 +231,9 @@
             });
         } catch (e) {
             try { _nativeLog && _nativeLog("[stats] _nativeStatisticsGeneral failed: " + e); } catch (_e) {}
-            return JSON.stringify({ totalAntimatter: "0", realTimePlayed: "0 seconds",
-                saveCreatedTime: Date.now(), saveAge: "0 seconds",
-                matterScale: ["There is no antimatter yet."],
+            return JSON.stringify({ totalAntimatter: "0", realTimePlayed: "0 秒",
+                saveCreatedTime: Date.now(), saveAge: "0 秒",
+                matterScale: ["还没有反物质。"],
                 totalNews: 0, uniqueNews: 0, secretAchievementCount: 0,
                 paperclips: 0, fullGameCompletions: 0, fullTimePlayed: null,
                 isDoomed: false, realTimeDoomed: null,

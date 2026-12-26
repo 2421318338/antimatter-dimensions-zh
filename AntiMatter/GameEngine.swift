@@ -93,30 +93,30 @@ enum PrestigeModal: Identifiable {
 
     var title: String {
         switch self {
-        case .dimensionBoost: "Dimension Boost Reset"
-        case .galaxy: "Antimatter Galaxy"
-        case .bigCrunch: "You are about to Infinity"
-        case .sacrifice: "Dimensional Sacrifice"
-        case .replicantiGalaxy: "Replicanti Galaxy"
-        case .eternity: "You are about to Eternity"
-        case .normalChallenge(let id): "Enter Challenge \(id)"
-        case .infinityChallenge(let id): "Enter Infinity Challenge \(id)"
-        case .eternityChallenge(let id): "Enter Eternity Challenge \(id)"
-        case .exitChallenge(let name): "Exit \(name)"
-        case .enterDilation: "Enter Time Dilation"
-        case .exitDilation: "Exit Time Dilation"
-        case .reality: "You are about to Reality"
-        case .resetReality: "You are about to reset your Reality"
-        case .teresaRun: "Start Teresa's Reality"
-        case .effarigRun: "Start Effarig's Reality"
-        case .enslavedRun: "Enter The Nameless Ones' Reality"
-        case .vRun: "Enter V's Reality"
-        case .raRun: "Enter Ra's Reality"
-        case .laitelaRun: "Enter Lai'tela's Reality"
-        case .awayProgress: "Offline Progress"
-        case .glyphPurge(let harsh, _, _): harsh ? "Harsh Purge Glyphs" : "Purge Glyphs"
-        case .deleteAllUnprotectedGlyphs: "Remove Unprotected"
-        case .deleteAllRejectedGlyphs: "Remove Rejected"
+        case .dimensionBoost: "维度提升重置"
+        case .galaxy: "反物质星系"
+        case .bigCrunch: "你即将触发无限"
+        case .sacrifice: "维度献祭"
+        case .replicantiGalaxy: "复制器星系"
+        case .eternity: "你即将触发永恒"
+        case .normalChallenge(let id): "进入挑战 \(id)"
+        case .infinityChallenge(let id): "进入无限挑战 \(id)"
+        case .eternityChallenge(let id): "进入永恒挑战 \(id)"
+        case .exitChallenge(let name): "退出\(name)"
+        case .enterDilation: "进入时间膨胀"
+        case .exitDilation: "退出时间膨胀"
+        case .reality: "你即将触发现实"
+        case .resetReality: "你即将重置你的现实"
+        case .teresaRun: "开始特蕾莎的现实"
+        case .effarigRun: "开始鹿颈长的现实"
+        case .enslavedRun: "进入无名氏的现实"
+        case .vRun: "进入 V 的现实"
+        case .raRun: "进入太阳神的现实"
+        case .laitelaRun: "进入莱特拉的现实"
+        case .awayProgress: "离线进度"
+        case .glyphPurge(let harsh, _, _): harsh ? "严格清除符文" : "清除符文"
+        case .deleteAllUnprotectedGlyphs: "移除未保护符文"
+        case .deleteAllRejectedGlyphs: "移除被拒绝符文"
         }
     }
 
@@ -190,13 +190,13 @@ struct UpgradeLockPrompt: Identifiable, Equatable {
     let requirement: String
 
     var id: String { "\(isImaginary ? "imaginary" : "reality")-\(upgradeId)" }
-    var upgradeKind: String { isImaginary ? "Imaginary Upgrade" : "Reality Upgrade" }
-    var title: String { "\(upgradeKind) Condition Lock" }
+    var upgradeKind: String { isImaginary ? "想象升级" : "现实升级" }
+    var title: String { "\(upgradeKind)条件锁定" }
     var message: String {
-        var text = "Are you sure you wish to \(lockEvent)? Doing this now will cause you to fail "
-            + "the requirement for the \(upgradeKind) \u{201C}\(name)\u{201D}"
-        if !requirement.isEmpty { text += " (\(requirement))" }
-        text += ".\n\nNeither option performs the action you just attempted \u{2014} you'll need to try again."
+        var text = "你确定要\(lockEvent)吗？现在这样做会导致你无法满足"
+            + " \(upgradeKind)“\(name)”的要求"
+        if !requirement.isEmpty { text += "（\(requirement)）" }
+        text += "。\n\n两个选项都不会执行你刚才尝试的操作 — 你需要重试。"
         return text
     }
 }
@@ -2283,7 +2283,7 @@ final class GameEngine {
             }
 
             let costSuffix: String = (isC6Running && tier >= 3)
-                ? "\(DimensionState.safeTierName(tier - 2)) AD"
+                ? "\(DimensionState.safeTierName(tier - 2))维度"
                 : "AM"
 
             state.dimensions[i] = DimensionState(
@@ -2355,7 +2355,7 @@ final class GameEngine {
         // because `Galaxy.type` factors in TS302/TS223/TS224/EC5/glyph sac (Distant
         // threshold) + RU21 (Remote threshold), and `Replicanti.galaxies.total`
         // bundles `bought + extra` from TS225/226 etc.
-        var galaxyTypeName = "Antimatter Galaxies"
+        var galaxyTypeName = "反物质星系"
         var galaxyCountDisplay = "0"
         if let raw = context.evaluateScript("""
         (function(){
@@ -2381,7 +2381,11 @@ final class GameEngine {
         })()
         """)?.toString(), let data = raw.data(using: .utf8),
            let obj = try? JSONSerialization.jsonObject(with: data) as? [String: String] {
-            galaxyTypeName = obj["typeName"] ?? galaxyTypeName
+            let rawTypeName = obj["typeName"] ?? galaxyTypeName
+            galaxyTypeName = rawTypeName
+                .replacingOccurrences(of: "Remote Antimatter Galaxies", with: "极远反物质星系")
+                .replacingOccurrences(of: "Distant Antimatter Galaxies", with: "遥远反物质星系")
+                .replacingOccurrences(of: "Antimatter Galaxies", with: "反物质星系")
             galaxyCountDisplay = obj["countDisplay"] ?? galaxyCountDisplay
         }
 
@@ -3031,7 +3035,7 @@ final class GameEngine {
                 bhHeaderVisible = obj["bhVisible"] as? Bool ?? false
                 if bhHeaderVisible {
                     bhHeaderPaused = obj["bhPaused"] as? Bool ?? false
-                    bhHeaderPauseText = obj["bhPauseText"] as? String ?? "Pause BH"
+                    bhHeaderPauseText = obj["bhPauseText"] as? String ?? "暂停黑洞"
                     bhHeaderPermanent = obj["bhPermanent"] as? Bool ?? false
                     if let rawStates = obj["bhStates"] as? [String] {
                         bhHeaderStates = rawStates.map { Self.stripBHDisplayHTML($0) }
@@ -3057,16 +3061,16 @@ final class GameEngine {
                 if !hasSeenAltered {
                     gameSpeedStr = ""
                 } else if abs(baseSpeed - 1.0) < 0.001 {
-                    gameSpeedStr = "The game is running at normal speed."
+                    gameSpeedStr = "游戏正在以正常速度运行。"
                 } else {
                     let baseText: String
                     if isStoringReal {
-                        baseText = "Stopped (storing real time)"
+                        baseText = "已停止（正在储存现实时间）"
                     } else {
                         let formatted = formatDecimal(GameDecimal(double: baseSpeed), places: 2, placesUnder1000: 2)
-                        baseText = isEC12 ? "\(formatted)x (fixed)" : "\(formatted)"
+                        baseText = isEC12 ? "\(formatted)x（固定）" : "\(formatted)"
                     }
-                    gameSpeedStr = "Game speed is altered: \(baseText)"
+                    gameSpeedStr = "游戏速度已改变：\(baseText)"
                 }
                 // Pulsed speed append — only show when pulsing changes the effective rate.
                 if abs(baseSpeed - pulsedSpeed) > 1e-9 && canPulseFlag && isPulsingFlag {
@@ -3421,37 +3425,37 @@ final class GameEngine {
             if enslavedRunning && ecCurrent == 1 {
                 completionText = "(\(next)/???)"
             } else if next == 6 {
-                completionText = "(already completed)"
+                completionText = "（已完成）"
             } else {
                 completionText = "(\(next)/5)"
             }
-            challengeParts.append("Eternity Challenge \(ecCurrent) \(completionText)")
+            challengeParts.append("永恒挑战 \(ecCurrent) \(completionText)")
         }
         if icCurrent > 0 {
-            challengeParts.append("Infinity Challenge \(icCurrent)")
+            challengeParts.append("无限挑战 \(icCurrent)")
         }
         if ncCurrent > 0, ncCurrent <= jsNCRefs.count {
-            let ncName = jsNCRefs[ncCurrent - 1].forProperty("config")?.forProperty("name")?.toString() ?? "Challenge \(ncCurrent)"
-            challengeParts.append("\(ncName) Challenge")
+            let ncName = jsNCRefs[ncCurrent - 1].forProperty("config")?.forProperty("name")?.toString() ?? "挑战 \(ncCurrent)"
+            challengeParts.append("\(ncName) 挑战")
             // C2: production percentage, C3: 1st dimension multiplier,
             // C11: matter currency (mirrors web `HeaderChallengeEffects.vue`
             // `isInMatterChallenge` branch).
             if ncCurrent == 2 {
                 let pow = jsPlayer.forProperty("chall2Pow")?.toDouble() ?? 0
-                powerText = "Production: \(String(format: "%.2f%%", pow * 100))"
+                powerText = "生产：\(String(format: "%.2f%%", pow * 100))"
             } else if ncCurrent == 3 {
                 let pow = GameDecimal(from: jsPlayer.forProperty("chall3Pow"))
-                powerText = "First dimension: \(formatX(pow, places: 3, placesUnder1000: 4))"
+                powerText = "第一维度：\(formatX(pow, places: 3, placesUnder1000: 4))"
             } else if ncCurrent == 11 {
                 let matterText = context.evaluateScript("format(player.matter, 2, 1)")?.toString() ?? "0"
-                powerText = "There is \(matterText) matter."
+                powerText = "当前有 \(matterText) 物质。"
             }
         }
         let challengeText: String
         if !challengeParts.isEmpty {
             challengeText = challengeParts.joined(separator: " + ")
         } else if infUnlocked {
-            challengeText = "the Antimatter Universe (no active challenges)"
+            challengeText = "反物质宇宙（无激活挑战）"
         } else {
             challengeText = ""
         }
@@ -4514,12 +4518,12 @@ final class GameEngine {
 
     /// Static upgrade definitions — matches eternity-upgrades.js order
     private static let eternityUpgradeKeys = [
-        ("idMultEP",         "Infinity Dimension multiplier based on unspent Eternity Points"),
-        ("idMultEternities", "Infinity Dimension multiplier based on Eternities"),
-        ("idMultICRecords",  "Infinity Dimension multiplier based on sum of Infinity Challenge times"),
-        ("tdMultAchs",       "Your Achievement bonus affects Time Dimensions"),
-        ("tdMultTheorems",   "Time Dimensions are multiplied by your unspent Time Theorems"),
-        ("tdMultRealTime",   "Time Dimensions are multiplied by days played"),
+        ("idMultEP",         "无限维度倍率基于未花费的永恒点数"),
+        ("idMultEternities", "无限维度倍率基于永恒次数"),
+        ("idMultICRecords",  "无限维度倍率基于无限挑战时间之和"),
+        ("tdMultAchs",       "你的成就加成会影响时间维度"),
+        ("tdMultTheorems",   "时间维度乘以你未花费的时间定理"),
+        ("tdMultRealTime",   "时间维度乘以游玩天数"),
     ]
 
     private func pollEternityUpgrades(_ state: inout GameState) {
@@ -4610,31 +4614,31 @@ final class GameEngine {
     /// Static milestone definitions — matches eternity-milestones.js, sorted by eternities
     /// Eternity milestone definitions. `reward` is nil for milestones with dynamic JS text (6, 200, 1000).
     private static let milestoneDefinitions: [(key: String, eternities: Int, reward: String?)] = [
-        ("autobuyerIPMult", 1, "Unlock the Infinity Point multiplier autobuyer"),
-        ("keepAutobuyers", 2, "You start Eternity with all Normal Challenges complete, all normal autobuyers, and Infinity broken"),
-        ("autobuyerReplicantiGalaxy", 3, "Unlock the Replicanti Galaxy Autobuyer"),
-        ("keepInfinityUpgrades", 4, "You start Eternity with all Infinity Upgrades"),
-        ("bigCrunchModes", 5, "Unlock more Big Crunch Autobuyer options"),
+        ("autobuyerIPMult", 1, "解锁无限点数倍率自动购买器"),
+        ("keepAutobuyers", 2, "开始永恒时已完成所有普通挑战、拥有所有普通自动购买器，并已打破无限"),
+        ("autobuyerReplicantiGalaxy", 3, "解锁复制器星系自动购买器"),
+        ("keepInfinityUpgrades", 4, "开始永恒时拥有所有无限升级"),
+        ("bigCrunchModes", 5, "解锁更多大坍缩自动购买器选项"),
         ("autoEP", 6, nil),  // dynamic — reads from JS
-        ("autoIC", 7, "You complete Infinity Challenges as soon as you unlock them, and keep the Dimensional Sacrifice Autobuyer"),
-        ("keepBreakUpgrades", 8, "You start Eternity with all Break Infinity Upgrades"),
-        ("autobuyMaxGalaxies", 9, "Unlock the buy max Antimatter Galaxies Autobuyer mode"),
-        ("unlockReplicanti", 10, "You start with Replicanti unlocked"),
-        ("autobuyerID1", 11, "Unlock the 1st Infinity Dimension Autobuyer"),
-        ("autobuyerID2", 12, "Unlock the 2nd Infinity Dimension Autobuyer"),
-        ("autobuyerID3", 13, "Unlock the 3rd Infinity Dimension Autobuyer"),
-        ("autobuyerID4", 14, "Unlock the 4th Infinity Dimension Autobuyer"),
-        ("autobuyerID5", 15, "Unlock the 5th Infinity Dimension Autobuyer"),
-        ("autobuyerID6", 16, "Unlock the 6th Infinity Dimension Autobuyer"),
-        ("autobuyerID7", 17, "Unlock the 7th Infinity Dimension Autobuyer"),
-        ("autobuyerID8", 18, "Unlock the 8th Infinity Dimension Autobuyer"),
-        ("autoUnlockID", 25, "You automatically unlock Infinity Dimensions upon reaching them"),
-        ("unlockAllND", 30, "Start with all Antimatter Dimensions available for purchase"),
-        ("replicantiNoReset", 40, "Replicanti Galaxies no longer reset Antimatter, Antimatter Dimensions, Tickspeed, Dimensional Sacrifice, or Dimension Boosts"),
-        ("autobuyerReplicantiChance", 50, "Unlock the Replicanti Chance Upgrade Autobuyer"),
-        ("autobuyerReplicantiInterval", 60, "Unlock the Replicanti Interval Upgrade Autobuyer"),
-        ("autobuyerReplicantiMaxGalaxies", 80, "Unlock the Max Replicanti Galaxy Upgrade Autobuyer"),
-        ("autobuyerEternity", 100, "Unlock autobuyer for Eternities"),
+        ("autoIC", 7, "解锁无限挑战时立即完成它们，并保留维度献祭自动购买器"),
+        ("keepBreakUpgrades", 8, "开始永恒时拥有所有打破无限升级"),
+        ("autobuyMaxGalaxies", 9, "解锁最大化反物质星系自动购买器模式"),
+        ("unlockReplicanti", 10, "开局即解锁复制器"),
+        ("autobuyerID1", 11, "解锁第一无限维度自动购买器"),
+        ("autobuyerID2", 12, "解锁第二无限维度自动购买器"),
+        ("autobuyerID3", 13, "解锁第三无限维度自动购买器"),
+        ("autobuyerID4", 14, "解锁第四无限维度自动购买器"),
+        ("autobuyerID5", 15, "解锁第五无限维度自动购买器"),
+        ("autobuyerID6", 16, "解锁第六无限维度自动购买器"),
+        ("autobuyerID7", 17, "解锁第七无限维度自动购买器"),
+        ("autobuyerID8", 18, "解锁第八无限维度自动购买器"),
+        ("autoUnlockID", 25, "达到无限维度时会自动解锁它们"),
+        ("unlockAllND", 30, "开局即可购买所有反物质维度"),
+        ("replicantiNoReset", 40, "复制器星系不再重置反物质、反物质维度、加速器、维度献祭或维度提升"),
+        ("autobuyerReplicantiChance", 50, "解锁复制器几率升级自动购买器"),
+        ("autobuyerReplicantiInterval", 60, "解锁复制器间隔升级自动购买器"),
+        ("autobuyerReplicantiMaxGalaxies", 80, "解锁最大复制器星系升级自动购买器"),
+        ("autobuyerEternity", 100, "解锁永恒自动购买器"),
         ("autoEternities", 200, nil),  // dynamic — reads from JS
         ("autoInfinities", 1000, nil),  // dynamic — reads from JS
     ]
@@ -6262,8 +6266,8 @@ final class GameEngine {
         bh.sliderDisabled = obj["invSliderDisabled"] as? Bool ?? false
         bh.sliderLockText = obj["invSliderLock"] as? String ?? ""
         bh.autoPauseVisible = obj["autoPauseVisible"] as? Bool ?? false
-        bh.autoPauseLabel = obj["autoPauseLabel"] as? String ?? "Do not pause"
-        bh.autoPauseShortLabel = obj["autoPauseShort"] as? String ?? "Off"
+        bh.autoPauseLabel = obj["autoPauseLabel"] as? String ?? "不暂停"
+        bh.autoPauseShortLabel = obj["autoPauseShort"] as? String ?? "关"
         state.blackHoleState = bh
     }
 
@@ -6711,7 +6715,7 @@ final class GameEngine {
 
         // Galaxy reset text
         let isDivideUnlocked = context.evaluateScript("Achievement(126).isUnlocked")?.toBool() ?? false
-        let galaxyResetText = isDivideUnlocked ? "Divide Replicanti by 1.80e308" : "Reset Replicanti amount"
+        let galaxyResetText = isDivideUnlocked ? "将复制器除以 1.80e308" : "重置复制器数量"
 
         // Replicanti upgrade autobuyers (chance, interval, galaxies)
         let ec8Running = context.evaluateScript("EternityChallenge(8).isRunning")?.toBool() ?? false
@@ -6750,24 +6754,24 @@ final class GameEngine {
             chance: "\(String(format: "%.0f", chance * 100))%",
             interval: formatInterval(interval),
             chanceUpgrade: ReplicantiUpgradeInfo(
-                description: "Replicate chance: \(String(format: "%.0f", chance * 100))%",
-                costDescription: chanceIsCapped ? "" : "+1% Costs: \(formatDecimal(chanceCost)) IP",
+                description: "复制几率：\(String(format: "%.0f", chance * 100))%",
+                costDescription: chanceIsCapped ? "" : "+1% 花费：\(formatDecimal(chanceCost)) IP",
                 cost: formatDecimal(chanceCost),
                 isCapped: chanceIsCapped,
                 canBeBought: chanceUpg?.forProperty("canBeBought")?.toBool() ?? false
             ),
             intervalUpgrade: ReplicantiUpgradeInfo(
-                description: "Interval: \(formatInterval(interval))",
-                costDescription: intervalIsCapped ? "" : "➜ \(nextIntervalStr) Costs: \(formatDecimal(intervalCost)) IP",
+                description: "间隔：\(formatInterval(interval))",
+                costDescription: intervalIsCapped ? "" : "➜ \(nextIntervalStr) 花费：\(formatDecimal(intervalCost)) IP",
                 cost: formatDecimal(intervalCost),
                 isCapped: intervalIsCapped,
                 canBeBought: intervalUpg?.forProperty("canBeBought")?.toBool() ?? false
             ),
             galaxyUpgrade: ReplicantiUpgradeInfo(
                 description: galaxiesMaxBonus > 0
-                    ? "Max Replicanti Galaxies:\n\(galaxiesMax) + \(galaxiesMaxBonus) = \(galaxiesMax + galaxiesMaxBonus)"
-                    : "Max Replicanti Galaxies: \(galaxiesMax)",
-                costDescription: "+1 Costs: \(formatDecimal(galCost)) IP",
+                    ? "最大复制器星系：\n\(galaxiesMax) + \(galaxiesMaxBonus) = \(galaxiesMax + galaxiesMaxBonus)"
+                    : "最大复制器星系：\(galaxiesMax)",
+                costDescription: "+1 花费：\(formatDecimal(galCost)) IP",
                 cost: formatDecimal(galCost),
                 isCapped: false,
                 canBeBought: galaxyUpg?.forProperty("canBeBought")?.toBool() ?? false
@@ -7022,7 +7026,7 @@ final class GameEngine {
         }
 
         // Replicanti Upgrade autobuyers (unlocked at 50/60/80 eternities)
-        let replUpgNames = ["Replicanti Chance", "Replicanti Interval", "Replicanti Max Galaxies"]
+        let replUpgNames = ["复制器几率", "复制器间隔", "最大复制器星系"]
         var replUpgEntries: [ReplicantiUpgradeAutobuyerEntry] = []
         var anyReplUpgUnlocked = false
         for i in 1...3 {
@@ -7043,7 +7047,7 @@ final class GameEngine {
            let firstAB = context.evaluateScript("Autobuyer.replicantiUpgrade(1)"),
            !firstAB.isUndefined {
             let intervalMs = firstAB.forProperty("interval")?.toDouble() ?? 1000
-            replUpgInterval = "Current interval: \(String(format: "%.2f", intervalMs / 1000)) seconds"
+            replUpgInterval = "当前间隔：\(String(format: "%.2f", intervalMs / 1000)) 秒"
         } else {
             replUpgInterval = ""
         }
@@ -7074,7 +7078,7 @@ final class GameEngine {
         let dilABUnlocked = context.evaluateScript("Perk.autobuyerDilation.isEffectActive")?.toBool() ?? false
         var dilABEntries: [DilationAutobuyerEntry] = []
         if dilABUnlocked {
-            let names = ["DT Multiplier", "Galaxy Threshold", "TP Multiplier"]
+            let names = ["膨胀时间倍率", "星系阈值", "超光速粒子倍率"]
             for i in 1...3 {
                 let active = context.evaluateScript("Autobuyer.dilationUpgrade(\(i)).isActive")?.toBool() ?? false
                 dilABEntries.append(DilationAutobuyerEntry(id: i, name: names[i - 1], isActive: active))
@@ -7286,7 +7290,7 @@ final class GameEngine {
         for i in 0..<11 {
             let t = normalBest?.atIndex(i)?.toDouble() ?? Double.greatestFiniteMagnitude
             if t > 1e300 {
-                normalTimes.append("Not completed")
+                normalTimes.append("未完成")
                 allNormalCompleted = false
             } else {
                 let formatted = context.evaluateScript("TimeSpan.fromMilliseconds(\(t)).toStringShort()")?.toString() ?? "\(t) ms"
@@ -7309,7 +7313,7 @@ final class GameEngine {
         for i in 0..<8 {
             let t = infBest?.atIndex(i)?.toDouble() ?? Double.greatestFiniteMagnitude
             if t > 1e300 {
-                infinityTimes.append("Not completed")
+                infinityTimes.append("未完成")
                 allInfCompleted = false
             } else {
                 let formatted = context.evaluateScript("TimeSpan.fromMilliseconds(\(t)).toStringShort()")?.toString() ?? "\(t) ms"
@@ -7372,9 +7376,9 @@ final class GameEngine {
             let isLT1 = context.evaluateScript("(\(rpmScript)).lt(1)")?.toBool() ?? false
             if isLT1 {
                 let rpmHour = GameDecimal(from: context.evaluateScript("(\(rpmScript)).times(60)"))
-                return formatDecimal(rpmHour, places: 2) + " " + unit + "/hr"
+                return formatDecimal(rpmHour, places: 2) + " " + unit + "/小时"
             }
-            return formatDecimal(rpm, places: 2) + " " + unit + "/min"
+            return formatDecimal(rpm, places: 2) + " " + unit + "/分钟"
         }
 
         func buildSection(key: String, name: String, plural: String, currencyLabel: String,
@@ -7520,7 +7524,7 @@ final class GameEngine {
                     relicShardsStr = context.evaluateScript("format(\(rsNum), 2)")?.toString() ?? "0"
                     let addend = "new Decimal(\(rsNum.isFinite ? rsNum : 0))"
                     totalRelicShardsScript = "(\(totalRelicShardsScript)).plus(\(addend))"
-                    relicShardRateStr = rateString(amountScript: addend, realTimeMs: realTimeMs, unit: "Relic Shards")
+                    relicShardRateStr = rateString(amountScript: addend, realTimeMs: realTimeMs, unit: "遗物碎片")
                 }
 
                 rows.append(RecentRunRow(
@@ -7592,7 +7596,7 @@ final class GameEngine {
                     let r = GameDecimal(from: context.evaluateScript(avgRelicScript))
                     avgRelic = formatDecimal(r, places: 2)
                     avgRelicRate = rateString(amountScript: avgRelicScript,
-                                              realTimeMs: avgRealTime, unit: "Relic Shards")
+                                              realTimeMs: avgRealTime, unit: "遗物碎片")
                 }
 
                 rows.append(RecentRunRow(
@@ -7772,34 +7776,34 @@ final class GameEngine {
 
     /// Static EC descriptions — from eternity-challenges.js
     private static let ecDescriptions: [String] = [
-        "Time Dimensions are disabled.",
-        "Infinity Dimensions are disabled.",
-        "Antimatter Dimensions 5-8 don't produce anything. Dimensional Sacrifice is disabled.",
-        "All Infinity multipliers and generators are disabled. Must reach goal within a limited number of Infinities.",
-        "Antimatter Galaxy cost increase scaling starts immediately. Dimension Boost cost scaling massively increased.",
-        "Cannot gain Antimatter Galaxies normally. Replicanti Galaxy cost massively reduced.",
-        "1st Time Dimension produces 8th Infinity Dimensions. 1st Infinity Dimension produces 7th Antimatter Dimensions. Tickspeed also affects Infinity and Time Dimensions.",
-        "Can only upgrade Infinity Dimensions 50 times and Replicanti 40 times. Autobuyers are disabled.",
-        "Cannot buy Tickspeed upgrades. Infinity Power multiplies Time Dimensions with reduced effect.",
-        "Time Dimensions and Infinity Dimensions are disabled. Infinities provide a large multiplier to Antimatter Dimensions.",
-        "All Dimension multipliers and powers are disabled except for Infinity Power and Boosts.",
-        "The game runs 1000x slower. Must reach goal within a time limit.",
+        "时间维度被禁用。",
+        "无限维度被禁用。",
+        "第 5-8 反物质维度不生产任何东西。维度献祭被禁用。",
+        "所有无限倍率和生成器被禁用。必须在有限次无限内达到目标。",
+        "反物质星系花费增长立即开始。维度提升花费增长大幅提高。",
+        "无法正常获得反物质星系。复制器星系花费大幅降低。",
+        "第一时间维度生产第八无限维度。第一无限维度生产第七反物质维度。加速器也影响无限维度和时间维度。",
+        "无限维度只能升级 50 次，复制器只能升级 40 次。自动购买器被禁用。",
+        "无法购买加速器升级。无限之力以减弱的效果加成时间维度。",
+        "时间维度和无限维度被禁用。无限次数为反物质维度提供大量倍率。",
+        "除无限之力和维度提升外，所有维度倍率与幂次被禁用。",
+        "游戏速度慢 1000 倍。必须在时限内达到目标。",
     ]
 
     /// Static EC reward descriptions
     private static let ecRewards: [String] = [
-        "Time Dimension multiplier based on time spent this Eternity",
-        "1st Infinity Dimension multiplier based on Infinity Power",
-        "Increase the multiplier for buying 10 Antimatter Dimensions",
-        "Infinity Dimension multiplier based on unspent IP",
-        "Distant Galaxy cost scaling starts later",
-        "Further reduce Antimatter Dimension cost multiplier growth",
-        "1st Time Dimension produces 8th Infinity Dimensions",
-        "Infinity Power strengthens Replicanti Galaxies",
-        "Infinity Dimension multiplier based on Time Shards",
-        "Time Dimension multiplier based on Infinities",
-        "Further reduce Tickspeed cost multiplier growth",
-        "Infinity Dimension cost multipliers are reduced",
+        "时间维度倍率基于本次永恒所花时间",
+        "第一无限维度倍率基于无限之力",
+        "提高购买 10 个反物质维度的倍率",
+        "无限维度倍率基于未花费的 IP",
+        "遥远星系花费增长更晚开始",
+        "进一步降低反物质维度花费倍率增长",
+        "第一时间维度生产第八无限维度",
+        "无限之力增强复制器星系",
+        "无限维度倍率基于时间碎片",
+        "时间维度倍率基于无限次数",
+        "进一步降低加速器花费倍率增长",
+        "无限维度花费倍率降低",
     ]
 
     private func pollEternityChallenges(_ state: inout GameState) {
@@ -7894,12 +7898,12 @@ final class GameEngine {
         var MatterScale = {
           proton: new Decimal("2.82e-45"),
           estimate: function(matter) {
-            if (!matter) return ["There is no antimatter yet."];
+            if (!matter) return ["还没有反物质。"];
             if (matter.gt(new Decimal("1e100000"))) {
               return [
-                "If you wrote " + formatInt(3) + " numbers a second, it would take you",
+                "如果你每秒写下 " + formatInt(3) + " 个数字，你需要",
                 TimeSpan.fromSeconds(matter.log10() / 3).toString(),
-                "to write down your antimatter amount."
+                "才能写下你当前的反物质数量。"
               ];
             }
             var planck = new Decimal("4.22419e-105");
@@ -7907,10 +7911,10 @@ final class GameEngine {
             if (planckedMatter.gt(this.proton)) {
               var scale = this.macroScale(planckedMatter);
               var amount = format(planckedMatter.dividedBy(scale.amount), 2, 1);
-              return ["If every antimatter were a planck volume, you would have enough to " + scale.verb + " " + amount + " " + scale.name];
+              return ["如果每个反物质都是一个" + scale.name + "，你拥有的反物质足以" + scale.verb + " " + amount + " 个" + scale.name + "。"];
             }
             var scale = this.microScale(matter);
-            return ["If every antimatter were " + format(this.proton.div(scale.amount).div(matter), 2, 1) + " " + scale.name + ", you would have enough to make a proton."];
+            return ["如果每个反物质有 " + format(this.proton.div(scale.amount).div(matter), 2, 1) + " " + scale.name + "，你拥有的反物质足以制造一个质子。"];
           },
           microScale: function(matter) {
             var micro = this.microObjects;
@@ -7931,42 +7935,42 @@ final class GameEngine {
             return macro[high - 1];
           },
           microObjects: [
-            { amount: new Decimal("1e-54"), name: "attometers cubed" },
-            { amount: new Decimal("1e-63"), name: "zeptometers cubed" },
-            { amount: new Decimal("1e-72"), name: "yoctometers cubed" },
-            { amount: new Decimal("4.22419e-105"), name: "planck volumes" }
+            { amount: new Decimal("1e-54"), name: "立方阿米" },
+            { amount: new Decimal("1e-63"), name: "立方仄米" },
+            { amount: new Decimal("1e-72"), name: "立方幺米" },
+            { amount: new Decimal("4.22419e-105"), name: "普朗克体积" }
           ],
           macroObjects: [
-            { amount: new Decimal("2.82e-45"), name: "protons", verb: "make" },
-            { amount: new Decimal("1e-42"), name: "nuclei", verb: "make" },
-            { amount: new Decimal("7.23e-30"), name: "Hydrogen atoms", verb: "make" },
-            { amount: new Decimal("5e-21"), name: "viruses", verb: "make" },
-            { amount: new Decimal("9e-17"), name: "red blood cells", verb: "make" },
-            { amount: new Decimal("6.2e-11"), name: "grains of sand", verb: "make" },
-            { amount: new Decimal("5e-8"), name: "grains of rice", verb: "make" },
-            { amount: new Decimal("3.555e-6"), name: "teaspoons", verb: "fill" },
-            { amount: new Decimal("7.5e-4"), name: "wine bottles", verb: "fill" },
-            { amount: new Decimal("1"), name: "fridge-freezers", verb: "fill" },
-            { amount: new Decimal("2.5e3"), name: "Olympic-sized swimming pools", verb: "fill" },
-            { amount: new Decimal("2.6006e6"), name: "Great Pyramids of Giza", verb: "make" },
-            { amount: new Decimal("3.3e8"), name: "Great Walls of China", verb: "make" },
-            { amount: new Decimal("5e12"), name: "large asteroids", verb: "make" },
-            { amount: new Decimal("4.5e17"), name: "dwarf planets", verb: "make" },
-            { amount: new Decimal("1.08e21"), name: "Earths", verb: "make" },
-            { amount: new Decimal("1.53e24"), name: "Jupiters", verb: "make" },
-            { amount: new Decimal("1.41e27"), name: "Suns", verb: "make" },
-            { amount: new Decimal("5e32"), name: "red giants", verb: "make" },
-            { amount: new Decimal("8e36"), name: "hypergiant stars", verb: "make" },
-            { amount: new Decimal("1.7e45"), name: "nebulas", verb: "make" },
-            { amount: new Decimal("1.7e48"), name: "Oort clouds", verb: "make" },
-            { amount: new Decimal("3.3e55"), name: "Local Bubbles", verb: "make" },
-            { amount: new Decimal("3.3e61"), name: "galaxies", verb: "make" },
-            { amount: new Decimal("5e68"), name: "Local Groups", verb: "make" },
-            { amount: new Decimal("1e73"), name: "Sculptor Voids", verb: "make" },
-            { amount: new Decimal("3.4e80"), name: "observable universes", verb: "make" },
-            { amount: new Decimal("1e113"), name: "Dimensions", verb: "make" },
-            { amount: new Decimal(2).pow(1024), name: "Infinity Dimensions", verb: "make" },
-            { amount: new Decimal("1e65000"), name: "Time Dimensions", verb: "make" }
+            { amount: new Decimal("2.82e-45"), name: "质子", verb: "制造" },
+            { amount: new Decimal("1e-42"), name: "原子核", verb: "制造" },
+            { amount: new Decimal("7.23e-30"), name: "氢原子", verb: "制造" },
+            { amount: new Decimal("5e-21"), name: "病毒", verb: "制造" },
+            { amount: new Decimal("9e-17"), name: "红细胞", verb: "制造" },
+            { amount: new Decimal("6.2e-11"), name: "沙粒", verb: "制造" },
+            { amount: new Decimal("5e-8"), name: "米粒", verb: "制造" },
+            { amount: new Decimal("3.555e-6"), name: "茶匙", verb: "填满" },
+            { amount: new Decimal("7.5e-4"), name: "酒瓶", verb: "填满" },
+            { amount: new Decimal("1"), name: "冰箱", verb: "填满" },
+            { amount: new Decimal("2.5e3"), name: "奥林匹克游泳池", verb: "填满" },
+            { amount: new Decimal("2.6006e6"), name: "吉萨大金字塔", verb: "制造" },
+            { amount: new Decimal("3.3e8"), name: "中国长城", verb: "制造" },
+            { amount: new Decimal("5e12"), name: "小行星", verb: "制造" },
+            { amount: new Decimal("4.5e17"), name: "矮行星", verb: "制造" },
+            { amount: new Decimal("1.08e21"), name: "地球", verb: "制造" },
+            { amount: new Decimal("1.53e24"), name: "木星", verb: "制造" },
+            { amount: new Decimal("1.41e27"), name: "太阳", verb: "制造" },
+            { amount: new Decimal("5e32"), name: "红巨星", verb: "制造" },
+            { amount: new Decimal("8e36"), name: "特超巨星", verb: "制造" },
+            { amount: new Decimal("1.7e45"), name: "星云", verb: "制造" },
+            { amount: new Decimal("1.7e48"), name: "奥尔特云", verb: "制造" },
+            { amount: new Decimal("3.3e55"), name: "本星系泡", verb: "制造" },
+            { amount: new Decimal("3.3e61"), name: "星系", verb: "制造" },
+            { amount: new Decimal("5e68"), name: "本星系群", verb: "制造" },
+            { amount: new Decimal("1e73"), name: "玉夫座空洞", verb: "制造" },
+            { amount: new Decimal("3.4e80"), name: "可观测宇宙", verb: "制造" },
+            { amount: new Decimal("1e113"), name: "维度", verb: "制造" },
+            { amount: new Decimal(2).pow(1024), name: "无限维度", verb: "制造" },
+            { amount: new Decimal("1e65000"), name: "时间维度", verb: "制造" }
           ]
         };
         """)
@@ -9242,28 +9246,28 @@ final class GameEngine {
         // change that didn't cross a power-of-10 boundary (e.g. IP going
         // 3.5e140 → 9.2e140 looks identical when only `e` is read).
         if before.antimatter != after.antimatter {
-            entries.append(AwayProgressEntry(label: "Antimatter", before: before.antimatter, after: after.antimatter))
+            entries.append(AwayProgressEntry(label: "反物质", before: before.antimatter, after: after.antimatter))
         }
         if before.dimensionBoosts != after.dimensionBoosts {
-            entries.append(AwayProgressEntry(label: "Dimension Boosts", before: "\(before.dimensionBoosts)", after: "\(after.dimensionBoosts)"))
+            entries.append(AwayProgressEntry(label: "维度提升", before: "\(before.dimensionBoosts)", after: "\(after.dimensionBoosts)"))
         }
         if before.galaxies != after.galaxies {
-            entries.append(AwayProgressEntry(label: "Antimatter Galaxies", before: "\(before.galaxies)", after: "\(after.galaxies)"))
+            entries.append(AwayProgressEntry(label: "反物质星系", before: "\(before.galaxies)", after: "\(after.galaxies)"))
         }
         if after.infinityUnlocked {
             if before.infinities != after.infinities {
-                entries.append(AwayProgressEntry(label: "Infinities", before: before.infinities, after: after.infinities))
+                entries.append(AwayProgressEntry(label: "无限次数", before: before.infinities, after: after.infinities))
             }
             if before.infinityPoints != after.infinityPoints {
-                entries.append(AwayProgressEntry(label: "Infinity Points", before: before.infinityPoints, after: after.infinityPoints))
+                entries.append(AwayProgressEntry(label: "无限点数", before: before.infinityPoints, after: after.infinityPoints))
             }
         }
         if after.replicantiUnlocked {
             if before.replicanti != after.replicanti {
-                entries.append(AwayProgressEntry(label: "Replicanti", before: before.replicanti, after: after.replicanti))
+                entries.append(AwayProgressEntry(label: "复制器", before: before.replicanti, after: after.replicanti))
             }
             if before.replicantiGalaxies != after.replicantiGalaxies {
-                entries.append(AwayProgressEntry(label: "Replicanti Galaxies", before: "\(before.replicantiGalaxies)", after: "\(after.replicantiGalaxies)"))
+                entries.append(AwayProgressEntry(label: "复制器星系", before: "\(before.replicantiGalaxies)", after: "\(after.replicantiGalaxies)"))
             }
         }
 
@@ -10996,7 +11000,7 @@ final class GameEngine {
                 let icCurrent = Int(self.jsPlayer.forProperty("challenge")?.forProperty("infinity")?.forProperty("current")?.toInt32() ?? 0)
                 let ecCurrent = Int(self.jsPlayer.forProperty("challenge")?.forProperty("eternity")?.forProperty("current")?.toInt32() ?? 0)
                 if ncCurrent > 0 {
-                    let name = self.jsNCRefs[ncCurrent - 1].forProperty("config")?.forProperty("name")?.toString() ?? "Challenge \(ncCurrent)"
+                    let name = self.jsNCRefs[ncCurrent - 1].forProperty("config")?.forProperty("name")?.toString() ?? "挑战 \(ncCurrent)"
                     DispatchQueue.main.async { self.pendingModal = .exitChallenge("\(name) Challenge") }
                 } else if icCurrent > 0 {
                     DispatchQueue.main.async { self.pendingModal = .exitChallenge("Infinity Challenge \(icCurrent)") }

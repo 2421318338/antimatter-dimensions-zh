@@ -25,7 +25,7 @@ struct SpeedrunRecordsTab: View {
             VStack(alignment: .leading, spacing: 14) {
                 summaryHeader
                 if state.runs.isEmpty {
-                    Text(verbatim: "No previous speedruns yet.")
+                    Text(verbatim: "还没有往期速通。")
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, alignment: .center)
                         .padding(.top, 40)
@@ -38,7 +38,7 @@ struct SpeedrunRecordsTab: View {
 
                     if let sel = selectedRun() {
                         Divider().overlay(.white.opacity(0.3))
-                        Text(verbatim: "Milestones for \(sel.name)")
+                        Text(verbatim: "\(sel.name) 的里程碑")
                             .font(.subheadline.weight(.bold))
                             .foregroundStyle(GameColor.celestials)
                         ForEach(sel.milestones) { m in
@@ -58,13 +58,13 @@ struct SpeedrunRecordsTab: View {
         let count = state.runs.count
         let label = count == 1 ? "speedrun" : "speedruns"
         VStack(alignment: .leading, spacing: 4) {
-            Text(verbatim: "Speedrun Records")
+            Text(verbatim: "速通记录")
                 .font(.title2.weight(.bold))
                 .foregroundStyle(GameColor.celestials)
-            Text(verbatim: "You have completed \(count) \(label) prior to this playthrough.")
+            Text(verbatim: "你在本次游玩前已完成 \(count) 次\(label)。")
                 .font(.subheadline)
                 .foregroundStyle(.white)
-            Text(verbatim: "Tap a run to view its milestone splits.")
+            Text(verbatim: "点击一次速通以查看其里程碑分段。")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -120,7 +120,7 @@ private struct SpeedrunRecordRow: View {
                     Text(verbatim: run.name)
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.white)
-                    Text(verbatim: "\(formatTime(run.totalTimeMs)) • \(run.isSegmented ? "Segmented" : "Single-segment")")
+                    Text(verbatim: "\(formatTime(run.totalTimeMs)) • \(run.isSegmented ? "分段式" : "单段式")")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }

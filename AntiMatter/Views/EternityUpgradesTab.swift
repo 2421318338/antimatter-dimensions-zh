@@ -17,7 +17,7 @@ struct EternityUpgradesTab: View {
             VStack(spacing: 16) {
                 if engine.pelleDoomed {
                     PelleSimpleDisabledBanner(
-                        text: "Pre-Doom Eternity Upgrades and EP multipliers are disabled. Their effects do not apply while Doomed."
+                        text: "末日前的永恒升级和 EP 倍率已被禁用。末日状态下其效果不生效。"
                     )
                     .padding(.horizontal, 12)
                 }
@@ -28,7 +28,7 @@ struct EternityUpgradesTab: View {
 
                 // Cost threshold info
                 VStack(spacing: 4) {
-                    Text("The cost for the \u{00d7}5 multiplier jumps at 1e100, 1.80e308, and 1e1300 Eternity Points.")
+                    Text("×5 倍率的花费在 1e100、1.80e308 和 1e1300 永恒点数处跳变。")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -119,11 +119,11 @@ private struct EPMultiplyButton: View, Equatable {
                 Text("Multiply Eternity Points from all sources by x5")
                     .font(.subheadline.weight(.medium))
                     .strikethrough(doomed)
-                Text("Currently: \(epMult.currentMult)")
+                Text("当前：\(epMult.currentMult)")
                     .font(.caption.monospacedDigit())
                     .strikethrough(doomed)
                 if !epMult.isCapped {
-                    Text("Cost: \(epMult.cost) EP")
+                    Text("花费：\(epMult.cost) EP")
                         .font(.caption.monospacedDigit())
                 }
             }
@@ -264,9 +264,9 @@ private struct EternityUpgradeCard: View, Equatable {
                     // Two literal keys ("Capped: %@" / "Currently: %@") so the
                     // String Catalog extracts both, mirroring web `EffectDisplay.vue`.
                     if upgrade.isCapped {
-                        Text("Capped: \(upgrade.effectText)")
+                        Text("已达上限：\(upgrade.effectText)")
                     } else {
-                        Text("Currently: \(upgrade.effectText)")
+                        Text("当前：\(upgrade.effectText)")
                     }
                 }
                 .font(.caption2.monospacedDigit())
@@ -275,7 +275,7 @@ private struct EternityUpgradeCard: View, Equatable {
                 .minimumScaleFactor(0.6)
 
                 if !upgrade.isBought {
-                    Text("Cost: \(upgrade.cost) Eternity Points")
+                    Text("花费：\(upgrade.cost) 永恒点数")
                         .font(.caption2.monospacedDigit())
                         .foregroundStyle(textColor)
                         .lineLimit(1)

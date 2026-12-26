@@ -90,9 +90,9 @@ private struct DimensionsHeaderRow: View {
         let state = engine.gameState
         let buyLabel: String
         if engine.continuumUnlocked && !engine.continuumDisabled {
-            buyLabel = "Continuum"
+            buyLabel = "连续统"
         } else {
-            buyLabel = state.buyUntil10 ? "Until 10" : "Buy 1"
+            buyLabel = state.buyUntil10 ? "直到 10" : "购买 1"
         }
         return DimensionsHeaderRowInner(
             isCompact: metrics.isCompact,
@@ -263,11 +263,11 @@ private struct SacrificeButton: View, Equatable {
     private var canManually: Bool { canSacrifice && !isAutomated }
 
     private var compactText: String {
-        if isAutomated { return "Automated (Ach 118)" }
+        if isAutomated { return "已自动化（成就 118）" }
         if canSacrifice, let boost = nextBoost {
-            return "Dimensional Sacrifice (\(boost))"
+            return "维度献祭（\(boost)）"
         }
-        return "Dimensional Sacrifice"
+        return "维度献祭"
     }
 
     private var compactFont: UIFont {
@@ -291,16 +291,16 @@ private struct SacrificeButton: View, Equatable {
                     .frame(maxWidth: .infinity)
                 } else {
                     if canSacrifice, let boost = nextBoost {
-                        Text("Dimensional Sacrifice (\(boost))")
+                        Text("维度献祭（\(boost)）")
                             .font(.subheadline.weight(.semibold).monospacedDigit())
                     } else if isAutomated {
-                        Text("Dimensional Sacrifice is Automated (Achievement 118)")
+                        Text("维度献祭已自动化（成就 118）")
                             .font(.subheadline)
                     } else if let reason = disabledReason {
-                        Text("Dimensional Sacrifice Disabled (\(reason))")
+                        Text("维度献祭已禁用（\(reason)）")
                             .font(.subheadline)
                     } else {
-                        Text("Dimensional Sacrifice")
+                        Text("维度献祭")
                             .font(.subheadline)
                     }
                 }
@@ -543,10 +543,10 @@ private struct PrestigeSectionContent: View, Equatable {
             onQuickReset()
         } label: {
             Text(isCompact
-                 ? (quickResetHasBoosts ? "Reset\n(lose a Boost)" : "Reset\n(no gain)")
+                 ? (quickResetHasBoosts ? "重置\n（失去 1 次提升）" : "重置\n（无收益）")
                  : (quickResetHasBoosts
-                    ? "Perform a Dimension Boost reset but lose a Dimension Boost"
-                    : "Perform a Dimension Boost reset for no gain"))
+                    ? "执行一次维度提升重置，但会失去 1 次维度提升"
+                    : "执行一次无收益的维度提升重置"))
                 .font(.system(size: isCompact ? 11 : 13, weight: .semibold, design: .monospaced))
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
@@ -579,8 +579,8 @@ private struct DimensionInfoText: View, Equatable {
     var body: some View {
         if isCompact {
             let text = isSacrificeUnlocked
-                ? "Buy 10 Dimension purchase: \(buy10Mult) | Sacrifice: \(sacrificeMultiplier ?? "×1.00")"
-                : "Buy 10 Dimension purchase: \(buy10Mult)"
+                ? "买 10 个维度倍率：\(buy10Mult) ｜ 献祭：\(sacrificeMultiplier ?? "×1.00")"
+                : "买 10 个维度倍率：\(buy10Mult)"
             CATextLeaf(
                 text: text,
                 font: UIFont.monospacedDigitSystemFont(ofSize: 11, weight: .regular),
@@ -590,12 +590,12 @@ private struct DimensionInfoText: View, Equatable {
             .frame(maxWidth: .infinity)
         } else {
             if isSacrificeUnlocked {
-                Text("Buy 10 Dimension purchase multiplier: \(buy10Mult) | Dimensional Sacrifice multiplier: \(sacrificeMultiplier ?? "×1.00")")
+                Text("买 10 个维度的倍率：\(buy10Mult) ｜ 维度献祭倍率：\(sacrificeMultiplier ?? "×1.00")")
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             } else {
-                Text("Buy 10 Dimension purchase multiplier: \(buy10Mult)")
+                Text("买 10 个维度的倍率：\(buy10Mult)")
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
             }

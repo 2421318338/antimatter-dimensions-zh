@@ -42,10 +42,10 @@ struct EffarigGlyphWeightsSheet: View {
                     }
 
                     if !state.autoAdjust {
-                        weightRow(label: "Eternity Points", key: "ep", value: state.ep)
+                        weightRow(label: "永恒点数", key: "ep", value: state.ep)
                         weightRow(label: "Replicanti", key: "repl", value: state.repl)
-                        weightRow(label: "Dilated Time", key: "dt", value: state.dt)
-                        weightRow(label: "Eternities", key: "eternities", value: state.eternities)
+                        weightRow(label: "膨胀时间", key: "dt", value: state.dt)
+                        weightRow(label: "永恒次数", key: "eternities", value: state.eternities)
 
                         HStack(spacing: 12) {
                             Text("Total")
@@ -80,7 +80,7 @@ struct EffarigGlyphWeightsSheet: View {
                 }
                 .padding(20)
             }
-            .adaptiveSheetTitle("Glyph Level Weights")
+            .adaptiveSheetTitle("符文等级权重")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }

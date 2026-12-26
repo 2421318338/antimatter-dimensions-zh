@@ -66,7 +66,7 @@ struct VRunButton: View {
                 VStack(spacing: 4) {
                     Image(systemName: isRunning ? "pause.fill" : "play.fill")
                         .font(isCompact ? .body : .title2)
-                    Text(isRunning ? "V's Reality\nis active" : "Start V's\nReality")
+                    Text(isRunning ? "V 的现实\n正在进行" : "开始 V 的\n现实")
                         .font(isCompact ? .system(size: 10, weight: .bold)
                                        : .caption.weight(.bold))
                         .multilineTextAlignment(.center)

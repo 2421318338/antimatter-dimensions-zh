@@ -153,7 +153,7 @@ enum CelestialNavigationData {
             targetSubtab: .teresa,
             legendAngleDeg: 135, legendDiagonal: 16, legendHorizontal: 16,
             alwaysShowLegend: false,
-            fallbackLegend: "Teresa"
+            fallbackLegend: "特蕾莎"
         ),
         CelestialNavNodeDefinition(
             id: "teresa-pp-shop",
@@ -162,7 +162,7 @@ enum CelestialNavigationData {
             targetSubtab: .teresa,
             legendAngleDeg: -35, legendDiagonal: 16, legendHorizontal: 16,
             alwaysShowLegend: false,
-            fallbackLegend: "Teresa's Perk Point Shop"
+            fallbackLegend: "特蕾莎的特权点商店"
         ),
         CelestialNavNodeDefinition(
             id: "effarig-shop",
@@ -171,7 +171,7 @@ enum CelestialNavigationData {
             targetSubtab: .effarig,
             legendAngleDeg: -135, legendDiagonal: 16, legendHorizontal: 16,
             alwaysShowLegend: false,
-            fallbackLegend: "Effarig's Shop"
+            fallbackLegend: "鹿颈长的商店"
         ),
         // The "Unlock Effarig's Reality" small ring sits between the shop and the
         // concentric run-completion rings (web navigation.js:357 — rMajor=16).
@@ -182,7 +182,7 @@ enum CelestialNavigationData {
             targetSubtab: .effarig,
             legendAngleDeg: 75, legendDiagonal: 40, legendHorizontal: 16,
             alwaysShowLegend: false,
-            fallbackLegend: "Unlock Effarig's Reality"
+            fallbackLegend: "解锁鹿颈长的现实"
         ),
         // Three concentric run-completion rings at effarigNode. Outer = Infinity
         // stage, middle = Eternity stage, filled center = Reality stage.
@@ -195,7 +195,7 @@ enum CelestialNavigationData {
             targetSubtab: .effarig,
             legendAngleDeg: 0, legendDiagonal: 100, legendHorizontal: 16,
             alwaysShowLegend: false,
-            fallbackLegend: "Effarig's Infinity"
+            fallbackLegend: "鹿颈长的无限"
         ),
         CelestialNavNodeDefinition(
             id: "effarig-eternity",
@@ -204,7 +204,7 @@ enum CelestialNavigationData {
             targetSubtab: .effarig,
             legendAngleDeg: -45, legendDiagonal: 16, legendHorizontal: 16,
             alwaysShowLegend: false,
-            fallbackLegend: "Effarig's Eternity"
+            fallbackLegend: "鹿颈长的永恒"
         ),
         CelestialNavNodeDefinition(
             id: "effarig-reality",
@@ -213,7 +213,7 @@ enum CelestialNavigationData {
             targetSubtab: .effarig,
             legendAngleDeg: -120, legendDiagonal: 82, legendHorizontal: 16,
             alwaysShowLegend: true,
-            fallbackLegend: "Effarig's Reality"
+            fallbackLegend: "鹿颈长的现实"
         ),
         CelestialNavNodeDefinition(
             id: "enslaved-reality",
@@ -233,7 +233,7 @@ enum CelestialNavigationData {
             targetSubtab: .namelessOnes,
             legendAngleDeg: -60, legendDiagonal: 16, legendHorizontal: 16,
             alwaysShowLegend: false,
-            fallbackLegend: "Break a chain"
+            fallbackLegend: "打破一条链"
         ),
         CelestialNavNodeDefinition(
             id: "enslaved-unlock-glyph-rarity",
@@ -242,7 +242,7 @@ enum CelestialNavigationData {
             targetSubtab: .namelessOnes,
             legendAngleDeg: 120, legendDiagonal: 16, legendHorizontal: 16,
             alwaysShowLegend: false,
-            fallbackLegend: "Break a chain"
+            fallbackLegend: "打破一条链"
         ),
         CelestialNavNodeDefinition(
             id: "v-unlock-achievement",
@@ -263,7 +263,7 @@ enum CelestialNavigationData {
             targetSubtab: .ra,
             legendAngleDeg: 90, legendDiagonal: 16, legendHorizontal: 16,
             alwaysShowLegend: false,
-            fallbackLegend: "Ra"
+            fallbackLegend: "太阳神"
         ),
         CelestialNavNodeDefinition(
             id: "laitela",
@@ -275,7 +275,7 @@ enum CelestialNavigationData {
             // bind you / antimatter goal / ID blocker) — mirrors web
             // navigation.js:1447 `alwaysShowLegend: true`.
             alwaysShowLegend: true,
-            fallbackLegend: "Lai'tela's Reality"
+            fallbackLegend: "莱特拉的现实"
         ),
         CelestialNavNodeDefinition(
             id: "pelle",
@@ -284,7 +284,7 @@ enum CelestialNavigationData {
             targetSubtab: .pelle,
             legendAngleDeg: 45, legendDiagonal: 16, legendHorizontal: 16,
             alwaysShowLegend: false,
-            fallbackLegend: "Pelle"
+            fallbackLegend: "佩勒"
         )
     ] + vSubTreeNodes + raPetNodes + laitelaSubTreeNodes
 
@@ -427,7 +427,7 @@ enum CelestialNavigationData {
                 position: pos, rMajor: 8, rMinor: 6,
                 symbol: nil, color: vYellow, targetSubtab: .v,
                 legendAngleDeg: angle, legendDiagonal: 30, legendHorizontal: 16,
-                alwaysShowLegend: false, fallbackLegend: "V unlock",
+                alwaysShowLegend: false, fallbackLegend: "V 解锁",
                 participatesInBulkLegend: false
             )
         }
@@ -437,7 +437,7 @@ enum CelestialNavigationData {
                 position: pos, rMajor: 8, rMinor: 6,
                 symbol: nil, color: vYellow, targetSubtab: .v,
                 legendAngleDeg: angle, legendDiagonal: 16, legendHorizontal: 16,
-                alwaysShowLegend: false, fallbackLegend: "V-Achievement",
+                alwaysShowLegend: false, fallbackLegend: "V-成就",
                 participatesInBulkLegend: false
             )
         }
@@ -502,7 +502,7 @@ enum CelestialNavigationData {
                 position: pos, rMajor: 12, rMinor: 8,
                 symbol: nil, color: GameColor.ra, targetSubtab: .ra,
                 legendAngleDeg: angle, legendDiagonal: 30, legendHorizontal: 16,
-                alwaysShowLegend: false, fallbackLegend: "Ra's pet",
+                alwaysShowLegend: false, fallbackLegend: "太阳神的宠物",
                 participatesInBulkLegend: false
             )
         }
@@ -595,42 +595,42 @@ enum CelestialNavigationData {
             position: laitelaFirstLeft, rMajor: 8, rMinor: 6,
             symbol: "2", color: GameColor.laitela, targetSubtab: .laitela,
             legendAngleDeg: 135, legendDiagonal: 30, legendHorizontal: 16,
-            alwaysShowLegend: false, fallbackLegend: "2nd Dark Matter Dimension"
+            alwaysShowLegend: false, fallbackLegend: "第二暗物质维度"
         ),
         CelestialNavNodeDefinition(
             id: "laitela-singularity",
             position: laitelaFirstRight, rMajor: 8, rMinor: 6,
             symbol: nil, color: GameColor.laitela, targetSubtab: .laitela,
             legendAngleDeg: 45, legendDiagonal: 50, legendHorizontal: 16,
-            alwaysShowLegend: false, fallbackLegend: "Singularity"
+            alwaysShowLegend: false, fallbackLegend: "奇点"
         ),
         CelestialNavNodeDefinition(
             id: "laitela-3rd-dim",
             position: laitelaSecondCenter, rMajor: 15, rMinor: 10,
             symbol: "3", color: GameColor.laitela, targetSubtab: .laitela,
             legendAngleDeg: 15, legendDiagonal: 30, legendHorizontal: 16,
-            alwaysShowLegend: false, fallbackLegend: "3rd Dark Matter Dimension"
+            alwaysShowLegend: false, fallbackLegend: "第三暗物质维度"
         ),
         CelestialNavNodeDefinition(
             id: "laitela-4th-dim",
             position: laitelaSecondLeft, rMajor: 8, rMinor: 6,
             symbol: "4", color: GameColor.laitela, targetSubtab: .laitela,
             legendAngleDeg: 225, legendDiagonal: 30, legendHorizontal: 16,
-            alwaysShowLegend: false, fallbackLegend: "4th Dark Matter Dimension"
+            alwaysShowLegend: false, fallbackLegend: "第四暗物质维度"
         ),
         CelestialNavNodeDefinition(
             id: "laitela-annihilation",
             position: laitelaSecondRight, rMajor: 8, rMinor: 6,
             symbol: nil, color: GameColor.laitela, targetSubtab: .laitela,
             legendAngleDeg: 315, legendDiagonal: 30, legendHorizontal: 16,
-            alwaysShowLegend: false, fallbackLegend: "Annihilate DMDs"
+            alwaysShowLegend: false, fallbackLegend: "湮灭暗物质维度"
         ),
         CelestialNavNodeDefinition(
             id: "laitela-destabilization",
             position: laitelaThirdCenter, rMajor: 15, rMinor: 10,
             symbol: nil, color: GameColor.laitela, targetSubtab: .laitela,
             legendAngleDeg: 180, legendDiagonal: 30, legendHorizontal: 16,
-            alwaysShowLegend: false, fallbackLegend: "Destabilize Lai'tela's Reality"
+            alwaysShowLegend: false, fallbackLegend: "使莱特拉的现实失稳"
         )
     ]
 

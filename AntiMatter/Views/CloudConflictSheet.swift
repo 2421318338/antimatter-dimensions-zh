@@ -32,7 +32,7 @@ struct CloudConflictSheet: View {
                 .padding()
             }
             .background(GameColor.baseBackground)
-            .adaptiveSheetTitle("iCloud Conflict")
+            .adaptiveSheetTitle("iCloud 冲突")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Cancel") {
@@ -65,9 +65,9 @@ struct CloudConflictSheet: View {
 
     private var headline: String {
         switch conflict.source {
-        case .foreground:      "Your cloud save has changed"
-        case .externalChange:  "Another device just saved"
-        case .manualSync:      "Slot \(conflict.slotId + 1) differs from iCloud"
+        case .foreground:      "你的云存档已更改"
+        case .externalChange:  "另一台设备刚刚保存"
+        case .manualSync:      "槽位 \(conflict.slotId + 1) 与 iCloud 不同"
         }
     }
 
@@ -75,21 +75,21 @@ struct CloudConflictSheet: View {
         var parts: [String] = []
         let c = conflict.comparison
         if c.farther == -1 {
-            parts.append("iCloud has made more progress than this device.")
+            parts.append("iCloud 的进度比本设备更多。")
         } else if c.farther == 1 {
-            parts.append("This device has made more progress than iCloud.")
+            parts.append("本设备进度比 iCloud 更多。")
         }
         if c.hashMismatch {
-            parts.append("iCloud was updated since you last pulled.")
+            parts.append("自你上次同步后 iCloud 已更新。")
         }
         if c.differentName {
-            parts.append("The save file names are different.")
+            parts.append("存档文件名不同。")
         }
         if parts.isEmpty {
-            parts.append("Resolve the conflict by choosing which version to keep.")
+            parts.append("选择要保留的版本以解决冲突。")
         }
         if let writer = conflict.cloudMetaWriter {
-            parts.append("Last written on \(writer).")
+            parts.append("最后写入于 \(writer)。")
         }
         return parts.joined(separator: " ")
     }
@@ -99,7 +99,7 @@ struct CloudConflictSheet: View {
     private var comparisonCards: some View {
         HStack(alignment: .top, spacing: 10) {
             sideCard(
-                title: "This Device",
+                title: "本设备",
                 accent: .white,
                 meta: conflict.comparison.local,
                 isBetter: isLocalBetter
@@ -132,21 +132,21 @@ struct CloudConflictSheet: View {
 
             if let meta {
                 VStack(alignment: .leading, spacing: 4) {
-                    label("Stage", meta.stage.isEmpty ? "—" : meta.stage)
-                    label("Antimatter", meta.antimatter)
+                    label("阶段", meta.stage.isEmpty ? "—" : meta.stage)
+                    label("反物质", meta.antimatter)
                     if Int(meta.realities) ?? 0 > 0 {
-                        label("Realities", meta.realities)
+                        label("现实次数", meta.realities)
                     } else if Int(meta.eternities) ?? 0 > 0 {
-                        label("Eternities", meta.eternities)
+                        label("永恒次数", meta.eternities)
                     } else if Int(meta.infinitied) ?? 0 > 0 {
-                        label("Infinities", meta.infinitied)
+                        label("无限次数", meta.infinitied)
                     }
-                    label("Time played", meta.realTimePlayed)
+                    label("游玩时间", meta.realTimePlayed)
                     if !meta.saveFileName.isEmpty {
-                        label("Save name", meta.saveFileName)
+                        label("存档名称", meta.saveFileName)
                     }
                     if meta.lastUpdate > 0 {
-                        label("Last updated", relativeDateString(ms: meta.lastUpdate))
+                        label("最后更新", relativeDateString(ms: meta.lastUpdate))
                     }
                 }
             } else {

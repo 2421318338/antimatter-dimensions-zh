@@ -88,7 +88,7 @@ struct DebugTab: View {
 
             // Display link — controls how often Swift reads state for UI
             VStack(alignment: .leading, spacing: 6) {
-                Text("Display: \(displayLinkFPS) Hz (CADisplayLink)")
+                Text("显示：\(displayLinkFPS) Hz（CADisplayLink）")
                     .font(.caption.monospacedDigit())
                 Picker("Display Hz", selection: $displayLinkFPS) {
                     ForEach(displayLinkOptions, id: \.self) { hz in
@@ -351,9 +351,9 @@ struct DebugTab: View {
 
     #if DEBUG
     private var laitelaSection: some View {
-        Section("Lai'tela / Alchemy") {
+        Section("莱特拉 / 炼金术") {
             HStack {
-                Text("Set Dark Matter to 1e")
+                Text("设置暗物质为 1e")
                 TextField("exponent", text: $darkMatterExponent)
                     .keyboardType(.numberPad)
                     .textFieldStyle(.roundedBorder)
@@ -365,8 +365,8 @@ struct DebugTab: View {
                 .buttonStyle(.bordered)
             }
             HStack {
-                Text("Set Dark Energy to")
-                TextField("value", text: $darkEnergyValue)
+                Text("设置暗能量为")
+                TextField("数值", text: $darkEnergyValue)
                     .keyboardType(.decimalPad)
                     .textFieldStyle(.roundedBorder)
                     .frame(width: 80)
@@ -376,8 +376,8 @@ struct DebugTab: View {
                 .buttonStyle(.bordered)
             }
             HStack {
-                Text("Set Singularities to")
-                TextField("value", text: $singularitiesValue)
+                Text("设置奇点数为")
+                TextField("数值", text: $singularitiesValue)
                     .keyboardType(.numberPad)
                     .textFieldStyle(.roundedBorder)
                     .frame(width: 80)
@@ -387,7 +387,7 @@ struct DebugTab: View {
                 .buttonStyle(.bordered)
             }
             HStack {
-                Text("Set iM to 1e")
+                Text("设置 iM 为 1e")
                 TextField("exponent", text: $imaginaryMachinesExponent)
                     .keyboardType(.numberPad)
                     .textFieldStyle(.roundedBorder)
@@ -398,16 +398,16 @@ struct DebugTab: View {
                 }
                 .buttonStyle(.bordered)
             }
-            Button("+1 Lai'tela tier (destabilise)") {
+            Button("莱特拉层级 +1（失稳）") {
                 engine.devCompleteLaitelaTier()
             }
-            Button("Grant 100 Singularities") {
+            Button("给予 100 奇点") {
                 engine.devGrantSingularities(100)
             }
-            Button("Grant 1e6 Singularities") {
+            Button("给予 1e6 奇点") {
                 engine.devGrantSingularities(1e6)
             }
-            Button("Max All Alchemy") {
+            Button("全部炼金最大化") {
                 engine.devMaxAllAlchemy()
             }
             .tint(.orange)
@@ -419,36 +419,36 @@ struct DebugTab: View {
 
     #if DEBUG
     private var tabNotificationsSection: some View {
-        Section("Tab Notification Badges") {
-            Text("Adds keys directly to player.tabNotifications. Verify badge appears on the named parent tab, then navigate to the subtab to confirm it clears.")
+        Section("标签通知徽章") {
+            Text("直接向 player.tabNotifications 添加键。验证徽章出现在指定的父标签上，然后导航到子标签确认其清除。")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
 
-            Button("Trigger: Black Hole (Reality)") {
+            Button("触发：黑洞（现实）") {
                 engine.devTriggerBadge(keys: ["realityhole"])
             }
-            Button("Trigger: Automator (Automation)") {
+            Button("触发：自动化器（自动化）") {
                 engine.devTriggerBadge(keys: ["automationautomator"])
             }
-            Button("Trigger: Teresa (Celestials × 2)") {
+            Button("触发：特蕾莎（天神 × 2）") {
                 engine.devTriggerBadge(keys: ["celestialscelestial-navigation", "celestialsteresa"])
             }
-            Button("Trigger: Alchemy (Reality × 2)") {
+            Button("触发：炼金术（现实 × 2）") {
                 engine.devTriggerBadge(keys: ["realityglyphs", "realityalchemy"])
             }
-            Button("Trigger: Imag Upgrades (Reality)") {
+            Button("触发：想象升级（现实）") {
                 engine.devTriggerBadge(keys: ["realityimag_upgrades"])
             }
-            Button("Trigger: Lai'tela (Celestials)") {
+            Button("触发：莱特拉（天神）") {
                 engine.devTriggerBadge(keys: ["celestialslaitela"])
             }
-            Button("Trigger: Pelle (Celestials)") {
+            Button("触发：佩勒（天神）") {
                 engine.devTriggerBadge(keys: ["celestialspelle"])
             }
-            Button("Trigger: New Glyph Cosmetic (Reality)") {
+            Button("触发：新符文外观（现实）") {
                 engine.devTriggerBadge(keys: ["realityglyphs"])
             }
-            Button("Clear all badges") {
+            Button("清除所有徽章") {
                 engine.devClearAllBadges()
             }
             .foregroundStyle(.orange)
@@ -460,15 +460,15 @@ struct DebugTab: View {
 
     #if DEBUG
     private var onboardingSection: some View {
-        Section("Onboarding") {
-            Text("Re-arms the new-player welcome flow. Clears the persistent 'seen' flag and shows the welcome modal now, bypassing the fresh-save check.")
+        Section("新手引导") {
+            Text("重新启用新手欢迎流程。清除持久的“seen”标记并立即显示欢迎弹窗，跳过新存档检查。")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
 
-            Button("Show onboarding now") {
+            Button("立即显示新手引导") {
                 engine.devReArmOnboarding()
             }
-            Button("Clear 'seen' flag only") {
+            Button("仅清除“seen”标记") {
                 UserDefaults.standard.removeObject(forKey: "am_hasSeenOnboarding")
             }
             .foregroundStyle(.orange)
@@ -480,40 +480,40 @@ struct DebugTab: View {
 
     #if DEBUG
     private var toastsSection: some View {
-        Section("Toasts") {
-            Text("Fires each toast type so you can verify color, layout, line count, and dismiss timing against the current screen state. The long `modalMessage` button is the C55 \"Big Crunch in under a minute\" message verbatim — useful for verifying the length-scaled auto-dismiss.")
+        Section("提示消息") {
+            Text("触发每种提示消息，以便对照当前屏幕状态验证颜色、布局、行数和消失时机。长 `modalMessage` 按钮是 C55“一分钟内触发大坍缩”消息的原文——用于验证按时长缩放的自动消失。")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
 
-            Button("Toast: success (yellow)") {
-                engine.enqueueToast(type: "success", text: "Achievement: Faster than a squared potato")
+            Button("提示：成功（黄色）") {
+                engine.enqueueToast(type: "success", text: "成就：比平方土豆还快")
             }
-            Button("Toast: info (blue)") {
-                engine.enqueueToast(type: "info", text: "Preset 1 saved")
+            Button("提示：信息（蓝色）") {
+                engine.enqueueToast(type: "info", text: "预设 1 已保存")
             }
-            Button("Toast: error (red)") {
+            Button("提示：错误（红色）") {
                 engine.enqueueToast(type: "error", text: "Could not import save (invalid format)")
             }
-            Button("Toast: infinity (orange)") {
-                engine.enqueueToast(type: "infinity", text: "You broke Infinity!")
+            Button("提示：无限（橙色）") {
+                engine.enqueueToast(type: "infinity", text: "你打破了无限！")
             }
-            Button("Toast: eternity (purple)") {
-                engine.enqueueToast(type: "eternity", text: "First Eternity reached")
+            Button("提示：永恒（紫色）") {
+                engine.enqueueToast(type: "eternity", text: "首次达到永恒")
             }
-            Button("Toast: reality (green)") {
-                engine.enqueueToast(type: "reality", text: "Reality complete \u{2014} 3 Reality Machines gained")
+            Button("提示：现实（绿色）") {
+                engine.enqueueToast(type: "reality", text: "现实完成 — 获得 3 台现实机器")
             }
-            Button("Modal: short (~6s)") {
-                engine.enqueueModalMessage(text: "Short modal message.")
+            Button("弹窗：短（约 6 秒）") {
+                engine.enqueueModalMessage(text: "短弹窗消息。")
             }
-            Button("Modal: long (C55, ~17s, tap to dismiss)") {
+            Button("弹窗：长（C55，约 17 秒，点击关闭）") {
                 engine.enqueueModalMessage(text: """
-                    Since you performed an Infinity in under a minute, the UI changed on the screen. \
-                    Instead of the Dimensions disappearing, they stay and the Big Crunch button appears on top of them. \
-                    This is purely visual, and is there to prevent flickering.
+                    由于你在一分钟内触发了无限，界面发生了变化。 \
+                    维度不会消失，而是保留在原位，同时大坍缩按钮会出现在它们上方。 \
+                    这仅是视觉效果，用于防止闪烁。
                     """)
             }
-            Button("Modal: very long (clamped to 20s)") {
+            Button("弹窗：超长（限制为 20 秒）") {
                 engine.enqueueModalMessage(text: String(repeating: "Lorem ipsum dolor sit amet. ", count: 30))
             }
         }
@@ -524,8 +524,8 @@ struct DebugTab: View {
 
     #if DEBUG
     private var jitBenchSection: some View {
-        Section("JIT Microbench") {
-            Text("Compares Decimal arithmetic in JSContext (no JIT on iOS apps) against a hidden WKWebView (JIT in WebContent process). Decision criteria: ≥3× → green-light WebView offline-sim plan, <2× → abandon.")
+        Section("JIT 微基准") {
+            Text("比较 JSContext（iOS 应用无 JIT）与隐藏 WKWebView（WebContent 进程有 JIT）中的 Decimal 运算。决策标准：≥3× → 批准 WebView 离线模拟方案，<2× → 放弃。")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
 
@@ -535,7 +535,7 @@ struct DebugTab: View {
                 }
             } label: {
                 HStack {
-                    Text(engine.jitBenchRunning ? "Running…" : "Run JIT Bench (1M iters)")
+                    Text(engine.jitBenchRunning ? "运行中…" : "运行 JIT 基准（100 万次迭代）")
                     if engine.jitBenchRunning {
                         Spacer()
                         ProgressView()
@@ -546,16 +546,16 @@ struct DebugTab: View {
 
             if let r = engine.lastJITBenchResult {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(String(format: "JSContext: %.0f ms", r.jsContextMs))
+                    Text(String(format: "JSContext：%.0f ms", r.jsContextMs))
                         .font(.caption.monospacedDigit())
                     if let err = r.webViewError {
-                        Text("WKWebView: \(err)")
+                        Text("WKWebView：\(err)")
                             .font(.caption.monospacedDigit())
                             .foregroundStyle(.red)
                     } else {
-                        Text(String(format: "WKWebView: %.0f ms", r.webViewMs))
+                        Text(String(format: "WKWebView：%.0f ms", r.webViewMs))
                             .font(.caption.monospacedDigit())
-                        Text(String(format: "Speedup: %.2f×", r.speedup))
+                        Text(String(format: "加速比：%.2f×", r.speedup))
                             .font(.caption.monospacedDigit())
                             .fontWeight(.semibold)
                     }
@@ -563,7 +563,7 @@ struct DebugTab: View {
                         .font(.caption2)
                         .foregroundStyle(verdictColor(for: r))
                     if !r.checksumsMatch && r.webViewError == nil {
-                        Text("⚠️ Checksums differ between contexts — result is invalid")
+                        Text("⚠️ 两个上下文的校验和不同 — 结果无效")
                             .font(.caption2)
                             .foregroundStyle(.orange)
                     }
@@ -578,8 +578,8 @@ struct DebugTab: View {
                 set: { UserDefaults.standard.set($0, forKey: "offlineSimUseWebView") }
             )) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Use WebView for offline sim")
-                    Text("Routes runOfflineSimulation through a hidden WKWebView (which has JIT) for sims with elapsed ≥ 50s. Falls back to JSContext on any failure.")
+                    Text("离线模拟使用 WebView")
+                    Text("通过隐藏的 WKWebView（带 JIT）运行离线模拟，适用于耗时 ≥ 50 秒的模拟。任何失败时回退到 JSContext。")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
@@ -590,8 +590,8 @@ struct DebugTab: View {
                 set: { UserDefaults.standard.set($0, forKey: "offlineSimDebugProfiler") }
             )) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("WebView profiler logging")
-                    Text("Installs subsystem probes inside the WebView's gameLoop and emits per-batch ms breakdowns to the debug log. Wrapper overhead measurable on hot paths — leave off unless diagnosing.")
+                    Text("WebView 性能分析日志")
+                    Text("在 WebView 的 gameLoop 内安装子系统探针，并向调试日志输出每批毫秒耗时分解。热点路径上包装器开销可测 — 除非诊断否则请保持关闭。")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
@@ -602,8 +602,8 @@ struct DebugTab: View {
                 set: { setGameDecimalUseCAPI($0) }
             )) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("GameDecimal C-API fast path")
-                    Text("Reads break_infinity Decimal mantissa/exponent via JSObjectGetProperty + JSValueToNumber, skipping the per-property ObjC JSValue wrapper. Debug builds run both paths and log any divergence (throttled 1/s). Expected ~50% reduction in GameDecimal.init CPU.")
+                    Text("GameDecimal C-API 快速路径")
+                    Text("通过 JSObjectGetProperty + JSValueToNumber 读取 break_infinity Decimal 的尾数/指数，跳过每属性的 ObjC JSValue 包装。调试构建运行两条路径并记录任何偏差（限流 1 次/秒）。预计减少约 50% 的 GameDecimal.init CPU。")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
@@ -614,8 +614,8 @@ struct DebugTab: View {
                 set: { UserDefaults.standard.set($0, forKey: "decimalDivergenceHarnessEnabled") }
             )) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Decimal divergence harness")
-                    Text("Wraps every patched Decimal.prototype method (cmp/lt/gt/add/sub/div/mul/pow/max/min/sqrt/recip/sqr/abs/neg/clamp/timesEffectsOf + statics) so 1-in-50 calls also runs the original and logs any mismatch via _nativeLog. Catches latent perf-patch regressions like the 2026-05 glyph-mult miss. Takes effect on next app launch. Log budget: 200 entries per session.")
+                    Text("Decimal 偏差检测")
+                    Text("包装每个已修补的 Decimal.prototype 方法（cmp/lt/gt/add/sub/div/mul/pow/max/min/sqrt/recip/sqr/abs/neg/clamp/timesEffectsOf + 静态方法），使每 50 次调用也运行原始方法并通过 _nativeLog 记录任何不一致。可捕获潜在的性能补丁回归，如 2026-05 符文倍率遗漏。下次应用启动生效。日志预算：每次会话 200 条。")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
@@ -623,7 +623,7 @@ struct DebugTab: View {
 
             Divider()
 
-            Text("Stage-5 divergence test: runs the same save+elapsed through JSContext and WebView, compares post-sim saves byte-for-byte and key fields. Restores user state in between. Confirms (or refutes) that both paths produce equivalent game state — gates trust in WebView-default with cloud-sync's hash-based conflict detection.")
+            Text("阶段 5 偏差测试：通过 JSContext 和 WebView 运行相同存档+耗时，逐字节和关键字段比较模拟后存档，期间恢复用户状态。确认（或反驳）两条路径产出等价游戏状态 — 为 WebView 默认与云同步的哈希冲突检测提供信任依据。")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
 
@@ -632,7 +632,7 @@ struct DebugTab: View {
                     await engine.runDivergenceTest(elapsedSeconds: 0.5)
                 }
             } label: {
-                Text(engine.divergenceRunning ? "Running…" : "Divergence: 10 ticks (0.5s sim)")
+                Text(engine.divergenceRunning ? "运行中…" : "偏差：10 刻（模拟 0.5 秒）")
             }
             .disabled(engine.divergenceRunning)
 
@@ -642,7 +642,7 @@ struct DebugTab: View {
                 }
             } label: {
                 HStack {
-                    Text(engine.divergenceRunning ? "Running divergence…" : "Divergence: 1200 ticks (60s sim)")
+                    Text(engine.divergenceRunning ? "正在检测偏差…" : "偏差：1200 刻（模拟 60 秒）")
                     if engine.divergenceRunning {
                         Spacer()
                         ProgressView()
@@ -680,13 +680,13 @@ struct DebugTab: View {
     /// frame size, the measured content height, and any pending shrink
     /// countdown. See the design notes → "Compact header sizing invariants".
     private var layoutDebugSection: some View {
-        Section("Layout Debug") {
-            Toggle("Show compact header height overlay", isOn: Binding(
+        Section("布局调试") {
+            Toggle("显示紧凑标题栏高度叠加", isOn: Binding(
                 get: { engine.showCompactHeaderHeightOverlay },
                 set: { engine.showCompactHeaderHeightOverlay = $0 }
             ))
 
-            Text("Plots Reserved (formula) / Stable (debounced frame) / Actual (rendered VStack) / Δ / shrink countdown on the iPhone header. Δ should stay in [0, 1] at every state; anything higher means the constants table in CompactHeaderView.swift drifted from the actual leaf heights.")
+            Text("在 iPhone 标题栏上绘制预留（公式）/ 稳定（防抖帧）/ 实际（渲染 VStack）/ Δ / 收缩倒计时。Δ 在任何状态下都应保持在 [0, 1] 内；更高说明 CompactHeaderView.swift 的常量表与实际叶子高度不一致。")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }

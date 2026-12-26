@@ -74,7 +74,7 @@ struct CloudFirstEnableSheet: View {
                 .padding()
             }
             .background(GameColor.baseBackground)
-            .adaptiveSheetTitle("Sync to iCloud")
+            .adaptiveSheetTitle("同步到 iCloud")
             .alert("Overwrite local save?", isPresented: $showDownloadWarning) {
                 Button("Replace", role: .destructive) {
                     prompt.onResolve(.downloadCloud)
@@ -93,7 +93,7 @@ struct CloudFirstEnableSheet: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Both sides have data")
                 .font(.headline)
-            Text("This device and iCloud each have a save for slot \(prompt.slotId + 1). Choose which one should become the canonical version.")
+            Text("本设备和 iCloud 都各有槽位 \(prompt.slotId + 1) 的存档。请选择哪一个作为正式版本。")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -115,14 +115,14 @@ struct CloudFirstEnableSheet: View {
                     .foregroundStyle(GameColor.infinity)
 
                 VStack(alignment: .leading, spacing: 4) {
-                    infoRow("Device", meta.deviceName.isEmpty ? "—" : meta.deviceName)
+                    infoRow("设备", meta.deviceName.isEmpty ? "—" : meta.deviceName)
                     if !meta.saveFileName.isEmpty {
-                        infoRow("Name", meta.saveFileName)
+                        infoRow("名称", meta.saveFileName)
                     }
                     if !meta.stage.isEmpty {
-                        infoRow("Stage", meta.stage)
+                        infoRow("阶段", meta.stage)
                     }
-                    infoRow("Written", relativeDateString(seconds: meta.writtenAt))
+                    infoRow("写入时间", relativeDateString(seconds: meta.writtenAt))
                 }
             }
             .padding(10)

@@ -30,12 +30,12 @@ struct SaveSlotsSection: View {
     var body: some View {
         VStack(spacing: 10) {
             HStack {
-                Text("Save Slots")
+                Text("存档槽")
                     .font(.headline)
                 Spacer()
             }
 
-            Text("Keep up to 3 independent games. Tap a slot for actions.")
+            Text("最多保留 3 个相互独立的游戏存档。点击存档槽进行操作。")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -69,30 +69,30 @@ struct SaveSlotsSection: View {
         ) { action in
             actionButtons(for: action.slot)
         }
-        .alert("Switch Slot", isPresented: switchAlertBinding, presenting: switchConfirmSlot) { slot in
-            Button("Switch", role: .destructive) {
+        .alert("切换存档槽", isPresented: switchAlertBinding, presenting: switchConfirmSlot) { slot in
+            Button("切换", role: .destructive) {
                 engine.switchSaveSlot(slot.id) { _ in refresh() }
             }
-            Button("Cancel", role: .cancel) { }
+            Button("取消", role: .cancel) { }
         } message: { slot in
-            Text("Switch to Slot \(slot.id + 1)? Your current slot will be saved first and remains untouched.")
+            Text("要切换到存档槽 \(slot.id + 1) 吗？当前存档槽会先被保存，且内容不受影响。")
         }
-        .alert("Delete Slot", isPresented: deleteAlertBinding, presenting: deleteConfirmSlot) { slot in
-            Button("Delete", role: .destructive) {
+        .alert("删除存档槽", isPresented: deleteAlertBinding, presenting: deleteConfirmSlot) { slot in
+            Button("删除", role: .destructive) {
                 engine.deleteSaveSlot(slot.id) { _ in refresh() }
             }
-            Button("Cancel", role: .cancel) { }
+            Button("取消", role: .cancel) { }
         } message: { slot in
-            Text("Permanently delete Slot \(slot.id + 1)? This cannot be undone.")
+            Text("要永久删除存档槽 \(slot.id + 1) 吗？此操作无法撤销。")
         }
-        .alert("Rename Slot", isPresented: renameAlertBinding, presenting: renamingSlot) { slot in
-            TextField("Slot name", text: $renameDraft)
-            Button("Save") {
+        .alert("重命名存档槽", isPresented: renameAlertBinding, presenting: renamingSlot) { slot in
+            TextField("存档名称", text: $renameDraft)
+            Button("保存") {
                 engine.renameSaveSlot(slot.id, name: renameDraft) { _ in refresh() }
             }
-            Button("Cancel", role: .cancel) { }
+            Button("取消", role: .cancel) { }
         } message: { slot in
-            Text("Give Slot \(slot.id + 1) a nickname.")
+            Text("为存档槽 \(slot.id + 1) 起一个昵称。")
         }
         .sheet(item: $backupSheetSlot) { slot in
             BackupListSheet(engine: engine, slot: slot) {
@@ -132,7 +132,7 @@ struct SaveSlotsSection: View {
 
     private var actionDialogTitle: String {
         guard let action = pendingAction else { return "" }
-        let name = action.slot.saveFileName.isEmpty ? "Slot \(action.slot.id + 1)" : action.slot.saveFileName
+        let name = action.slot.saveFileName.isEmpty ? "存档槽 \(action.slot.id + 1)" : action.slot.saveFileName
         return name
     }
 
@@ -155,32 +155,32 @@ struct SaveSlotsSection: View {
     @ViewBuilder
     private func actionButtons(for slot: SaveSlotInfo) -> some View {
         if slot.isEmpty {
-            Button("Start New Game Here") {
+            Button("在此开始新游戏") {
                 switchConfirmSlot = slot
             }
-            Button("Cancel", role: .cancel) { }
+            Button("取消", role: .cancel) { }
         } else {
             if !slot.isActive {
-                Button("Switch to This Slot") {
+                Button("切换到此存档槽") {
                     switchConfirmSlot = slot
                 }
             }
-            Button("Rename") {
+            Button("重命名") {
                 renameDraft = slot.saveFileName
                 renamingSlot = slot
             }
-            Button("Export to Clipboard") {
+            Button("导出到剪贴板") {
                 engine.exportSaveSlot(slot.id)
             }
-            Button("Restore from Backup…") {
+            Button("从备份恢复…") {
                 backupSheetSlot = slot
             }
             if !slot.isActive {
-                Button("Delete", role: .destructive) {
+                Button("删除", role: .destructive) {
                     deleteConfirmSlot = slot
                 }
             }
-            Button("Cancel", role: .cancel) { }
+            Button("取消", role: .cancel) { }
         }
     }
 }
@@ -200,7 +200,7 @@ private struct SlotCard: View {
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(.white)
                         if slot.isActive {
-                            Text("ACTIVE")
+                            Text("当前")
                                 .font(.caption2.weight(.bold))
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 2)
@@ -211,36 +211,36 @@ private struct SlotCard: View {
                     }
 
                     if slot.isEmpty {
-                        Text("Empty — tap to start a new game here")
+                        Text("空——点击在此开始新游戏")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     } else {
                         VStack(alignment: .leading, spacing: 2) {
                             HStack(spacing: 8) {
-                                Text(slot.stage)
+                                Text(localizedStage(slot.stage))
                                     .font(.caption.weight(.medium))
                                     .foregroundStyle(stageColor)
                                 Text("•")
                                     .foregroundStyle(.secondary)
-                                Text("\(slot.antimatter) AM")
+                                Text("\(slot.antimatter) 反物质")
                                     .font(.caption.monospacedDigit())
                                     .foregroundStyle(.secondary)
                             }
                             HStack(spacing: 8) {
                                 if Int(slot.realities) ?? 0 > 0 {
-                                    Text("\(slot.realities) realities")
+                                    Text("\(slot.realities) 次现实")
                                         .font(.caption2)
                                         .foregroundStyle(.secondary)
                                 } else if Int(slot.eternities) ?? 0 > 0 {
-                                    Text("\(slot.eternities) eternities")
+                                    Text("\(slot.eternities) 次永恒")
                                         .font(.caption2)
                                         .foregroundStyle(.secondary)
                                 } else if Int(slot.infinitied) ?? 0 > 0 {
-                                    Text("\(slot.infinitied) infinities")
+                                    Text("\(slot.infinitied) 次无限")
                                         .font(.caption2)
                                         .foregroundStyle(.secondary)
                                 }
-                                Text(slot.realTimePlayed + " played")
+                                Text("已游玩 " + slot.realTimePlayed)
                                     .font(.caption2)
                                     .foregroundStyle(.secondary)
                                 Text("• " + lastUpdateText)
@@ -267,7 +267,7 @@ private struct SlotCard: View {
     }
 
     private var titleText: String {
-        let base = "Slot \(slot.id + 1)"
+        let base = "存档槽 \(slot.id + 1)"
         if slot.saveFileName.isEmpty { return base }
         return "\(base): \(slot.saveFileName)"
     }
@@ -290,10 +290,22 @@ private struct SlotCard: View {
         }
     }
 
+    private func localizedStage(_ raw: String) -> String {
+        switch raw {
+        case "Empty": return "空"
+        case "Infinity": return "无限"
+        case "Eternity": return "永恒"
+        case "Reality": return "现实"
+        case "Doomed": return "末日"
+        default: return raw
+        }
+    }
+
     private var lastUpdateText: String {
-        guard slot.lastUpdate > 0 else { return "never" }
+        guard slot.lastUpdate > 0 else { return "从未" }
         let date = Date(timeIntervalSince1970: slot.lastUpdate / 1000)
         let formatter = RelativeDateTimeFormatter()
+        formatter.locale = Locale(identifier: "zh_CN")
         formatter.unitsStyle = .short
         return formatter.localizedString(for: date, relativeTo: Date())
     }

@@ -79,14 +79,14 @@ private struct AutobuyersContent: View {
         VStack(spacing: 12) {
                 if engine.pelleDoomed {
                     PelleSimpleDisabledBanner(
-                        text: "Pre-Doom autobuyers are disabled. Each autobuyer must be re-acquired through a Pelle Upgrade."
+                        text: "末日前的自动购买器已被禁用，每个自动购买器都必须通过佩勒升级重新获取。"
                     )
                 }
                 // 1. Global controls
                 controlButtons
 
                 // 2. Info text
-                Text("Autobuyers with no displayed bulk have unlimited bulk by default.\nAntimatter Dimension Autobuyers can have their bulk upgraded once interval is below 100 ms.")
+                Text("未显示批量的自动购买器默认拥有无限批量。\n反物质维度自动购买器的间隔低于 100 ms 后即可升级批量。")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -326,10 +326,10 @@ private struct CollapsedDimensionAutobuyers: View {
     private var compactLayout: some View {
         VStack(spacing: 8) {
             VStack(spacing: 4) {
-                Text("Antimatter Dimension Autobuyers")
+                Text("反物质维度自动购买器")
                     .font(.caption.weight(.medium))
                     .multilineTextAlignment(.center)
-                Text("Current interval: 0.10 seconds")
+                Text("当前间隔：0.10 秒")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
@@ -341,10 +341,10 @@ private struct CollapsedDimensionAutobuyers: View {
     private var regularLayout: some View {
         HStack(spacing: 0) {
             VStack(spacing: 4) {
-                Text("Antimatter Dimension\nAutobuyers")
+                Text("反物质维度\n自动购买器")
                     .font(.caption.weight(.medium))
                     .multilineTextAlignment(.center)
-                Text("Current interval: 0.10 seconds")
+                Text("当前间隔：0.10 秒")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
@@ -407,7 +407,7 @@ private struct InfinityDimAutobuyersCard: View {
 
     private var compactLayout: some View {
         VStack(spacing: 8) {
-            Text("Infinity Dimension Autobuyers")
+            Text("无限维度自动购买器")
                 .font(.caption.weight(.medium))
                 .multilineTextAlignment(.center)
             tileRow(Array(dims.prefix(4)))
@@ -418,7 +418,7 @@ private struct InfinityDimAutobuyersCard: View {
     private var regularLayout: some View {
         HStack(spacing: 0) {
             VStack(spacing: 4) {
-                Text("Infinity Dimension\nAutobuyers")
+                Text("无限维度\n自动购买器")
                     .font(.caption.weight(.medium))
                     .multilineTextAlignment(.center)
             }
@@ -476,7 +476,7 @@ private struct TDAutobuyersCard: View {
 
     private var headerContent: some View {
         VStack(spacing: 4) {
-            Text(metrics.isCompact ? "Time Dimension Autobuyers" : "Time Dimension\nAutobuyers")
+            Text(metrics.isCompact ? "时间维度自动购买器" : "时间维度\n自动购买器")
                 .font(.caption.weight(.medium))
                 .multilineTextAlignment(.center)
 
@@ -520,7 +520,7 @@ private struct DilationAutobuyersCard: View {
         Group {
             if metrics.isCompact {
                 VStack(spacing: 8) {
-                    Text("Dilation Upgrade Autobuyers")
+                    Text("膨胀升级自动购买器")
                         .font(.caption.weight(.medium))
                         .multilineTextAlignment(.center)
                     HStack(spacing: 6) {
@@ -531,7 +531,7 @@ private struct DilationAutobuyersCard: View {
                 }
             } else {
                 HStack(spacing: 0) {
-                    Text("Dilation Upgrade\nAutobuyers")
+                    Text("膨胀升级\n自动购买器")
                         .font(.caption.weight(.medium))
                         .multilineTextAlignment(.center)
                         .frame(width: 160)
@@ -589,7 +589,7 @@ private struct RealityUpgradeAutobuyersCard: View {
         Group {
             if metrics.isCompact {
                 VStack(spacing: 8) {
-                    Text("Reality Upgrade Autobuyers")
+                    Text("现实升级自动购买器")
                         .font(.caption.weight(.medium))
                         .multilineTextAlignment(.center)
                     HStack(spacing: 6) {
@@ -600,7 +600,7 @@ private struct RealityUpgradeAutobuyersCard: View {
                 }
             } else {
                 HStack(spacing: 0) {
-                    Text("Reality Upgrade\nAutobuyers")
+                    Text("现实升级\n自动购买器")
                         .font(.caption.weight(.medium))
                         .multilineTextAlignment(.center)
                         .frame(width: 160)
@@ -769,13 +769,13 @@ private struct BlackHolePowerAutobuyersCard: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            Text("Black Hole Power Autobuyers")
+            Text("黑洞能量自动购买器")
                 .font(.caption.weight(.medium))
                 .multilineTextAlignment(.center)
 
             ForEach(groupedByBH, id: \.bhId) { group in
                 HStack(spacing: 6) {
-                    Text("BH\(group.bhId)")
+                    Text("黑洞\(group.bhId)")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
                         .frame(width: 36)
@@ -885,9 +885,9 @@ private let upgradeButtonCompactWidth: CGFloat = 100
 private let modeButtonCompactWidth: CGFloat = 80
 
 private func intervalText(_ ms: Int) -> String {
-    if ms <= 100 { return "Instant" }
+    if ms <= 100 { return "瞬间" }
     let seconds = Double(ms) / 1000.0
-    return String(format: "%.2f seconds", seconds)
+    return String(format: "%.2f 秒", seconds)
 }
 
 // MARK: - Interval + Upgrade row (shared by all upgradeable autobuyers)
@@ -911,7 +911,7 @@ private struct IntervalUpgradeRow: View {
                     VStack(spacing: 2) {
                         Text("40% smaller interval")
                             .font(.caption2.weight(.medium))
-                        Text("Cost: \(cost) IP")
+                        Text("花费：\(cost) IP")
                             .font(.caption2)
                     }
                     .frame(minHeight: cardButtonHeight)
@@ -971,7 +971,7 @@ private struct DimensionAutobuyerCard: View {
     private var compactBoughtCard: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("\(tierName) Dimension Autobuyer")
+                Text("\(tierName)维度自动购买器")
                     .font(.subheadline.weight(.medium))
                 Spacer()
                 Toggle("", isOn: Binding(get: { dim.isActive }, set: { _ in
@@ -983,10 +983,10 @@ private struct DimensionAutobuyerCard: View {
             }
 
             HStack(spacing: 12) {
-                Text("Interval: \(intervalText(dim.interval))")
+                Text("间隔：\(intervalText(dim.interval))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Text("Bulk: ×\(dim.bulk)")
+                Text("批量：×\(dim.bulk)")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -1004,12 +1004,12 @@ private struct DimensionAutobuyerCard: View {
         HStack(spacing: 12) {
             // Left: name + interval + bulk
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(tierName) Dimension Autobuyer")
+                Text("\(tierName)维度自动购买器")
                     .font(.subheadline.weight(.medium))
-                Text("Current interval: \(intervalText(dim.interval))")
+                Text("当前间隔：\(intervalText(dim.interval))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Text("Current bulk: ×\(dim.bulk)")
+                Text("当前批量：×\(dim.bulk)")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -1042,7 +1042,7 @@ private struct DimensionAutobuyerCard: View {
                 VStack(spacing: 2) {
                     Text("Double bulk buy")
                         .font(.caption2.weight(.medium))
-                    Text("Cost: \(dim.cost) IP")
+                    Text("花费：\(dim.cost) IP")
                         .font(.caption2)
                 }
                 .frame(minHeight: cardButtonHeight)
@@ -1070,7 +1070,7 @@ private struct DimensionAutobuyerCard: View {
                 VStack(spacing: 2) {
                     Text("40% smaller interval")
                         .font(.caption2.weight(.medium))
-                    Text("Cost: \(dim.cost) IP")
+                    Text("花费：\(dim.cost) IP")
                         .font(.caption2)
                 }
                 .frame(minHeight: cardButtonHeight)
@@ -1117,7 +1117,7 @@ private struct DimensionAutobuyerCard: View {
             engine.purchaseAutobuyer("antimatterDimension", tier: dim.tier)
         } label: {
             HStack {
-                Text("\(tierName) Dimension Autobuyer")
+                Text("\(tierName)维度自动购买器")
                     .font(.subheadline.weight(.medium))
                 Spacer()
                 Text("Tap to unlock")
@@ -1136,11 +1136,11 @@ private struct DimensionAutobuyerCard: View {
 
     private var lockedCard: some View {
         HStack {
-            Text("\(tierName) Dimension Autobuyer")
+            Text("\(tierName)维度自动购买器")
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.secondary)
             Spacer()
-            Text("Requires \(dim.antimatterCost) total AM")
+            Text("需要总计 \(dim.antimatterCost) 反物质")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -1190,7 +1190,7 @@ private struct UpgradeableAutobuyerCard: View {
                     .pausedAwareTint(isActive: info.isActive)
             }
 
-            Text("Interval: \(intervalText(info.interval))")
+            Text("间隔：\(intervalText(info.interval))")
                 .font(.caption)
                 .foregroundStyle(.secondary)
 
@@ -1214,7 +1214,7 @@ private struct UpgradeableAutobuyerCard: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(info.name)
                     .font(.subheadline.weight(.medium))
-                Text("Current interval: \(intervalText(info.interval))")
+                Text("当前间隔：\(intervalText(info.interval))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -1286,7 +1286,7 @@ private struct UpgradeableAutobuyerCard: View {
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.secondary)
             Spacer()
-            Text("Requires \(info.antimatterCost) total AM")
+            Text("需要总计 \(info.antimatterCost) 反物质")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -1316,7 +1316,7 @@ private struct DimBoostAutobuyerCard: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     } else {
-                        Text("Current interval: \(intervalText(info.interval))")
+                        Text("当前间隔：\(intervalText(info.interval))")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -1364,7 +1364,7 @@ private struct DimBoostAutobuyerCard: View {
                         }
                         .onDisappear { commitBuyMax() }
                         .detectsNiceEasterEgg(buyMaxText, engine: engine)
-                    Text("seconds")
+                    Text("秒")
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.7))
                 }
@@ -1373,7 +1373,7 @@ private struct DimBoostAutobuyerCard: View {
             // Limit boosts — only when buy max is NOT unlocked
             if !info.isBuyMaxUnlocked {
                 LimitSettingRow(
-                    label: "Limit boosts to:",
+                    label: "限制维度提升至：",
                     isEnabled: info.limitDimBoosts,
                     value: info.maxDimBoosts,
                     onToggle: { newVal in engine.setDimBoostLimit(enabled: newVal, max: info.maxDimBoosts) },
@@ -1383,8 +1383,8 @@ private struct DimBoostAutobuyerCard: View {
 
             LimitSettingRow(
                 label: info.isBuyMaxUnlocked
-                    ? "Only Dimboost to unlock new Dimensions until X Galaxies:"
-                    : "Galaxies required to always Dimboost, ignoring the limit:",
+                    ? "仅在达到 X 个星系前，持续进行维度提升以解锁新维度："
+                    : "忽略限制、始终进行维度提升所需的星系数量：",
                 isEnabled: info.limitUntilGalaxies,
                 value: info.galaxies,
                 onToggle: { newVal in engine.setDimBoostGalaxyLimit(enabled: newVal, galaxies: info.galaxies) },
@@ -1423,7 +1423,7 @@ private struct GalaxyAutobuyerCard: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     } else {
-                        Text("Current interval: \(intervalText(info.interval))")
+                        Text("当前间隔：\(intervalText(info.interval))")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -1470,14 +1470,14 @@ private struct GalaxyAutobuyerCard: View {
                         }
                         .onDisappear { commitBuyMax() }
                         .detectsNiceEasterEgg(buyMaxText, engine: engine)
-                    Text("seconds")
+                    Text("秒")
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.7))
                 }
             }
 
             LimitSettingRow(
-                label: "Limit galaxies to:",
+                label: "限制星系至：",
                 isEnabled: info.limitGalaxies,
                 value: info.maxGalaxies,
                 onToggle: { newVal in engine.setGalaxyLimit(enabled: newVal, max: info.maxGalaxies) },
@@ -1524,7 +1524,7 @@ private struct ReplicantiUpgradeAutobuyersCard: View {
     private var compactLayout: some View {
         VStack(spacing: 8) {
             VStack(spacing: 4) {
-                Text("Replicanti Upgrade Autobuyers")
+                Text("复制器升级自动购买器")
                     .font(.caption.weight(.medium))
                     .multilineTextAlignment(.center)
                 Text(info.intervalText)
@@ -1538,7 +1538,7 @@ private struct ReplicantiUpgradeAutobuyersCard: View {
     private var regularLayout: some View {
         HStack(spacing: 0) {
             VStack(spacing: 6) {
-                Text("Replicanti Upgrade\nAutobuyers")
+                Text("复制器升级\n自动购买器")
                     .font(.caption.weight(.medium))
                     .multilineTextAlignment(.center)
                 Text(info.intervalText)
@@ -1638,9 +1638,9 @@ private struct SingleAutobuyersRow: View {
                 name: metrics.isCompact ? "Sacrifice" : "Dimensional Sacrifice",
                 isActive: state.sacrifice.isActive,
                 intervalText: "Current interval: Instant",
-                extraText: state.sacrifice.isAutomatic ? "Automatic (Achievement 118)" : nil,
+                extraText: state.sacrifice.isAutomatic ? "自动（成就 118）" : nil,
                 hasInput: !state.sacrifice.isAutomatic,
-                inputLabel: "Multiplier:",
+                inputLabel: "倍率：",
                 inputValue: state.sacrifice.multiplier,
                 onToggle: { engine.toggleAutobuyer("sacrifice") },
                 onInput: { engine.setSacrificeMultiplier(parseDecimalInput($0)) }
@@ -1649,17 +1649,17 @@ private struct SingleAutobuyersRow: View {
         if state.replicantiGalaxy.isUnlocked {
             cards.append(SimpleAutobuyerCard(
                 id: "replicantiGalaxy",
-                name: "Replicanti Galaxy",
+                name: "复制器星系",
                 isActive: state.replicantiGalaxy.isActive,
                 intervalText: "Current interval: Instant",
-                extraText: "Current bulk: \u{00d7}1",
+                extraText: "当前批量：×1",
                 onToggle: { engine.toggleReplicantiGalaxyAutobuyer() }
             ))
         }
         if state.timeTheorem.isUnlocked {
             cards.append(SimpleAutobuyerCard(
                 id: "timeTheorem",
-                name: "Time Theorem",
+                name: "时间定理",
                 isActive: state.timeTheorem.isActive,
                 intervalText: "Current interval: Instant",
                 onToggle: { engine.toggleTTAutobuyer() }
@@ -1668,7 +1668,7 @@ private struct SingleAutobuyersRow: View {
         if state.ipMult.isUnlocked {
             cards.append(SimpleAutobuyerCard(
                 id: "ipMult",
-                name: metrics.isCompact ? "IP Multiplier" : "Infinity Point Multiplier",
+                name: metrics.isCompact ? "IP 倍率" : "无限点数倍率",
                 isActive: state.ipMult.isActive,
                 intervalText: "Current interval: Instant",
                 onToggle: { engine.toggleIPMultAutobuyer() }
@@ -1677,7 +1677,7 @@ private struct SingleAutobuyersRow: View {
         if state.epMult.isUnlocked {
             cards.append(SimpleAutobuyerCard(
                 id: "epMult",
-                name: metrics.isCompact ? "EP Multiplier" : "Eternity Point Multiplier",
+                name: metrics.isCompact ? "EP 倍率" : "永恒点数倍率",
                 isActive: state.epMult.isActive,
                 intervalText: "Current interval: Instant",
                 onToggle: { engine.toggleEPMultAutobuyer() }
@@ -1690,7 +1690,7 @@ private struct SingleAutobuyersRow: View {
         if engine.laiAutoDimUnlocked {
             cards.append(SimpleAutobuyerCard(
                 id: "darkMatterDims",
-                name: metrics.isCompact ? "Dark Matter Dims" : "Dark Matter Dimensions",
+                name: metrics.isCompact ? "暗物质维度" : "Dark Matter Dimensions",
                 isActive: engine.laiAutoDimActive,
                 intervalText: "Current interval: Instant",
                 onToggle: { engine.laitelaToggleAutobuyer("dimension", active: !engine.laiAutoDimActive) }
@@ -1699,7 +1699,7 @@ private struct SingleAutobuyersRow: View {
         if engine.laiAutoAscUnlocked {
             cards.append(SimpleAutobuyerCard(
                 id: "darkMatterDimsAscension",
-                name: metrics.isCompact ? "DMD Ascension" : "Dark Matter Dimension Ascension",
+                name: metrics.isCompact ? "暗物质维度升华" : "暗物质维度升华",
                 isActive: engine.laiAutoAscActive,
                 intervalText: "Current interval: Instant",
                 onToggle: { engine.laitelaToggleAutobuyer("ascension", active: !engine.laiAutoAscActive) }
@@ -1708,7 +1708,7 @@ private struct SingleAutobuyersRow: View {
         if engine.laiAutoSingUnlocked {
             cards.append(SimpleAutobuyerCard(
                 id: "singularity",
-                name: "Singularity",
+                name: "奇点",
                 isActive: engine.laiAutoSingActive,
                 intervalText: "Current interval: Instant",
                 onToggle: { engine.laitelaToggleAutobuyer("singularity", active: !engine.laiAutoSingActive) }
@@ -1724,7 +1724,7 @@ private struct SingleAutobuyersRow: View {
                 isActive: engine.laiAutoAnniActive,
                 intervalText: "Current interval: Instant",
                 hasInput: true,
-                inputLabel: "Mult. gain ≥",
+                inputLabel: "倍率增益 ≥",
                 inputValue: mult > 0 ? String(format: "%g", mult) : "",
                 onToggle: { engine.laitelaToggleAutobuyer("annihilation", active: !engine.laiAutoAnniActive) },
                 onInput: { raw in
@@ -2002,8 +2002,8 @@ private struct RealityAutobuyerCard: View {
     @FocusState private var isEditingGlyph: Bool
 
     private var modeLabels: [String] {
-        var labels = ["Reality Machines", "Glyph level", "RM or Level", "RM and Level", "Real-time (seconds)"]
-        if info.hasRelicMode { labels.append("Relic Shards") }
+        var labels = ["现实机器", "符文等级", "现实机器或等级", "现实机器与等级", "现实时间（秒）"]
+        if info.hasRelicMode { labels.append("遗物碎片") }
         return labels
     }
 
@@ -2084,7 +2084,7 @@ private struct RealityAutobuyerCard: View {
             // Optional glyph-level input (modes 1/2/3)
             if info.showsGlyphInput {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Target Glyph level")
+                    Text("目标符文等级")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     TextField("", text: $glyphDraft)
@@ -2105,7 +2105,7 @@ private struct RealityAutobuyerCard: View {
                         .detectsNiceEasterEgg(glyphDraft, engine: engine)
 
                     if glyphExceedsCap {
-                        Text("Target exceeds current level cap of \(info.glyphLevelCap)")
+                        Text("目标超过当前等级上限 \(info.glyphLevelCap)")
                             .font(.caption2.weight(.medium))
                             .foregroundStyle(.red)
                     }
@@ -2171,7 +2171,7 @@ private struct EternityAutobuyerCard: View {
                 hasAdditionalModes: info.hasAdditionalModes,
                 accentColor: GameColor.eternity,
                 unitLabel: "EP",
-                modeLabels: ["Eternity at X EP", "Seconds between Eternities", "X times highest EP"],
+                modeLabels: ["永恒至 X EP", "两次永恒间隔秒数", "最高 EP 的 X 倍"],
                 fallbackLabel: info.modeLabel,
                 onSetMode: { engine.setEternityAutobuyerMode($0) },
                 onCommit: { text in
@@ -2204,7 +2204,7 @@ private struct BigCrunchAutobuyerCard: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Automatic Big Crunch")
                         .font(.subheadline.weight(.medium))
-                    Text("Current interval: \(intervalText(info.interval))")
+                    Text("当前间隔：\(intervalText(info.interval))")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -2237,8 +2237,8 @@ private struct BigCrunchAutobuyerCard: View {
                     hasAdditionalModes: info.hasAdditionalModes,
                     accentColor: GameColor.infinity,
                     unitLabel: "IP",
-                    modeLabels: ["Big Crunch at X IP", "Seconds between Crunches", "X times highest IP"],
-                    fallbackLabel: "Big Crunch at",
+                    modeLabels: ["大坍缩至 X IP", "两次大坍缩间隔秒数", "最高 IP 的 X 倍"],
+                    fallbackLabel: "大坍缩至",
                     onSetMode: { engine.setBigCrunchMode($0) },
                     onCommit: { text in
                         let parsed = parseDecimalInput(text)

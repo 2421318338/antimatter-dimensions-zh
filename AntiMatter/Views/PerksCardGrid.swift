@@ -58,7 +58,7 @@ struct PerksCardGrid: View {
     var body: some View {
         VStack(spacing: 8) {
             VStack(spacing: 4) {
-                Text("You have \(Text("\(state.perkPoints)").foregroundStyle(GameColor.reality)) Perk \(state.perkPoints == 1 ? "Point" : "Points").")
+                Text("你拥有 \(Text("\(state.perkPoints)").foregroundStyle(GameColor.reality)) 特权点。")
                     .foregroundStyle(.secondary)
                     .font(.subheadline.monospacedDigit())
 

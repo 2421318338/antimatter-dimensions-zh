@@ -253,7 +253,7 @@ struct CreditsOverlay: View {
             let offsetY = geo.size.height - CGFloat(scrollProgress) * CGFloat(approxHeight)
 
             VStack(spacing: 28) {
-                Text("Infinity\nDimensions")
+                Text("无限\n维度")
                     .font(.system(size: 36, weight: .black, design: .serif))
                     .foregroundStyle(.white)
                     .multilineTextAlignment(.center)
@@ -261,7 +261,7 @@ struct CreditsOverlay: View {
                 ForEach(roles) { role in
                     creditsRoleBlock(role)
                 }
-                Text("Thank you so much\nfor playing!")
+                Text("非常感谢\n你的游玩！")
                     .font(.system(size: 28, weight: .semibold, design: .serif))
                     .foregroundStyle(GameColor.pelle.readableOnDark())
                     .multilineTextAlignment(.center)

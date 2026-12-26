@@ -83,7 +83,7 @@ private struct RaTabContent: View {
                 }
                 .buttonStyle(.plain)
             }
-            Text("Total Pet Levels: \(state.totalPetLevel) / \(state.maxTotalPetLevel)")
+            Text("宠物总等级：\(state.totalPetLevel) / \(state.maxTotalPetLevel)")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -180,8 +180,8 @@ private struct RaTabContent: View {
                 // tail appends when productionPerMemoryChunk > 1.
                 let hasBoost = hasRealBoostList
                 let chunkLine = hasBoost
-                    ? "Each Memory Chunk generates a base of one Memory per second, which has been increased to \(state.memoriesPerChunk) Memories per second."
-                    : "Each Memory Chunk generates a base of one Memory per second."
+                    ? "每个记忆碎片每秒基础产生 1 点记忆，现已提高至每秒 \(state.memoriesPerChunk) 点记忆。"
+                    : "每个记忆碎片每秒基础产生 1 点记忆。"
                 Text(chunkLine)
                     .font(.caption)
                     .foregroundStyle(.white)
@@ -196,7 +196,7 @@ private struct RaTabContent: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 if hasBoost {
-                    Text("This is being increased due to \(state.memoryBoostResources).")
+                    Text("这正因 \(state.memoryBoostResources) 而提高。")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -247,7 +247,7 @@ private struct RaTabContent: View {
             Text("Remembrance")
                 .font(.headline)
                 .foregroundStyle(GameColor.ra)
-            Text("Whichever Celestial has Remembrance gains \(formatX(state.remembranceMult)) Memory Chunk gain. The others gain \(formatX(state.remembranceNerf)) Memory Chunk gain.")
+            Text("拥有追忆的天神获得 \(formatX(state.remembranceMult)) 记忆碎片增益，其他天神获得 \(formatX(state.remembranceNerf)) 记忆碎片增益。")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -262,8 +262,8 @@ private struct RaTabContent: View {
                             engine.raSelectRemembrance(pet.key)
                         } label: {
                             Text(pet.hasRemembrance
-                                 ? "Remembrance given to \(pet.displayName)"
-                                 : "Give Remembrance to \(pet.displayName)")
+                                 ? "已给予 \(pet.displayName) 追忆"
+                                 : "给予 \(pet.displayName) 追忆")
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(pet.hasRemembrance ? .black : Color(hex: pet.colorHex))
                                 .frame(maxWidth: .infinity)
@@ -282,7 +282,7 @@ private struct RaTabContent: View {
                 }
             } else {
                 let needed = max(0, state.remembranceRequiredLevel - state.totalPetLevel)
-                Text("Unlocked by getting \(state.remembranceRequiredLevel) total Celestial Memory levels (need \(needed) more).")
+                Text("通过将天神记忆总等级提升至 \(state.remembranceRequiredLevel) 解锁（还需 \(needed) 级）。")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -304,12 +304,12 @@ private struct RaTabContent: View {
     #if DEBUG
     private var debugRow: some View {
         VStack(spacing: 6) {
-            Text("DEBUG")
+            Text("调试")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
             HStack(spacing: 6) {
                 ForEach(state.pets) { pet in
-                    Button("Max \(pet.displayName)") {
+                    Button("最大化 \(pet.displayName)") {
                         engine.devMaxRaPet(pet.key)
                     }
                     .font(.caption2)
@@ -354,14 +354,14 @@ private struct RaPetCard: View, Equatable {
             //     effect, cost, time-to-afford, current multiplier)
             //   • tapping buys directly — no modal.
             upgradeTile(
-                title: "\(pet.displayName)'s Recollection",
+                title: "\(pet.displayName)的追忆",
                 effect: pet.memoryUpgrade.effectDescription,
                 upgrade: pet.memoryUpgrade,
                 systemIcon: "brain",
                 action: { engine.raBuyMemoryUpgrade(pet.key) }
             )
             upgradeTile(
-                title: "\(pet.displayName)'s Fragmentation",
+                title: "\(pet.displayName)的碎裂",
                 effect: pet.chunkUpgrade.effectDescription,
                 upgrade: pet.chunkUpgrade,
                 systemIcon: "cube",
@@ -398,7 +398,7 @@ private struct RaPetCard: View, Equatable {
                     .padding(.horizontal, 6).padding(.vertical, 2)
                     .background(accent, in: Capsule())
             } else {
-                Text("Lv \(pet.level)/25")
+                Text("等级 \(pet.level)/25")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(accent)
             }
@@ -407,22 +407,22 @@ private struct RaPetCard: View, Equatable {
 
     private var productionStats: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text("Memories: \(pet.memories)")
+            Text("记忆：\(pet.memories)")
                 .font(.caption)
                 .foregroundStyle(.white)
             // `pet.memoriesPerSecond` is already formatted with a "/s"
             // suffix JS-side (celestial-helpers.js — `format(mps, 2) + "/s"`).
             // Don't append another or the line reads "+X/s / s — from …".
-            Text("+\(pet.memoriesPerSecond) — from \(pet.memoryGainResource)")
+            Text("+\(pet.memoriesPerSecond) — 来自 \(pet.memoryGainResource)")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
-            Text("Chunks: \(pet.memoryChunks) (+\(pet.chunksPerSecond)) — from \(pet.chunkGainResource)")
+            Text("碎片：\(pet.memoryChunks)（+\(pet.chunksPerSecond)）— 来自 \(pet.chunkGainResource)")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
             // Web RaPet.vue:265-270 — "Multiplying all Memory production by N"
             // when memoryMultiplier > 1.
             if pet.memoryMultiplier > 1 && !pet.memoryMultiplierText.isEmpty {
-                Text("Multiplying all Memory production by ×\(pet.memoryMultiplierText)")
+                Text("将所有记忆产量乘以 ×\(pet.memoryMultiplierText)")
                     .font(.caption2.weight(.medium))
                     .foregroundStyle(accent)
             }
@@ -471,7 +471,7 @@ private struct RaPetCard: View, Equatable {
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(.white)
                             if upgrade.isCapped {
-                                Text("Capped: \(upgrade.currentMult)")
+                                Text("已达上限：\(upgrade.currentMult)")
                                     .font(.caption2)
                                     .foregroundStyle(.white.opacity(0.9))
                             } else {
@@ -480,7 +480,7 @@ private struct RaPetCard: View, Equatable {
                                     .foregroundStyle(.white.opacity(0.85))
                                     .lineLimit(1)
                                 HStack(spacing: 6) {
-                                    Text("Cost: \(upgrade.cost)")
+                                    Text("花费：\(upgrade.cost)")
                                         .font(.caption2)
                                         .foregroundStyle(.white)
                                     if !upgrade.timeToAfford.isEmpty {
@@ -489,7 +489,7 @@ private struct RaPetCard: View, Equatable {
                                             .foregroundStyle(.white.opacity(0.75))
                                     }
                                 }
-                                Text("Currently: \(upgrade.currentMult)")
+                                Text("当前：\(upgrade.currentMult)")
                                     .font(.caption2)
                                     .foregroundStyle(.white.opacity(0.75))
                             }
@@ -540,7 +540,7 @@ private struct RaPetCard: View, Equatable {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(pet.isCapped
                                  ? "Maxed"
-                                 : "Level \(pet.displayName) to \(pet.level + 1)")
+                                 : "将 \(pet.displayName) 升至 \(pet.level + 1) 级")
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(.white)
                             if !pet.isCapped {
@@ -673,7 +673,7 @@ private struct RaUnlockDetailSheet: View {
                 HStack(spacing: 8) {
                     RaUnlockIcon(unlock: unlock, accent: accent)
                     VStack(alignment: .leading) {
-                        Text("\(petName) — Level \(unlock.level)")
+                        Text("\(petName) — 等级 \(unlock.level)")
                             .font(.callout.weight(.semibold))
                             .foregroundStyle(accent)
                         Text(unlock.isUnlocked ? "Unlocked" : "Locked")
@@ -682,7 +682,7 @@ private struct RaUnlockDetailSheet: View {
                     }
                 }
                 Divider()
-                Text(unlock.reward.isEmpty ? "No description available." : unlock.reward)
+                Text(unlock.reward.isEmpty ? "暂无描述。" : unlock.reward)
                     .font(.callout)
                     .foregroundStyle(.white)
                     .fixedSize(horizontal: false, vertical: true)
@@ -696,7 +696,7 @@ private struct RaUnlockDetailSheet: View {
                     .frame(maxWidth: .infinity)
             }
             .padding()
-            .adaptiveSheetTitle("Ra Milestone")
+            .adaptiveSheetTitle("太阳神里程碑")
         }
     }
 }

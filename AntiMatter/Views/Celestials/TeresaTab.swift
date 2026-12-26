@@ -77,7 +77,7 @@ private struct TeresaTabContent: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("You have \(t.realityMachines) Reality Machines.")
+                Text("你拥有 \(t.realityMachines) 台现实机器。")
                     .font(.subheadline.monospacedDigit())
                     .foregroundStyle(.white)
                 Spacer()
@@ -127,7 +127,7 @@ private struct TeresaTabContent: View {
 
     private var perkShopSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("You have \(t.perkPoints) Perk \(t.perkPoints == 1 ? "Point" : "Points").")
+            Text("你拥有 \(t.perkPoints) 点特权点。")
                 .font(.subheadline)
                 .foregroundStyle(.white)
 
@@ -227,11 +227,11 @@ private struct TeresaRunSection: View, Equatable {
 
             if runCompleted {
                 VStack(spacing: 6) {
-                    Text("Your record: \(bestRunAM) antimatter")
+                    Text("你的记录：\(bestRunAM) 反物质")
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.7))
                     if !lastRepeatedMachinesLabel.isEmpty {
-                        Text("achieved with \(lastRepeatedMachinesLabel).")
+                        Text("使用 \(lastRepeatedMachinesLabel) 达成。")
                             .font(.caption)
                             .foregroundStyle(.white.opacity(0.7))
                     }
@@ -252,7 +252,7 @@ private struct TeresaRunSection: View, Equatable {
                             .buttonStyle(.plain)
                         }
                     }
-                    Text("Teresa Reality reward: Glyph Sacrifice power \(runReward)")
+                    Text("特蕾莎现实奖励：符文献祭之力 \(runReward)")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(GameColor.teresa.readableOnDark())
                 }
@@ -361,7 +361,7 @@ private struct TeresaFillBar: View {
 
             // Centered numbers over the fill
             VStack(spacing: 2) {
-                Text(multiplierText + " RM gain")
+                Text(multiplierText + " 现实机器增益")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.white)
                 Text("\(pouredAmount)")
@@ -493,7 +493,7 @@ private struct PerkShopUpgradeRow: View, Equatable {
             HStack(alignment: .center, spacing: 8) {
                 if !upgrade.effectText.isEmpty {
                     HStack(spacing: 6) {
-                        Text("Current: \(upgrade.effectText)")
+                        Text("当前：\(upgrade.effectText)")
                             .font(.caption2.weight(.medium))
                             .foregroundStyle(GameColor.teresa)
                             .strikethrough(isPelleUseless)
@@ -544,7 +544,7 @@ private struct UnlockDetailSheet: View {
             Text("Teresa Milestone")
                 .font(.headline)
                 .foregroundStyle(GameColor.teresa)
-            Text(String(format: "Pour %.2e RM to unlock:", unlock.price))
+            Text(String(format: "注入 %.2e RM 以解锁：", unlock.price))
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(.secondary)
             Text(unlock.description)

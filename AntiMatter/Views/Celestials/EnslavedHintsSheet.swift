@@ -50,7 +50,7 @@ struct EnslavedHintsSheet: View {
                 .padding(16)
             }
             .background(GameColor.baseBackground)
-            .adaptiveSheetTitle("Cracks in The Nameless Ones' Reality")
+            .adaptiveSheetTitle("无名氏现实中的裂痕")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }
@@ -101,7 +101,7 @@ struct EnslavedHintsSheet: View {
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.85))
                         .fixedSize(horizontal: false, vertical: true)
-                    Text("— \(entry.hasProgress ? entry.condition : "?????")")
+                    Text("— \(entry.hasProgress ? entry.condition : "？？？？？")")
                         .font(.caption)
                         .foregroundStyle(.white.opacity(entry.hasProgress ? 0.85 : 0.45))
                         .fixedSize(horizontal: false, vertical: true)
@@ -149,7 +149,7 @@ struct EnslavedHintsSheet: View {
                     .foregroundStyle(h.canAffordHint ? GameColor.enslaved : .white.opacity(0.8))
                 if !h.canAffordHint, !h.timeToNextHintText.isEmpty {
                     Spacer(minLength: 8)
-                    Text("ETA: \(h.timeToNextHintText)")
+                    Text("预计时间：\(h.timeToNextHintText)")
                         .font(.caption2.monospacedDigit())
                         .foregroundStyle(.white.opacity(0.6))
                 }
@@ -165,7 +165,7 @@ struct EnslavedHintsSheet: View {
             GameButton(theme: .enslaved, isEnabled: h.canAffordHint && realityLeft > 0) {
                 engine.spendTimeForRealityHint()
             } label: {
-                Text("Reality hint (\(realityLeft) left)")
+                Text("现实提示（剩余 \(realityLeft)）")
                     .font(.caption.weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
@@ -174,7 +174,7 @@ struct EnslavedHintsSheet: View {
             GameButton(theme: .enslaved, isEnabled: h.canAffordHint && glyphLeft > 0) {
                 engine.spendTimeForGlyphHint()
             } label: {
-                Text("Glyph hint (\(glyphLeft) left)")
+                Text("符文提示（剩余 \(glyphLeft)）")
                     .font(.caption.weight(.semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)

@@ -51,7 +51,7 @@ struct GlyphFilterImportSheet: View {
                 }
                 .padding(16)
             }
-            .adaptiveSheetTitle("Import Glyph Filter")
+            .adaptiveSheetTitle("导入符文筛选器")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Cancel") { dismiss() }
@@ -80,9 +80,9 @@ struct GlyphFilterImportSheet: View {
 
     private var previewCard: some View {
         VStack(alignment: .leading, spacing: 8) {
-            previewRow(label: "Selection mode", value: preview.selectName)
-            previewRow(label: "Effect Count", value: preview.simpleDiff)
-            previewRow(label: "Rejected Glyphs", value: preview.trashLabel)
+            previewRow(label: "选择模式", value: preview.selectName)
+            previewRow(label: "效果数量", value: preview.simpleDiff)
+            previewRow(label: "被拒绝的符文", value: preview.trashLabel)
             if !preview.typeSummary.isEmpty {
                 Text(preview.typeSummary)
                     .font(.caption2)
@@ -111,7 +111,7 @@ struct GlyphFilterImportSheet: View {
                 .frame(width: 130, alignment: .leading)
             Text(value)
                 .font(.caption)
-                .foregroundStyle(value == "(No change)" ? .white.opacity(0.55) : GameColor.effarig.readableOnDark())
+                .foregroundStyle(value == "（无变化）" ? .white.opacity(0.55) : GameColor.effarig.readableOnDark())
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }

@@ -51,20 +51,15 @@
     // Prefer the game's TimeSpan class for locale parity; fall back to our
     // own trivial formatter if it isn't available.
     function safeFormatDuration(ms) {
-        if (!isFinite(ms) || ms < 0) return "0s";
-        try {
-            if (typeof TimeSpan !== "undefined" && TimeSpan.fromMilliseconds) {
-                return TimeSpan.fromMilliseconds(ms).toStringShort(false);
-            }
-        } catch (e) { /* fallthrough */ }
+        if (!isFinite(ms) || ms < 0) return "0 秒";
         var s = Math.floor(ms / 1000);
-        if (s < 60) return s + "s";
+        if (s < 60) return s + " 秒";
         var m = Math.floor(s / 60); s = s % 60;
-        if (m < 60) return m + "m " + s + "s";
+        if (m < 60) return m + " 分 " + s + " 秒";
         var h = Math.floor(m / 60); m = m % 60;
-        if (h < 24) return h + "h " + m + "m";
+        if (h < 24) return h + " 时 " + m + " 分";
         var d = Math.floor(h / 24); h = h % 24;
-        return d + "d " + h + "h";
+        return d + " 天 " + h + " 时";
     }
 
     // Derive a friendly stage label. Uses ProgressChecker if it's available

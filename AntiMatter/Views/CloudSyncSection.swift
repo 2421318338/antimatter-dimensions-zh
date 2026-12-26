@@ -53,7 +53,7 @@ struct CloudSyncSection: View {
                     }
 
                     if let lastSynced = service.lastSyncedAt {
-                        Text("Last checked \(relativeString(lastSynced))")
+                        Text("上次检查：\(relativeString(lastSynced))")
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -87,12 +87,12 @@ struct CloudSyncSection: View {
 
     private func descriptionText(for service: CloudSaveService) -> String {
         if !service.isAvailable {
-            return "Sign in to iCloud in Settings to enable save sync."
+            return "在“设置”中登录 iCloud 以启用存档同步。"
         }
         if !service.syncEnabled {
-            return "Keep this slot in sync across your iPhone and iPad. Off by default — your progress never leaves the device unless you turn this on."
+            return "让此槽位在你的 iPhone 和 iPad 间保持同步。默认关闭 — 除非开启，否则你的进度不会离开设备。"
         }
-        return "Your active slot uploads after each save and reconciles with iCloud when you open the app. Conflicts prompt you to choose; local progress is never silently overwritten."
+        return "每次保存后上传当前激活槽位，并在打开应用时与 iCloud 协调。发生冲突时会提示你选择；本地进度绝不会被静默覆盖。"
     }
 
     private func relativeString(_ date: Date) -> String {

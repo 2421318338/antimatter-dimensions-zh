@@ -54,7 +54,7 @@ struct HelpIndexView: View {
                     }
 
                     if filteredSections.isEmpty && !searchText.isEmpty {
-                        Text("No help sections match \"\(searchText)\".")
+                        Text("没有匹配“\(searchText)”的帮助章节。")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }

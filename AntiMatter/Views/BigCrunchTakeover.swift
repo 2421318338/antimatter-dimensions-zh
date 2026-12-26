@@ -52,7 +52,7 @@ struct BigCrunchTakeover: View {
             .buttonStyle(.plain)
 
             if state.infinity.hasIP {
-                Text("for \(state.infinity.gainedIP) Infinity Points")
+                Text("获得 \(state.infinity.gainedIP) 无限点数")
                     .font(.system(size: 15).monospacedDigit())
                     .foregroundStyle(colorInfinity.opacity(0.7))
             }

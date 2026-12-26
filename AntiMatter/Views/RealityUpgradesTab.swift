@@ -38,7 +38,7 @@ private struct RealityUpgradesCurrencyHeader: View {
     let engine: GameEngine
 
     var body: some View {
-        Text("You have \(Text(engine.currentRM).foregroundStyle(GameColor.reality)) Reality Machines.")
+        Text("你拥有 \(Text(engine.currentRM).foregroundStyle(GameColor.reality)) 台现实机器。")
             .foregroundStyle(.secondary)
             .font(.subheadline.monospacedDigit())
     }
@@ -98,11 +98,11 @@ private struct RealityUpgradesGrid: View {
 
     /// Row labels matching web upgrade structure
     private static let rowLabels = [
-        "Row 1 — Rebuyable",
-        "Row 2",
-        "Row 3",
-        "Row 4",
-        "Row 5"
+        "第 1 行 — 可重复购买",
+        "第 2 行",
+        "第 3 行",
+        "第 4 行",
+        "第 5 行"
     ]
 
     var body: some View {
@@ -297,7 +297,7 @@ private struct RealityUpgradeCard: View {
 
                 if showRequirement {
                     if !upgrade.requirementText.isEmpty {
-                        Text("Requirement: \(upgrade.requirementText)")
+                        Text("需求：\(upgrade.requirementText)")
                             .font(.caption2)
                             .foregroundStyle(textColor)
                             .multilineTextAlignment(.center)
@@ -306,20 +306,20 @@ private struct RealityUpgradeCard: View {
                     }
                 } else {
                     if !upgrade.effectText.isEmpty {
-                        Text("Currently: \(upgrade.effectText)")
+                        Text("当前：\(upgrade.effectText)")
                             .font(.caption2.monospacedDigit())
                             .foregroundStyle(isBoughtOrCapped ? .black.opacity(0.7) : textColor.opacity(0.75))
                             .strikethrough(isDisabledByPelle)
                     }
                     if !isBoughtOrCapped {
-                        Text("Cost: \(upgrade.cost) RM")
+                        Text("花费：\(upgrade.cost) RM")
                             .font(.caption2.monospacedDigit())
                             .foregroundStyle(textColor.opacity(0.7))
                     }
                 }
 
                 if upgrade.isRebuyable && upgrade.boughtAmount > 0 {
-                    Text("Bought: \(upgrade.boughtAmount)")
+                    Text("已购买：\(upgrade.boughtAmount)")
                         .font(.caption2.monospacedDigit())
                         .foregroundStyle(textColor.opacity(0.75))
                         .strikethrough(isDisabledByPelle)
@@ -361,25 +361,25 @@ private struct RealityUpgradeCard: View {
                 Button {
                     onDebugBuy()
                 } label: {
-                    Label("Buy +1", systemImage: "plus.circle")
+                    Label("购买 +1", systemImage: "plus.circle")
                 }
             } else if upgrade.isBought {
                 Button(role: .destructive) {
                     onDebugToggle()
                 } label: {
-                    Label("Unbuy Upgrade", systemImage: "xmark.circle")
+                    Label("取消购买升级", systemImage: "xmark.circle")
                 }
             } else {
                 Button {
                     onDebugToggle()
                 } label: {
-                    Label("Force Buy", systemImage: "checkmark.circle")
+                    Label("强制购买", systemImage: "checkmark.circle")
                 }
                 if !upgrade.isAvailable {
                     Button {
                         onDebugUnlock()
                     } label: {
-                        Label("Unlock Requirement", systemImage: "lock.open")
+                        Label("解锁条件", systemImage: "lock.open")
                     }
                 }
             }

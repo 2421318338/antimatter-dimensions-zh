@@ -102,7 +102,7 @@ private struct PerkDetailSheet: View {
                     .strikethrough(isPelleUseless)
 
                 if perk.automatorPoints > 0 {
-                    Text("+\(perk.automatorPoints) Automator Points")
+                    Text("+\(perk.automatorPoints) 自动化点数")
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(.yellow)
                         .strikethrough(isPelleUseless)
@@ -155,7 +155,7 @@ private struct PerkDetailSheet: View {
                 .padding(.bottom, 8)
 
                 #if DEBUG
-                Button(perk.isBought ? "Unpurchase (debug)" : "Force purchase (debug)") {
+                Button(perk.isBought ? "取消购买（调试）" : "强制购买（调试）") {
                     engine.devTogglePerk(perk.id)
                     dismiss()
                     onDismiss()

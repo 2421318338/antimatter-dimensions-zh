@@ -503,41 +503,41 @@ private struct CompactAntimatterDisplay: View {
                                     accessibilityName: "Infinity Points", color: GameColor.infinity))
         }
         if engine.replicantiUnlocked {
-            list.append(AltResource(value: engine.replicantiAmountHeader, shortName: "Replicanti",
+            list.append(AltResource(value: engine.replicantiAmountHeader, shortName: "复制器",
                                     accessibilityName: "Replicanti", color: GameColor.replicanti))
         }
         if engine.eternityUnlocked {
             list.append(AltResource(value: engine.currentEP, shortName: "EP",
-                                    accessibilityName: "Eternity Points", color: GameColor.eternity))
+                                    accessibilityName: "永恒点数", color: GameColor.eternity))
             list.append(AltResource(value: engine.currentTT, shortName: "TT",
-                                    accessibilityName: "Time Theorems", color: GameColor.eternity))
+                                    accessibilityName: "时间定理", color: GameColor.eternity))
         }
         if engine.dilationUnlocked {
             list.append(AltResource(value: engine.currentTP, shortName: "TP",
                                     accessibilityName: "Tachyon Particles", color: GameColor.dilationGreen))
             list.append(AltResource(value: engine.currentDT, shortName: "DT",
-                                    accessibilityName: "Dilated Time", color: GameColor.dilationGreen))
+                                    accessibilityName: "膨胀时间", color: GameColor.dilationGreen))
         }
         if engine.realityUnlocked {
             list.append(AltResource(value: engine.currentRM, shortName: "RM",
-                                    accessibilityName: "Reality Machines", color: GameColor.reality))
+                                    accessibilityName: "现实机器", color: GameColor.reality))
         }
         if engine.effarigUnlocked {
-            list.append(AltResource(value: engine.currentRelicShards, shortName: "Relic",
-                                    accessibilityName: "Relic Shards", color: GameColor.effarig))
+            list.append(AltResource(value: engine.currentRelicShards, shortName: "遗物",
+                                    accessibilityName: "遗物碎片", color: GameColor.effarig))
         }
         if engine.imaginaryUpgradesUnlocked {
             list.append(AltResource(value: engine.currentImaginaryMachines, shortName: "iM",
-                                    accessibilityName: "Imaginary Machines", color: GameColor.reality))
-            list.append(AltResource(value: engine.currentMachinesCombined, shortName: "Machines",
-                                    accessibilityName: "All Machines", color: GameColor.reality))
+                                    accessibilityName: "想象机器", color: GameColor.reality))
+            list.append(AltResource(value: engine.currentMachinesCombined, shortName: "机器",
+                                    accessibilityName: "全部机器", color: GameColor.reality))
         }
         if engine.laitelaUnlocked {
             list.append(AltResource(value: engine.currentDarkMatter, shortName: "DM",
-                                    accessibilityName: "Dark Matter", color: GameColor.laitela))
+                                    accessibilityName: "暗物质", color: GameColor.laitela))
             list.append(AltResource(value: engine.currentDarkEnergy, shortName: "DE",
-                                    accessibilityName: "Dark Energy", color: GameColor.laitela))
-            list.append(AltResource(value: engine.currentSingularities, shortName: "Sing",
+                                    accessibilityName: "暗能量", color: GameColor.laitela))
+            list.append(AltResource(value: engine.currentSingularities, shortName: "奇点",
                                     accessibilityName: "Singularities", color: GameColor.laitela))
         }
         if engine.pelleDoomed {
@@ -590,7 +590,7 @@ private struct CompactRMDisplay: View {
     var body: some View {
         let rm = engine.currentRMHeaderDisplay
         TwoToneInlineLabelRenderer(
-            formattedText: String(localized: "You have \(rm) Reality Machines"),
+            formattedText: String(localized: "你拥有 \(rm) 台现实机器"),
             valueSubstring: rm,
             valueColor: GameColor.reality,
             surroundColor: .white.opacity(0.5),
@@ -607,7 +607,7 @@ private struct CompactRealityShardsDisplay: View {
     var body: some View {
         let shards = engine.pelleRealityShardsText
         TwoToneInlineLabelRenderer(
-            formattedText: String(localized: "You have \(shards) Reality Shards."),
+            formattedText: String(localized: "你拥有 \(shards) 个现实碎片。"),
             valueSubstring: shards,
             valueColor: GameColor.pelle.readableOnDark(),
             surroundColor: .white.opacity(0.5),
@@ -638,10 +638,10 @@ private struct CompactChallengeLabel: View {
     }
 
     private var exitText: String {
-        if isInChallenge { return "Exit" }
+        if isInChallenge { return "退出" }
         // Pelle's Doomed Reality is permanent — no exit affordance.
         if engine.pelleDoomed { return "" }
-        if inCelestialReality { return "Exit" }
+        if inCelestialReality { return "退出" }
         return ""
     }
 
@@ -672,7 +672,7 @@ private struct CompactChallengeLabel: View {
             }
             if engine.enslavedHintTimerVisible && !engine.enslavedHintTimerText.isEmpty {
                 CATextLeaf(
-                    text: String(localized: "The Nameless Ones can give you advice in \(engine.enslavedHintTimerText)"),
+                    text: String(localized: "无名氏会在 \(engine.enslavedHintTimerText) 后给你建议"),
                     font: Self.subRowFont,
                     color: UIColor(GameColor.enslaved.readableOnDark()),
                     alignment: .center,
@@ -682,7 +682,7 @@ private struct CompactChallengeLabel: View {
             }
             if !engine.laitelaRunEntropyText.isEmpty {
                 CATextLeaf(
-                    text: String(localized: "Entropy: \(engine.laitelaRunEntropyText)"),
+                    text: String(localized: "熵：\(engine.laitelaRunEntropyText)"),
                     font: Self.subRowFont,
                     color: UIColor(GameColor.laitela.readableOnDark()),
                     alignment: .center
@@ -704,8 +704,8 @@ private struct CompactChallengeLabel: View {
 
     private var mainLine: some View {
         let bannerText: String = engine.pelleDoomed && !isInChallenge
-            ? "In a Doomed Reality. Good luck."
-            : "In \(combinedLabel)"
+            ? "身处末日现实。祝你好运。"
+            : "处于 \(combinedLabel)"
         return HStack(spacing: 6) {
             Text(bannerText)
                 .font(.system(size: 10, weight: .bold))
@@ -772,7 +772,7 @@ private struct CompactBlackHoleRow: View {
                     GameButton(theme: .enslaved, isEnabled: true) {
                         engine.toggleEnslavedStoreBlackHole()
                     } label: {
-                        Text(engine.headerEnslavedIsCharging ? "Stop" : "Charge")
+                        Text(engine.headerEnslavedIsCharging ? "停止" : "蓄能")
                             .padding(.vertical, 8)
                             .font(.system(size: 9, weight: .bold))
                     }
@@ -805,7 +805,7 @@ private struct CompactBlackHoleRow: View {
                         HStack(spacing: 2) {
                             Image(systemName: "arrow.up.left.and.arrow.down.right")
                                 .font(.system(size: 8, weight: .bold))
-                            Text(engine.headerIsPulsing ? "ON" : "OFF")
+                            Text(engine.headerIsPulsing ? "开" : "关")
                                 .font(.system(size: 9, weight: .bold))
                                 .foregroundStyle(engine.headerIsPulsing ? .yellow : .white.opacity(0.85))
                         }
@@ -957,12 +957,12 @@ private struct CompactUnlockIDButton: View, Equatable {
 
     private var labelText: String {
         if canUnlock {
-            return hasIPUnlock ? "Unlock new Dimension" : "Unlock new Infinity Dimension"
+            return hasIPUnlock ? "解锁新维度" : "解锁新无限维度"
         }
         if hasIPUnlock {
-            return "Reach \(ipRequirement) IP + \(amRequirement) AM"
+            return "达到 \(ipRequirement) IP + \(amRequirement) 反物质"
         }
-        return "Reach \(amRequirement) AM"
+        return "达到 \(amRequirement) 反物质"
     }
 
     var body: some View {
@@ -1019,7 +1019,7 @@ private struct CompactArmageddonButton: View {
             VStack(spacing: 2) {
                 Text("Armageddon for")
                     .font(.system(size: 10, weight: .semibold))
-                Text("\(Text(engine.pelleRemnantsGainText).foregroundStyle(GameColor.pelle.readableOnDark()).fontWeight(.bold)) Remnants")
+                Text("\(Text(engine.pelleRemnantsGainText).foregroundStyle(GameColor.pelle.readableOnDark()).fontWeight(.bold)) 残余")
                     .font(.system(size: 12, weight: .bold).monospacedDigit())
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)

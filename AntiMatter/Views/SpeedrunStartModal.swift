@@ -51,7 +51,7 @@ struct SpeedrunStartModal: View {
     @State private var choice: SpeedrunStartChoice = .speedrun
     @State private var inFlight = false
 
-    private static let requiredPhrase = "Gotta Go Fast!"
+    private static let requiredPhrase = "快点快点！"
     private static let requiredPhraseHardReset = "Shrek is love, Shrek is life"
 
     private var requiresPhrase: String {
@@ -88,8 +88,8 @@ struct SpeedrunStartModal: View {
                     }
                 }
             }
-            .adaptiveSheetTitle(onInfoPage ? "Entering Speedrun Mode"
-                                            : "Confirm new save")
+            .adaptiveSheetTitle(onInfoPage ? "进入速通模式"
+                                            : "确认新存档")
         }
     }
 
@@ -142,7 +142,7 @@ struct SpeedrunStartModal: View {
                     .background(Color.red.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
             }
 
-            Text("Type \"\(requiresPhrase)\" below to confirm.")
+            Text("在下方输入“\(requiresPhrase)”以确认。")
                 .font(.subheadline.weight(.semibold))
             TextField(requiresPhrase, text: $confirmPhrase)
                 .textFieldStyle(.roundedBorder)
@@ -160,10 +160,10 @@ struct SpeedrunStartModal: View {
                 .font(.subheadline.weight(.semibold))
             modeRow(.speedrun,
                     title: "Speedrun Mode",
-                    subtitle: "Fixed glyph seed, stripped confirmations, free achievements, milestone tracking.")
+                    subtitle: "固定符文种子、去除确认、免费成就、里程碑追踪。")
             modeRow(.freshSave,
-                    title: "Fresh Save",
-                    subtitle: "A normal new game. No speedrun features.")
+                    title: "全新存档",
+                    subtitle: "普通新游戏。无速通功能。")
         }
         .onChange(of: choice) { _, _ in
             // Reset the confirmation phrase — each path requires a

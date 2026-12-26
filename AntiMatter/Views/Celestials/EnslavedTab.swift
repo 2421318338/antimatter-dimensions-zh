@@ -152,7 +152,7 @@ private struct EnslavedTabContent: View {
                 .labelsHidden()
                 .tint(GameColor.enslaved)
             if e.isAutoPulsing, !e.autoPulseSpeedText.isEmpty {
-                Text("(avg \(e.autoPulseSpeedText) speed)")
+                Text("（平均速度 \(e.autoPulseSpeedText)）")
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
             }
@@ -193,7 +193,7 @@ private struct EnslavedTabContent: View {
         // running), otherwise "disabled".
         let speedAdjective = e.hasAutoPulse ? "decreased" : "disabled"
         return VStack(alignment: .leading, spacing: 10) {
-            Text("While charging, game speed multipliers are \(speedAdjective), and the lost speed is converted into stored game time. Discharging the Black Hole allows you to skip forward in time. Stored game time is also used to unlock certain upgrades.")
+            Text("充能时，游戏速度倍率为 \(speedAdjective)，损失的速度会转化为储存的游戏时间。释放黑洞可让你跳到未来。储存的游戏时间也用于解锁某些升级。")
                 .font(.caption)
                 .foregroundStyle(.white.opacity(0.8))
                 .fixedSize(horizontal: false, vertical: true)
@@ -203,7 +203,7 @@ private struct EnslavedTabContent: View {
                 isFixed: !e.canModifyGameTimeStorage,
                 isDoomed: e.isDoomed,
                 topText: e.storedBlackHoleText,
-                bottomText: e.isStoringBlackHole ? "Charging Black Hole" : "Charge Black Hole",
+                bottomText: e.isStoringBlackHole ? "正在充能黑洞" : "充能黑洞",
                 action: { engine.toggleEnslavedStoreBlackHole() }
             )
 
@@ -211,9 +211,9 @@ private struct EnslavedTabContent: View {
                 isHighlighted: false,
                 isFixed: !e.canDischarge || e.hasNoCharge,
                 isDoomed: e.isDoomed,
-                topText: "Discharge Black Hole",
+                topText: "释放黑洞",
                 bottomText: e.isRunning && !e.nerfedInRealityText.isEmpty
-                    ? "\(e.nerfedInRealityText) in this Reality"
+                    ? "本现实中：\(e.nerfedInRealityText)"
                     : nil,
                 action: { engine.dischargeEnslavedBlackHole() }
             )
@@ -225,7 +225,7 @@ private struct EnslavedTabContent: View {
 
     private var realTimeColumn: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Storing real time completely halts all production, setting game speed to 0. You can use stored real time to \u{201C}amplify\u{201D} a Reality, simulating repeated runs of it. Amplified Realities give all the rewards that normal Realities do.")
+            Text("储存现实时间会完全停止所有生产，使游戏速度为 0。你可以用储存的现实时间“增幅”一个现实，模拟重复进行该现实。增幅后的现实会给予普通现实的所有奖励。")
                 .font(.caption)
                 .foregroundStyle(.white.opacity(0.8))
                 .fixedSize(horizontal: false, vertical: true)
@@ -235,14 +235,14 @@ private struct EnslavedTabContent: View {
                 isFixed: !e.canChangeStoreRealTime || e.hasReachedCurrentCap,
                 isDoomed: e.isDoomed,
                 topText: e.storedRealText,
-                bottomText: e.isStoringReal ? "Storing real time" : "Store real time",
+                bottomText: e.isStoringReal ? "正在储存现实时间" : "储存现实时间",
                 action: { engine.toggleEnslavedStoreReal() }
             )
 
             let autoText: String = {
-                if !e.offlineProgressEnabled { return "Offline Progress is disabled" }
-                if e.autoStoreReal { return "Offline time stored" }
-                return "Offline time used for production"
+                if !e.offlineProgressEnabled { return "离线进度已禁用" }
+                if e.autoStoreReal { return "已储存的离线时间" }
+                return "用于生产的离线时间"
             }()
             EnslavedMechanicButton(
                 isHighlighted: e.autoStoreReal && e.offlineProgressEnabled,
@@ -254,8 +254,8 @@ private struct EnslavedTabContent: View {
             )
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("Efficiency: \(e.storedRealEfficiencyPct)")
-                Text("Maximum stored real time: \(e.storedRealCapText)")
+                Text("效率：\(e.storedRealEfficiencyPct)")
+                Text("最大储存现实时间：\(e.storedRealCapText)")
             }
             .font(.caption.monospacedDigit())
             .foregroundStyle(.white.opacity(0.75))
@@ -290,14 +290,14 @@ private struct EnslavedTabContent: View {
     #if DEBUG
     private var debugRow: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("DEBUG — Stored game time cheats")
+            Text("调试 — 储存游戏时间作弊")
                 .font(.caption.weight(.bold))
                 .foregroundStyle(.yellow.opacity(0.8))
             HStack(spacing: 8) {
                 GameButton(theme: .enslaved, isEnabled: true) {
                     engine.devAddEnslavedStoredYears(1e35)
                 } label: {
-                    Text("+1e35 yr")
+                    Text("+1e35 年")
                         .font(.caption.weight(.semibold))
                         .padding(.vertical, 6)
                         .padding(.horizontal, 8)
@@ -305,7 +305,7 @@ private struct EnslavedTabContent: View {
                 GameButton(theme: .enslaved, isEnabled: true) {
                     engine.devAddEnslavedStoredYears(1e40)
                 } label: {
-                    Text("+1e40 yr")
+                    Text("+1e40 年")
                         .font(.caption.weight(.semibold))
                         .padding(.vertical, 6)
                         .padding(.horizontal, 8)
@@ -313,7 +313,7 @@ private struct EnslavedTabContent: View {
                 GameButton(theme: .enslaved, isEnabled: true) {
                     engine.devAddEnslavedStoredYears(1e45)
                 } label: {
-                    Text("+1e45 yr")
+                    Text("+1e45 年")
                         .font(.caption.weight(.semibold))
                         .padding(.vertical, 6)
                         .padding(.horizontal, 8)
@@ -497,11 +497,11 @@ private struct EnslavedUnlockCard: View, Equatable {
                     .fixedSize(horizontal: false, vertical: true)
 
                 if !isBought {
-                    Text("Costs: \(info.priceYears)")
+                    Text("花费：\(info.priceYears)")
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(textColor.opacity(0.85))
                     if !info.timeToObtainText.isEmpty {
-                        Text("Time to obtain: \(info.timeToObtainText)")
+                        Text("获得所需时间：\(info.timeToObtainText)")
                             .font(.caption.monospacedDigit())
                             .foregroundStyle(textColor.opacity(0.7))
                     }

@@ -181,7 +181,7 @@ private struct TimeStudiesTheoremShop: View, Equatable {
 
     var body: some View {
         VStack(spacing: isCompact ? 4 : 8) {
-            Text("You have \(Text(shop.theorems).foregroundStyle(GameColor.eternity)) Time Theorems. (Total: \(Text(shop.totalTheorems).foregroundStyle(GameColor.eternity)))")
+            Text("你拥有 \(Text(shop.theorems).foregroundStyle(GameColor.eternity)) 时间定理。（总计：\(Text(shop.totalTheorems).foregroundStyle(GameColor.eternity))）")
                 .foregroundStyle(.secondary)
                 .font((isCompact ? Font.caption : Font.subheadline).monospacedDigit())
 
@@ -189,7 +189,7 @@ private struct TimeStudiesTheoremShop: View, Equatable {
             // (totalSpaceTheorems > 0). ST lets you buy mutually-exclusive
             // Time Studies, so surfacing available ST on the tree tab matters.
             if shop.totalSpaceTheorems > 0 {
-                Text("You have \(Text("\(shop.availableSpaceTheorems)").foregroundStyle(GameColor.v)) available Space Theorems. (Total earned: \(Text("\(shop.totalSpaceTheorems)").foregroundStyle(GameColor.v)))")
+                Text("你有 \(Text("\(shop.availableSpaceTheorems)").foregroundStyle(GameColor.v)) 个可用空间定理。（累计获得：\(Text("\(shop.totalSpaceTheorems)").foregroundStyle(GameColor.v))）")
                     .foregroundStyle(.secondary)
                     .font((isCompact ? Font.caption : Font.subheadline).monospacedDigit())
             }
@@ -278,7 +278,7 @@ private struct TimeStudiesPresetRow: View, Equatable {
                         let str = engine.exportStudyPreset(preset.id)
                         if !str.isEmpty {
                             UIPasteboard.general.string = str
-                            engine.enqueueToast(type: "eternity", text: "Preset \(displayName) exported to clipboard")
+                            engine.enqueueToast(type: "eternity", text: "预设 \(displayName) 已导出到剪贴板")
                         }
                     } label: {
                         Label("Export", systemImage: "doc.on.clipboard")
@@ -340,9 +340,9 @@ private struct TimeStudiesBottomBar: View, Equatable {
                 if hasBoughtStudies {
                     let str = engine.exportStudies()
                     UIPasteboard.general.string = str
-                    engine.enqueueToast(type: "info", text: "Study tree exported to clipboard")
+                    engine.enqueueToast(type: "info", text: "研究树已导出到剪贴板")
                 } else {
-                    engine.enqueueToast(type: "error", text: "You have no Time Studies to export")
+                    engine.enqueueToast(type: "error", text: "你没有可导出的时间研究")
                 }
             } label: {
                 Label("Export", systemImage: "doc.on.clipboard")
@@ -364,7 +364,7 @@ private struct TimeStudiesBottomBar: View, Equatable {
                 HStack(spacing: 4) {
                     Image(systemName: respecOnNextEternity ? "checkmark.square.fill" : "square")
                         .foregroundStyle(respecOnNextEternity ? GameColor.eternity : .white.opacity(0.5))
-                    Text(isCompact ? "Respec on\nnext Eternity" : "Respec on next Eternity")
+                    Text(isCompact ? "下次永恒时\n洗点" : "Respec on next Eternity")
                         .font(fontSize)
                         .foregroundStyle(.white.opacity(0.7))
                         .lineLimit(2)
@@ -745,16 +745,16 @@ private struct StudyCard: View, Equatable {
         let id = study.id
         if id > 0 {
             switch study.type {
-            case .light: return "\(id) Light"
-            case .dark:  return "\(id) Dark"
-            case .triad: return "\(id) Triad"
+            case .light: return "\(id) 光"
+            case .dark:  return "\(id) 暗"
+            case .triad: return "\(id) 三元"
             default:     return "\(id)"
             }
         }
         if isEC { return "EC\(-id)" }
-        if id == -100 { return "Dilation" }
+        if id == -100 { return "膨胀" }
         if id <= -105 && id >= -108 { return "TD\(-id - 100)" }
-        if id == -200 { return "Reality" }
+        if id == -200 { return "现实" }
         return "?"
     }
 
@@ -795,7 +795,7 @@ private struct StudyCard: View, Equatable {
                 // Zoomed out: just show the label, nothing else
             } else if isEC {
                 // EC: "Eternity Challenge N (X/5)"
-                Text(isCompact ? "EC\(-study.id) (\(study.completions)/5)" : "Eternity Challenge \(-study.id) (\(study.completions)/5)")
+                Text(isCompact ? "永恒挑战 \(-study.id)（\(study.completions)/5）" : "永恒挑战 \(-study.id)（\(study.completions)/5）")
                     .font(.system(size: bodySize))
                     .foregroundStyle(textColor.opacity(0.85))
                     .multilineTextAlignment(.center)
@@ -850,7 +850,7 @@ private struct StudyCard: View, Equatable {
                 }
 
                 if !study.effectText.isEmpty {
-                    Text(isCompact ? study.effectText : "Currently: \(study.effectText)")
+                    Text(isCompact ? study.effectText : "当前：\(study.effectText)")
                         .font(.system(size: bodySize, weight: .medium).monospacedDigit())
                         .foregroundStyle(textColor.opacity(0.75))
                         .lineLimit(isCompact ? 1 : nil)
@@ -869,8 +869,8 @@ private struct StudyCard: View, Equatable {
 
             if !isMinimal {
                 let unit = (study.type == .triad) ? "ST" : "TT"
-                let longUnit = (study.type == .triad) ? "Space Theorem" : "Time Theorem"
-                Text(isCompact ? "\(study.cost) \(unit)" : "Cost: \(study.cost) \(longUnit)\(study.cost == 1 ? "" : "s")")
+                let longUnit = (study.type == .triad) ? "空间定理" : "时间定理"
+                Text(isCompact ? "\(study.cost) \(unit)" : "花费：\(study.cost) \(longUnit)")
                     .font(.system(size: bodySize).monospacedDigit())
                     .foregroundStyle(textColor.opacity(0.7))
                     .opacity(study.isBought ? 0 : 1)
@@ -939,20 +939,20 @@ private struct PathPreferencesSheet: View {
 
     // Web CSS colors for study paths
     private static let dimOptions: [(id: Int, name: String, color: Color, borderColor: Color)] = [
-        (1, "Antimatter", Color(red: 0.133, green: 0.667, blue: 0.282),  // #22aa48
+        (1, "反物质", Color(red: 0.133, green: 0.667, blue: 0.282),  // #22aa48
                           Color(red: 0.098, green: 0.502, blue: 0.212)), // #198036
-        (2, "Infinity",   Color(red: 0.714, green: 0.498, blue: 0.200),  // #b67f33
+        (2, "无限",   Color(red: 0.714, green: 0.498, blue: 0.200),  // #b67f33
                           Color(red: 0.545, green: 0.384, blue: 0.153)), // #8b6227
-        (3, "Time",       Color(red: 0.698, green: 0.255, blue: 0.890),  // #b241e3
+        (3, "时间",       Color(red: 0.698, green: 0.255, blue: 0.890),  // #b241e3
                           Color(red: 0.584, green: 0.118, blue: 0.784)), // #951ec8
     ]
 
     private static let paceOptions: [(id: Int, name: String, color: Color, borderColor: Color)] = [
-        (4, "Active",  Color(red: 0.902, green: 0.000, blue: 0.000),  // #e60000
+        (4, "主动",  Color(red: 0.902, green: 0.000, blue: 0.000),  // #e60000
                        Color(red: 0.800, green: 0.000, blue: 0.000)), // #cc0000
-        (5, "Passive", Color(red: 0.369, green: 0.200, blue: 0.714),  // #5e33b6
+        (5, "被动", Color(red: 0.369, green: 0.200, blue: 0.714),  // #5e33b6
                        Color(red: 0.294, green: 0.157, blue: 0.561)), // #4b288f
-        (6, "Idle",    Color(red: 0.000, green: 0.502, blue: 1.000),  // #0080ff
+        (6, "空闲",    Color(red: 0.000, green: 0.502, blue: 1.000),  // #0080ff
                        Color(red: 0.000, green: 0.400, blue: 0.800)), // #0066cc
     ]
 
@@ -1092,13 +1092,13 @@ private struct ImportStudiesSheet: View {
                     if preview.isValid {
                         // "With current tree" shown first for import (most relevant)
                         importInfoSection(
-                            header: "Importing with your current Tree will purchase:",
+                            header: "用当前研究树导入将购买：",
                             studies: preview.combinedStudies,
                             costTT: preview.combinedCostTT
                         )
 
                         importInfoSection(
-                            header: "Importing into an empty Tree will purchase:",
+                            header: "导入空研究树将购买：",
                             studies: preview.emptyStudies,
                             costTT: preview.emptyCostTT
                         )
@@ -1106,15 +1106,15 @@ private struct ImportStudiesSheet: View {
                         if !preview.emptyDimPaths.isEmpty || preview.emptyEC > 0 {
                             VStack(alignment: .leading, spacing: 2) {
                                 if !preview.emptyDimPaths.isEmpty {
-                                    Text("Dimension Split: \(preview.emptyDimPaths)")
+                                    Text("维度分流：\(preview.emptyDimPaths)")
                                         .font(.caption).foregroundStyle(.white.opacity(0.6))
                                 }
                                 if !preview.emptyPacePaths.isEmpty {
-                                    Text("Pace Split: \(preview.emptyPacePaths)")
+                                    Text("节奏分流：\(preview.emptyPacePaths)")
                                         .font(.caption).foregroundStyle(.white.opacity(0.6))
                                 }
                                 if preview.emptyEC > 0 {
-                                    Text("Eternity Challenge: \(preview.emptyEC)\(preview.emptyStartEC ? " (will start)" : "")")
+                                    Text("永恒挑战：\(preview.emptyEC)\(preview.emptyStartEC ? "（将开始）" : "")")
                                         .font(.caption).foregroundStyle(.white.opacity(0.6))
                                 }
                             }
@@ -1172,7 +1172,7 @@ private struct ImportStudiesSheet: View {
 
                 Button("Import") {
                     engine.importStudies(studyString, respecAndEternity: respecAndEternity && canEternity)
-                    engine.enqueueToast(type: "eternity", text: "Study tree imported")
+                    engine.enqueueToast(type: "eternity", text: "研究树已导入")
                     dismiss()
                 }
                 .buttonStyle(.borderedProminent)
@@ -1212,7 +1212,7 @@ private struct ImportStudiesSheet: View {
                 Text(header)
                     .font(.subheadline)
                     .foregroundStyle(.white.opacity(0.8))
-                Text("\(studies) (Cost: \(costTT) TT)")
+                Text("\(studies)（花费：\(costTT) TT）")
                     .font(.caption)
                     .foregroundStyle(.white.opacity(0.6))
                     .fixedSize(horizontal: false, vertical: true)
@@ -1244,7 +1244,7 @@ private struct EditPresetSheet: View {
             VStack(spacing: 12) {
                 // Header
                 HStack {
-                    Text("Editing Study Preset \"\(displayName)\"")
+                    Text("正在编辑研究预设“\(displayName)”")
                         .font(.title3.weight(.bold))
                         .foregroundStyle(.white)
                     Spacer()
@@ -1291,14 +1291,14 @@ private struct EditPresetSheet: View {
                     VStack(alignment: .leading, spacing: 12) {
                         if preview.isValid {
                             previewInfoSection(
-                                header: "Importing into an empty Tree will purchase:",
+                                header: "导入空研究树将购买：",
                                 studies: preview.emptyStudies,
                                 costTT: preview.emptyCostTT,
                                 dimPaths: preview.emptyDimPaths,
                                 pacePaths: preview.emptyPacePaths,
                                 ec: preview.emptyEC,
                                 startEC: preview.emptyStartEC,
-                                statusHeader: "Status after loading with no studies:"
+                                statusHeader: "未加载研究时的状态："
                             )
 
                             Divider().opacity(0.3)
@@ -1311,7 +1311,7 @@ private struct EditPresetSheet: View {
                                 pacePaths: preview.combinedPacePaths,
                                 ec: preview.combinedEC,
                                 startEC: preview.combinedStartEC,
-                                statusHeader: "Status after loading with current tree:"
+                                statusHeader: "加载当前研究树后的状态："
                             )
                         } else if !studyString.isEmpty {
                             Text("Not a valid tree")
@@ -1345,7 +1345,7 @@ private struct EditPresetSheet: View {
 
                     Button("Save") {
                         engine.setStudyPresetString(preset.id, studies: studyString)
-                        engine.enqueueToast(type: "eternity", text: "Preset saved")
+                        engine.enqueueToast(type: "eternity", text: "预设已保存")
                         dismiss()
                     }
                     .buttonStyle(.borderedProminent)
@@ -1374,7 +1374,7 @@ private struct EditPresetSheet: View {
 
     private func performRename() {
         engine.renameStudyPreset(preset.id, name: presetName)
-        engine.enqueueToast(type: "eternity", text: "Preset renamed")
+        engine.enqueueToast(type: "eternity", text: "预设已重命名")
     }
 
     private func refreshPreview(_ input: String) {
@@ -1399,7 +1399,7 @@ private struct EditPresetSheet: View {
                 Text(header)
                     .font(.subheadline)
                     .foregroundStyle(.white.opacity(0.8))
-                Text("\(studies) (Cost: \(costTT) TT)")
+                Text("\(studies)（花费：\(costTT) TT）")
                     .font(.caption)
                     .foregroundStyle(.white.opacity(0.6))
                     .fixedSize(horizontal: false, vertical: true)
@@ -1415,17 +1415,17 @@ private struct EditPresetSheet: View {
                     .foregroundStyle(.white.opacity(0.8))
                     .padding(.top, 4)
                 if !dimPaths.isEmpty {
-                    Text("Dimension Split: \(dimPaths)")
+                    Text("维度分流：\(dimPaths)")
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.6))
                 }
                 if !pacePaths.isEmpty {
-                    Text("Pace Split: \(pacePaths)")
+                    Text("节奏分流：\(pacePaths)")
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.6))
                 }
                 if ec > 0 {
-                    Text("Eternity Challenge: \(ec)\(startEC ? " (will start)" : "")")
+                    Text("永恒挑战：\(ec)\(startEC ? "（将开始）" : "")")
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.6))
                 }

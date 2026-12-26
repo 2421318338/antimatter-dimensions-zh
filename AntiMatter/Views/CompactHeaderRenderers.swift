@@ -239,44 +239,44 @@ struct CompactEternityLabelRenderer: UIViewRepresentable {
     func updateUIView(_ v: PrestigeLabelView, context: Context) {
         let cg = UIColor(color).cgColor
         if inf.isInEternityChallenge && !inf.canEternity {
-            v.setOne(primary: "Reach \(inf.eternityGoal) IP", color: cg)
+            v.setOne(primary: "达到 \(inf.eternityGoal) IP", color: cg)
         } else if inf.isInEternityChallenge && inf.canEternity {
             if inf.ecFullyCompleted {
                 v.setTwo(
-                    primary: "Other challenges\nawait...",
-                    secondary: "(Already completed)",
+                    primary: "其他挑战\n等待中…",
+                    secondary: "（已完成）",
                     primaryMultiline: true,
                     color: cg
                 )
             } else if inf.ecHasMoreCompletions && !inf.ecNextGoalAt.isEmpty {
                 v.setTwo(
-                    primary: "\(inf.ecGainedCompletions) completion\(inf.ecGainedCompletions == 1 ? "" : "s")",
-                    secondary: "Next goal at \(inf.ecNextGoalAt) IP",
+                    primary: "\(inf.ecGainedCompletions) 次完成",
+                    secondary: "下一个目标：\(inf.ecNextGoalAt) IP",
                     color: cg
                 )
             } else if !inf.ecFailedRestriction.isEmpty {
                 v.setTwo(
-                    primary: "\(inf.ecGainedCompletions) completion\(inf.ecGainedCompletions == 1 ? "" : "s")",
+                    primary: "\(inf.ecGainedCompletions) 次完成",
                     secondary: inf.ecFailedRestriction,
                     color: cg
                 )
             } else {
                 v.setTwo(
-                    primary: "Other challenges\nawait...",
-                    secondary: "\(inf.ecGainedCompletions) completion\(inf.ecGainedCompletions == 1 ? "" : "s")",
+                    primary: "其他挑战\n等待中…",
+                    secondary: "\(inf.ecGainedCompletions) 次完成",
                     primaryMultiline: true,
                     color: cg
                 )
             }
         } else if !inf.canEternity {
-            v.setOne(primary: "Reach \(inf.eternityGoal) IP", color: cg)
+            v.setOne(primary: "达到 \(inf.eternityGoal) IP", color: cg)
         } else if !inf.eternityUnlocked {
-            v.setOne(primary: "Become Eternal", color: cg)
+            v.setOne(primary: "成为永恒", color: cg)
         } else if inf.isDilationActive {
             // Dilation-mode label mirrors web `EternityButton.vue:231`.
             // Three-line layout so long tachyon values don't truncate:
             //   "Eternity for" / "{value}" / "TP"
-            v.setThree(primary: "Eternity for",
+            v.setThree(primary: "永恒获得",
                        secondary: inf.dilationTachyonGain,
                        tertiary: "TP",
                        secondaryFontSize: 12,
@@ -284,16 +284,16 @@ struct CompactEternityLabelRenderer: UIViewRepresentable {
                        color: cg)
         } else if inf.showEPRate {
             v.setThree(
-                primary: "Eternity for \(inf.gainedEP) EP",
-                secondary: "Current: \(inf.currentEPRate) EP/min",
-                tertiary: "Peak: \(inf.peakEPRate) EP/min\nat \(inf.peakEPRateVal) EP",
+                primary: "永恒获得 \(inf.gainedEP) EP",
+                secondary: "当前：\(inf.currentEPRate) EP/分",
+                tertiary: "峰值：\(inf.peakEPRate) EP/分\n@ \(inf.peakEPRateVal) EP",
                 color: cg
             )
         } else {
             // Mirrors web `EternityButton.vue:210-213`. Three lines — value
             // gets its own full-width line so long EP numbers (1.95e37,348,715)
             // wrap/shrink without truncating; unit "EP" sits below as its own line.
-            v.setThree(primary: "Eternity for",
+            v.setThree(primary: "永恒获得",
                        secondary: inf.gainedEP,
                        tertiary: "EP",
                        secondaryFontSize: 12,
@@ -315,10 +315,10 @@ struct CompactCrunchLabelRenderer: UIViewRepresentable {
     func updateUIView(_ v: PrestigeLabelView, context: Context) {
         let cg = UIColor(color).cgColor
         if tessGlow {
-            v.setOne(primary: "Enough IP for a Tesseract", color: cg)
+            v.setOne(primary: "无限点数足够购买超立方体", color: cg)
         } else if inf.canCrunch {
             if inf.inAntimatterChallenge {
-                v.setOne(primary: "Big Crunch (Complete)", color: cg)
+                v.setOne(primary: "大坍缩（已完成）", color: cg)
             } else if inf.showIPRate {
                 // 3 visual lines so the content fits in the base 80pt
                 // prestige slot. Peak rate + the AM at peak are combined
@@ -329,16 +329,16 @@ struct CompactCrunchLabelRenderer: UIViewRepresentable {
                 // Eternity, etc.) in the same HStack to share the
                 // taller envelope.
                 v.setThree(
-                    primary: "Crunch for \(inf.gainedIP) IP",
-                    secondary: "Current: \(inf.currentIPRate) IP/min",
-                    tertiary: "Peak: \(inf.peakIPRate) IP/min @ \(inf.peakIPRateVal) IP",
+                    primary: "大坍缩获得 \(inf.gainedIP) IP",
+                    secondary: "当前：\(inf.currentIPRate) IP/分",
+                    tertiary: "峰值：\(inf.peakIPRate) IP/分 @ \(inf.peakIPRateVal) IP",
                     color: cg
                 )
             } else {
                 // Mirrors web `BigCrunchButton.vue:130-133`. Three lines —
                 // value on its own row so long IP numbers wrap/shrink without
                 // truncating; "IP" sits below as its own line.
-                v.setThree(primary: "Big Crunch for",
+                v.setThree(primary: "大坍缩获得",
                            secondary: inf.gainedIP,
                            tertiary: "IP",
                            secondaryFontSize: 12,
@@ -346,7 +346,7 @@ struct CompactCrunchLabelRenderer: UIViewRepresentable {
                            color: cg)
             }
         } else {
-            v.setOne(primary: "Reach \(inf.infinityGoal)", color: cg)
+            v.setOne(primary: "达到 \(inf.infinityGoal)", color: cg)
         }
     }
 }
@@ -363,10 +363,10 @@ struct CompactRealityLabelRenderer: UIViewRepresentable {
     func updateUIView(_ v: PrestigeLabelView, context: Context) {
         let cg = UIColor(color).cgColor
         if needsStudy {
-            v.setTwo(primary: "Buy Reality study", secondary: "in Time Studies",
+            v.setTwo(primary: "购买现实研究", secondary: "在时间研究中",
                      secondaryFontSize: 11, color: cg)
         } else if !inf.canReality {
-            v.setOne(primary: "Reach 1e4000 EP", color: cg)
+            v.setOne(primary: "达到 1e4000 EP", color: cg)
         } else {
             // Matches Vue RealityButton.vue:149-156. Web combines
             // `formatMachinesGained` + `formatMachineStats` on one row;
@@ -384,7 +384,7 @@ struct CompactRealityLabelRenderer: UIViewRepresentable {
                 // wrap kicks in instead of leaving a "Machines gained: 2.49e…"
                 // ellipsis-truncation.
                 v.setThree(
-                    primary: "Make a new Reality",
+                    primary: "创造新现实",
                     secondary: inf.gainedRM,
                     tertiary: inf.gainedGlyphLevel,
                     secondaryFontSize: 12,  // bold, pairs with primary
@@ -394,7 +394,7 @@ struct CompactRealityLabelRenderer: UIViewRepresentable {
                 )
             } else {
                 v.setFour(
-                    primary: "Make a new Reality",
+                    primary: "创造新现实",
                     secondary: inf.gainedRM,
                     tertiary: inf.machineStats,
                     quaternary: inf.gainedGlyphLevel,

@@ -125,7 +125,7 @@ private struct PelleTabContent: View {
         VStack(alignment: .leading, spacing: 8) {
             // Vue PelleTab.vue:96-97 — single-sentence unlock requirement
             // message, parameterised by the achievement row total.
-            Text("You must have \(achievementRowTotal) rows of Achievements and all of your Glyph Alchemy Resources capped to unlock Pelle, Celestial of Antimatter.")
+            Text("你必须拥有 \(achievementRowTotal) 行成就，并将所有符文炼金资源攒满，才能解锁反物质天神佩勒。")
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(GameColor.pelle.readableOnDark())
                 .fixedSize(horizontal: false, vertical: true)
@@ -231,7 +231,7 @@ private struct PelleTabContent: View {
     /// every quote reaches the iOS modal pipeline regardless of save state.
     private var pelleQuoteDebugRow: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("DEBUG: Force-fire Pelle quote (regardless of unlock bit)")
+            Text("调试：强制触发佩勒台词（忽略解锁位）")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
             // Quote IDs sourced from `secret-formula/celestials/quotes/pelle.js`.
@@ -270,15 +270,15 @@ private struct PelleTabContent: View {
     /// Lets us walk the endState progression without grinding antimatter.
     private var gameEndDebugRow: some View {
         VStack(spacing: 6) {
-            Text("DEBUG: GameEnd jumps  (current endState: \(String(format: "%.2f", engine.endStateValue)))")
+            Text("调试：游戏结束状态跳转（当前终局状态：\(String(format: "%.2f", engine.endStateValue))）")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
             HStack(spacing: 6) {
-                Button("0.5 (zalgo)")  { engine.devGameEndJumpTo(0.5) }
-                Button("1.5 (fade)")   { engine.devGameEndJumpTo(1.5) }
-                Button("2.5 (block)")  { engine.devGameEndJumpTo(2.5) }
-                Button("4.5 (credits)") { engine.devGameEndJumpTo(4.5) }
-                Button("13.9 (spec)")  { engine.devGameEndJumpTo(13.9) }
+                Button("0.5（乱码）")  { engine.devGameEndJumpTo(0.5) }
+                Button("1.5（淡出）")   { engine.devGameEndJumpTo(1.5) }
+                Button("2.5（阻断）")  { engine.devGameEndJumpTo(2.5) }
+                Button("4.5（制作名单）") { engine.devGameEndJumpTo(4.5) }
+                Button("13.9（特殊）")  { engine.devGameEndJumpTo(13.9) }
                 Button("Reset")        { engine.devGameEndReset() }
             }
             .font(.caption2.monospacedDigit())
@@ -395,7 +395,7 @@ private struct PelleTabContent: View {
             VStack(spacing: 4) {
                 Text("Armageddon for")
                     .font(.caption.weight(.semibold))
-                Text("\(Text(pelle.armageddon.remnantsGainText).foregroundStyle(GameColor.pelle.readableOnDark()).fontWeight(.bold)) Remnants")
+                Text("\(Text(pelle.armageddon.remnantsGainText).foregroundStyle(GameColor.pelle.readableOnDark()).fontWeight(.bold)) 残余")
                     .font(.callout.weight(.semibold).monospacedDigit())
                     .multilineTextAlignment(.center)
                 Text("Reality Shards / sec")

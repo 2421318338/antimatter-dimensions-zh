@@ -50,7 +50,7 @@ struct VisibleTabsSheet: View {
                 .padding()
             }
             .background(GameColor.baseBackground)
-            .adaptiveSheetTitle("Visible Tabs")
+            .adaptiveSheetTitle("可见标签")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }

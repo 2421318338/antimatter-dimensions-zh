@@ -20,8 +20,8 @@ struct AutomatorDocsView: View {
         VStack(spacing: 0) {
             // Section picker
             HStack(spacing: 0) {
-                docsTab("Introduction", section: .intro, icon: "book")
-                docsTab("Commands", section: .commands, icon: "list.bullet.rectangle")
+                docsTab("简介", section: .intro, icon: "book")
+                docsTab("指令", section: .commands, icon: "list.bullet.rectangle")
             }
             .padding(.horizontal, 4)
             .padding(.vertical, 4)
@@ -79,35 +79,35 @@ private struct AutomatorIntroView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
-                docSection("Scripting Language") {
-                    Text("The Automator uses a custom scripting language to perform game actions for you. Use the \(Text("Commands").fontWeight(.bold)) tab to see all available commands. You can also define constants as shorthand names for values.")
+                docSection("脚本语言") {
+                    Text("自动化器使用自定义脚本语言为你执行游戏操作。在 \(Text("指令").fontWeight(.bold)) 标签页查看所有可用指令。你也可以定义常量作为数值的简写名称。")
                 }
 
-                docSection("Layout") {
+                docSection("布局") {
                     Text("The Automator is split into two halves: the left side contains your script and execution controls, and the right side contains documentation, script management, and error information.")
                 }
 
-                docSection("Making Scripts") {
+                docSection("制作脚本") {
                     Text("Switch between scripts or create new ones in the Scripts panel. Scripts can be renamed or deleted via long-press context menus. The Automator always keeps at least one script.")
                 }
 
-                docSection("Writing Scripts") {
+                docSection("编写脚本") {
                     Text("Type directly into the text editor on the left side. The editor supports syntax highlighting for commands, currencies, numbers, and comparisons.")
                 }
 
-                docSection("Debugging") {
+                docSection("调试") {
                     Text("The Errors panel shows compilation errors that prevent your script from running. Fix all errors before the Automator can execute your script.")
                 }
 
-                docSection("Importing & Exporting") {
+                docSection("导入与导出") {
                     Text("Scripts can be exported to and imported from the clipboard using the buttons in the Scripts panel. Exported scripts are encoded in a text format that can be shared with others.")
                 }
 
-                docSection("Script Saving") {
+                docSection("脚本保存") {
                     Text("Script changes are saved automatically after a short delay. There are character limits per script and across all scripts to reduce lag — these are shown above the editor.")
                 }
 
-                docSection("Automator Speed") {
+                docSection("自动化器速度") {
                     Text("The Automator runs commands at a rate that increases with your Reality count, up to a maximum of 1,000 commands per real-time second.")
                 }
             }

@@ -39,7 +39,7 @@ struct GlyphPresetsSheet: View {
                 }
             }
             .background(GameColor.baseBackground)
-            .adaptiveSheetTitle(pendingLoad == nil ? "Glyph Presets" : "Confirm Load")
+            .adaptiveSheetTitle(pendingLoad == nil ? "Glyph Presets" : "确认加载")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(pendingLoad == nil ? "Done" : "Back") {
@@ -58,9 +58,9 @@ struct GlyphPresetsSheet: View {
             } message: { id in
                 let name = snapshot.sets[id].name
                 if name.isEmpty {
-                    Text("Delete Preset \(id + 1)? This won't sacrifice or remove the glyphs themselves.")
+                    Text("删除预设 \(id + 1)？这不会献祭或移除符文本身。")
                 } else {
-                    Text("Delete '\(name)'? This won't sacrifice or remove the glyphs themselves.")
+                    Text("删除「\(name)」？这不会献祭或移除符文本身。")
                 }
             }
         }
@@ -92,16 +92,16 @@ struct GlyphPresetsSheet: View {
 
     private var togglesSection: some View {
         let buttons: [(String, String, Bool, () -> Void)] = [
-            ("Effects",
-             snapshot.ignoreEffects ? "Including" : "Exact",
+            ("效果",
+             snapshot.ignoreEffects ? "包含" : "精确",
              snapshot.ignoreEffects,
              { toggleMatch(kind: "effects", on: !snapshot.ignoreEffects) }),
-            ("Level",
-             snapshot.ignoreLevel ? "Increased" : "Exact",
+            ("等级",
+             snapshot.ignoreLevel ? "已提升" : "精确",
              snapshot.ignoreLevel,
              { toggleMatch(kind: "level", on: !snapshot.ignoreLevel) }),
-            ("Rarity",
-             snapshot.ignoreRarity ? "Increased" : "Exact",
+            ("稀有度",
+             snapshot.ignoreRarity ? "已提升" : "精确",
              snapshot.ignoreRarity,
              { toggleMatch(kind: "rarity", on: !snapshot.ignoreRarity) })
         ]
@@ -128,7 +128,7 @@ struct GlyphPresetsSheet: View {
     }
 
     private var helpText: some View {
-        Text("When loading a preset, try to match the following attributes. \"Exact\" will only equip Glyphs identical to the ones in the preset. The other settings will, loosely speaking, allow \"better\" Glyphs to be equipped in their place.")
+        Text("加载预设时，尝试匹配以下属性。“精确”只会装备与预设完全相同的符文。其他设置大致允许装备“更好”的符文替代。")
             .font(.caption)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -142,7 +142,7 @@ struct GlyphPresetsSheet: View {
             // Title row
             VStack(spacing: 4) {
                 Text(result.presetName.isEmpty
-                     ? "Preset \(result.presetId + 1)"
+                     ? "预设 \(result.presetId + 1)"
                      : result.presetName)
                     .font(.headline)
                     .foregroundStyle(.white)
@@ -294,7 +294,7 @@ struct GlyphPresetRow: View {
     private var loadDisabledReason: String? {
         if isEmpty { return nil }
         if slot.glyphs.count > activeSlotCount {
-            return "Needs \(slot.glyphs.count) active slots (you have \(activeSlotCount))"
+            return "需要 \(slot.glyphs.count) 个激活槽位（你有 \(activeSlotCount) 个）"
         }
         // No inventory-space pre-check — web's matcher keeps already-equipped
         // glyphs that satisfy saved entries and only fills empty active slots.
@@ -334,11 +334,11 @@ struct GlyphPresetRow: View {
             // auto-derived "Powerful Infinite Time" cute name underneath.
             HStack(spacing: 6) {
                 if slot.name.isEmpty {
-                    Text("Preset \(slot.id + 1)")
+                    Text("预设 \(slot.id + 1)")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
                 } else {
-                    Text("\(Text("Preset \(slot.id + 1): ").foregroundStyle(.secondary))\(Text(slot.name).foregroundStyle(.white))")
+                    Text("\(Text("预设 \(slot.id + 1)：").foregroundStyle(.secondary))\(Text(slot.name).foregroundStyle(.white))")
                         .font(.caption.weight(.semibold))
                 }
                 Spacer(minLength: 0)

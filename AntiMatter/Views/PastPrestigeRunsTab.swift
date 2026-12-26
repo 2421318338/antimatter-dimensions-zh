@@ -74,7 +74,7 @@ private struct PrestigeRunsSectionView: View {
                 withAnimation(.easeInOut(duration: 0.2)) { isExpanded.toggle() }
             } label: {
                 HStack {
-                    Text("Last 10 \(section.plural)")
+                    Text("最近 10 次\(section.plural)")
                         .font(.title3.weight(.semibold))
                     Spacer()
                     Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
@@ -145,7 +145,7 @@ private struct PrestigeRunsSectionView: View {
     private var col1Header: String { displayMode.columnHeaders.0 }
     private var col2Header: String { displayMode.columnHeaders.1 }
     private var relicShardsHeader: String {
-        displayMode == .rate ? "Relic Shard Rate" : "Relic Shards"
+        displayMode == .rate ? "遗物碎片速率" : "遗物碎片"
     }
 
     private func col1Value(_ run: RecentRunRow) -> String {
@@ -210,13 +210,13 @@ private struct PrestigeRunsSectionView: View {
 
     private func dataRow(run: RecentRunRow) -> some View {
         VStack(spacing: 0) {
-            if run.id > 0 || run.label == "Average" {
+            if run.id > 0 || run.label == "平均" {
                 Divider().padding(.horizontal, 14)
             }
             HStack(spacing: gapColWidth) {
                 Text(run.label)
                     .frame(width: runColWidth, alignment: .leading)
-                    .foregroundStyle(run.label == "Average" ? Color.yellow : .primary)
+                    .foregroundStyle(run.label == "平均" ? Color.yellow : .primary)
                 Text(run.gameTime)
                     .frame(width: timeColWidth, alignment: .trailing)
                 if section.hasRealTime {
@@ -257,7 +257,7 @@ private struct PrestigeRunsSectionView: View {
             if run.id > 0 {
                 Divider().padding(.horizontal, 14)
             }
-            Text("You have not done \(run.id + 1) \(section.plural) yet.")
+            Text("你还没有完成第 \(run.id + 1) 次 \(section.plural)。")
                 .font(.caption)
                 .italic()
                 .foregroundStyle(.secondary)

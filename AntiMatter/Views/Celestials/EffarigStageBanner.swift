@@ -20,10 +20,10 @@ struct EffarigStageBanner: View {
                 .font(.title3.weight(.bold))
                 .foregroundStyle(Color.white)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Effarig's Reality — \(stageName)")
+                Text("鹿颈长的现实 — \(stageName)")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Color.white)
-                Text("New Glyph level cap: \(glyphLevelCap)")
+                Text("新符文等级上限：\(glyphLevelCap)")
                     .font(.caption2)
                     .foregroundStyle(Color.white.opacity(0.85))
             }

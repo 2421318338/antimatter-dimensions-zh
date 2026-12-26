@@ -64,7 +64,7 @@ struct OptionsGameplayTab: View {
                 // 3) Offline ticks slider -----------------------------------
                 VStack(alignment: .leading, spacing: 6) {
                     HStack {
-                        Text("Offline ticks: \(engine.offlineTicksValue.formatted())")
+                        Text("离线刻数：\(engine.offlineTicksValue.formatted())")
                             .font(.subheadline.weight(.medium).monospacedDigit())
                         Spacer()
                     }
@@ -132,7 +132,7 @@ struct OptionsGameplayTab: View {
                 if engine.gameState.automatorState.isUnlocked {
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
-                            Text("Automator Log Max: \(engine.automatorLogMaxEntries)")
+                            Text("自动化器日志上限：\(engine.automatorLogMaxEntries)")
                                 .font(.subheadline.weight(.medium).monospacedDigit())
                             Spacer()
                         }

@@ -36,7 +36,7 @@ struct PelleStrikesAndRiftsPanel: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(GameColor.pelle.readableOnDark())
                 Spacer()
-                Text("\(pelle.strikes.filter(\.hasStrike).count) of \(pelle.strikes.count) triggered")
+                Text("已触发 \(pelle.strikes.filter(\.hasStrike).count) / \(pelle.strikes.count)")
                     .font(.caption2.monospacedDigit())
                     .foregroundStyle(.secondary)
             }
@@ -50,7 +50,7 @@ struct PelleStrikesAndRiftsPanel: View {
             VStack(spacing: 2) {
                 Text("Rifts can be activated by clicking on their bars.")
                 Text("You cannot activate more than two Rifts at once.")
-                Text("When active, Rifts consume \(pelle.riftDrainPercentText) of another resource per second.")
+                Text("激活时，裂隙每秒消耗 \(pelle.riftDrainPercentText) 的另一种资源。")
                 Text("Rift effects apply even when not activated, and are based on the total amount drained.")
                 Text("Pelle Strike penalties are permanent and remain active even after Armageddon!")
                     .fontWeight(.bold)
@@ -114,9 +114,9 @@ private struct PelleStrikeRow: View {
             // Static text — requirement, penalty, reward. Always visible
             // (web shows these on the strike card whether triggered or not).
             VStack(alignment: .leading, spacing: 2) {
-                strikeLabelLine(label: "Requirement", value: strike.requirementText, color: .white.opacity(0.9))
-                strikeLabelLine(label: "Penalty",     value: strike.penaltyText,     color: GameColor.pelle.readableOnDark())
-                strikeLabelLine(label: "Reward",      value: strike.rewardText,      color: GameColor.good.readableOnDark())
+                strikeLabelLine(label: "需求", value: strike.requirementText, color: .white.opacity(0.9))
+                strikeLabelLine(label: "惩罚",     value: strike.penaltyText,     color: GameColor.pelle.readableOnDark())
+                strikeLabelLine(label: "奖励",      value: strike.rewardText,      color: GameColor.good.readableOnDark())
             }
 
             // Rift bar — only renders post-strike.
@@ -152,17 +152,17 @@ private struct PelleStrikeRow: View {
                 if !drainName.isEmpty || !rift.totalFillText.isEmpty {
                     VStack(alignment: .leading, spacing: 1) {
                         if !drainName.isEmpty {
-                            Text("Drains \(drainName) to fill.")
+                            Text("消耗 \(drainName) 以填充。")
                                 .font(rift.id == "chaos"
                                       ? .system(.caption2, design: .monospaced)
                                       : .caption2)
                         }
                         if !rift.isMaxed && !rift.currentFillText.isEmpty {
-                            Text("Current Amount: \(rift.currentFillText)")
+                            Text("当前数量：\(rift.currentFillText)")
                                 .font(.caption2.monospacedDigit())
                         }
                         if !rift.totalFillText.isEmpty {
-                            Text("Total Filled: \(rift.totalFillText)")
+                            Text("已填充总量：\(rift.totalFillText)")
                                 .font(.caption2.monospacedDigit())
                         }
                     }
@@ -175,7 +175,7 @@ private struct PelleStrikeRow: View {
                     GameButton(theme: .pelle, isEnabled: !rift.isMaxed) {
                         engine.togglePelleRift(rift.id)
                     } label: {
-                        Text(rift.isActive ? "Stop draining" : "Drain \(rift.fillCurrencyName)")
+                        Text(rift.isActive ? "Stop draining" : "消耗 \(rift.fillCurrencyName)")
                             .font(.caption.weight(.medium))
                             .padding(.vertical, 6).padding(.horizontal, 10)
                     }
@@ -272,7 +272,7 @@ private struct PelleRiftBar: View {
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.white)
                 if rift.realPercentage > rift.percentage {
-                    Text("(real \(percentString(rift.realPercentage)))")
+                    Text("（实际 \(percentString(rift.realPercentage))）")
                         .font(.caption2.monospacedDigit())
                         .foregroundStyle(.secondary)
                 }
@@ -396,7 +396,7 @@ private struct PelleRiftMilestonesSheet: View {
                     Text(rift.name)
                         .font(.title3.weight(.semibold))
                         .foregroundStyle(color.readableOnDark())
-                    Text("Filled by \(rift.fillCurrencyName). Each milestone unlocks at the listed % fill.")
+                    Text("由 \(rift.fillCurrencyName) 填充。每个里程碑在所列填充百分比时解锁。")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     Divider().overlay(color.opacity(0.4))
@@ -430,7 +430,7 @@ private struct PelleRiftMilestonesSheet: View {
                 }
                 .padding(16)
             }
-            .adaptiveSheetTitle("\(rift.name) — Milestones")
+            .adaptiveSheetTitle("\(rift.name) — 里程碑")
         }
     }
 }

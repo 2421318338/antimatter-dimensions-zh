@@ -124,11 +124,11 @@ struct AutomatorEditorView: View {
     private var compactPanelPicker: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 4) {
-                panelTab("Editor", panel: .editor, icon: "chevron.left.forwardslash.chevron.right")
-                panelTab("Scripts", panel: .scripts, icon: "doc.text")
-                panelTab("Errors", panel: .errors, icon: "exclamationmark.triangle", badge: state.errors.count)
-                panelTab("Docs", panel: .docs, icon: "book")
-                panelTab("Constants", panel: .constants, icon: "function")
+                panelTab("编辑", panel: .editor, icon: "chevron.left.forwardslash.chevron.right")
+                panelTab("脚本", panel: .scripts, icon: "doc.text")
+                panelTab("错误", panel: .errors, icon: "exclamationmark.triangle", badge: state.errors.count)
+                panelTab("文档", panel: .docs, icon: "book")
+                panelTab("常量", panel: .constants, icon: "function")
             }
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
@@ -164,10 +164,10 @@ struct AutomatorEditorView: View {
 
     private var panelPicker: some View {
         HStack(spacing: 0) {
-            panelTab("Scripts", panel: .scripts, icon: "doc.text")
-            panelTab("Errors", panel: .errors, icon: "exclamationmark.triangle", badge: state.errors.count)
-            panelTab("Docs", panel: .docs, icon: "book")
-            panelTab("Constants", panel: .constants, icon: "function")
+            panelTab("脚本", panel: .scripts, icon: "doc.text")
+            panelTab("错误", panel: .errors, icon: "exclamationmark.triangle", badge: state.errors.count)
+            panelTab("文档", panel: .docs, icon: "book")
+            panelTab("常量", panel: .constants, icon: "function")
         }
         .padding(.horizontal, 4)
         .padding(.vertical, 2)

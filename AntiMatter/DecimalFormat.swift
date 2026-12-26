@@ -310,6 +310,16 @@ enum GameNotation: String, CaseIterable {
     case mixedScientific   = "Mixed scientific"
     case mixedEngineering  = "Mixed engineering"
 
+    var displayName: String {
+        switch self {
+        case .scientific:       return "科学计数法"
+        case .engineering:      return "工程计数法"
+        case .letters:          return "字母计数法"
+        case .mixedScientific:  return "混合科学计数法"
+        case .mixedEngineering: return "混合工程计数法"
+        }
+    }
+
     static let supportedNames: Set<String> = Set(allCases.map(\.rawValue))
 }
 

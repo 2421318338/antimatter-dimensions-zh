@@ -20,7 +20,7 @@ struct ImaginaryUpgradesTab: View {
             VStack(spacing: 16) {
                 if engine.pelleDoomed {
                     PelleSimpleDisabledBanner(
-                        text: "Imaginary Upgrades are disabled while Doomed (except those that unlock Dark Matter Dimensions and Celestials)."
+                        text: "末日状态下无法使用想象升级（解锁暗物质维度和天神的除外）。"
                     )
                     .padding(.horizontal, 8)
                 }
@@ -44,10 +44,10 @@ private struct ImaginaryUpgradesCapHeader: View {
     var body: some View {
         let imState = engine.gameState.imaginaryUpgrades
         VStack(spacing: 4) {
-            Text("You have \(Text(imState.iMAmount).foregroundStyle(GameColor.reality)) Imaginary Machines.")
+            Text("你拥有 \(Text(imState.iMAmount).foregroundStyle(GameColor.reality)) 台想象机器。")
                 .foregroundStyle(.secondary)
                 .font(.subheadline.monospacedDigit())
-            Text("Your Machine cap is \(Text(imState.iMCapText).foregroundStyle(GameColor.reality)).")
+            Text("你的机器上限为 \(Text(imState.iMCapText).foregroundStyle(GameColor.reality))。")
                 .foregroundStyle(.secondary)
                 .font(.caption.monospacedDigit())
         }
@@ -60,9 +60,9 @@ private struct ImaginaryUpgradesInfoText: View {
     var body: some View {
         let imState = engine.gameState.imaginaryUpgrades
         VStack(spacing: 6) {
-            Text("You have reached the limits of Reality and cannot hold more than \(imState.capRM) Reality Machines.")
-            Text("Machines gained in excess of \(imState.baseRMCap) will raise the maximum amount of Imaginary Machines you can have.")
-            Text("Imaginary Machines are gained passively over time up to the cap, but gain slows exponentially near the cap. Every \(imState.scaleTimeSeconds) seconds the gap between current iM and cap is halved.")
+            Text("你已达到现实的极限，无法持有超过 \(imState.capRM) 台现实机器。")
+            Text("超过 \(imState.baseRMCap) 获得的机器将提高你可拥有的想象机器上限。")
+            Text("想象机器会随时间被动获得，直至上限，但接近上限时获取速度呈指数级减慢。每 \(imState.scaleTimeSeconds) 秒，当前 iM 与上限之间的差距减半。")
             Text("The first two rows can be purchased endlessly; the rest are one-time upgrades with requirements.")
             Text("Long-press an upgrade with a lock icon to prevent failing its unlock condition this Reality.")
         }
@@ -104,11 +104,11 @@ private struct ImaginaryUpgradesGrid: View {
     @Environment(\.layoutMetrics) private var metrics
 
     private static let rowLabels = [
-        "Row 1 — Rebuyable",
-        "Row 2 — Rebuyable",
-        "Row 3",
-        "Row 4",
-        "Row 5"
+        "第 1 行 — 可重复购买",
+        "第 2 行 — 可重复购买",
+        "第 3 行",
+        "第 4 行",
+        "第 5 行"
     ]
 
     @State private var compactRowWidth: CGFloat = 0
@@ -267,7 +267,7 @@ private struct ImaginaryUpgradeCard: View {
 
                     if showRequirement {
                         if !upgrade.requirementText.isEmpty {
-                            Text("Requirement: \(upgrade.requirementText)")
+                            Text("需求：\(upgrade.requirementText)")
                                 .font(.caption2)
                                 .foregroundStyle(textColor)
                                 .multilineTextAlignment(.center)
@@ -276,13 +276,13 @@ private struct ImaginaryUpgradeCard: View {
                         }
                     } else {
                         if !upgrade.effectText.isEmpty {
-                            Text("Currently: \(upgrade.effectText)")
+                            Text("当前：\(upgrade.effectText)")
                                 .font(.caption2.monospacedDigit())
                                 .foregroundStyle(isBoughtOrCapped ? .black.opacity(0.7) : textColor.opacity(0.75))
                                 .strikethrough(upgrade.isPelleDisabled)
                         }
                         if !isBoughtOrCapped {
-                            Text("Cost: \(upgrade.cost) iM")
+                            Text("花费：\(upgrade.cost) 想象机器")
                                 .font(.caption2.monospacedDigit())
                                 .foregroundStyle(textColor.opacity(0.7))
                             if !upgrade.etaText.isEmpty {
@@ -294,7 +294,7 @@ private struct ImaginaryUpgradeCard: View {
                     }
 
                     if upgrade.isRebuyable && upgrade.boughtAmount > 0 {
-                        Text("Bought: \(upgrade.boughtAmount)")
+                        Text("已购买：\(upgrade.boughtAmount)")
                             .font(.caption2.monospacedDigit())
                             .foregroundStyle(textColor.opacity(0.75))
                             .strikethrough(upgrade.isPelleDisabled)
@@ -327,18 +327,18 @@ private struct ImaginaryUpgradeCard: View {
             #if DEBUG
             .contextMenu {
                 if upgrade.isRebuyable {
-                    Button { onDebugBuy() } label: { Label("Buy +1", systemImage: "plus.circle") }
+                    Button { onDebugBuy() } label: { Label("购买 +1", systemImage: "plus.circle") }
                 } else if upgrade.isBought {
                     Button(role: .destructive) { onDebugToggle() } label: {
-                        Label("Unbuy Upgrade", systemImage: "xmark.circle")
+                        Label("取消购买升级", systemImage: "xmark.circle")
                     }
                 } else {
                     Button { onDebugToggle() } label: {
-                        Label("Force Buy", systemImage: "checkmark.circle")
+                        Label("强制购买", systemImage: "checkmark.circle")
                     }
                     if !upgrade.isAvailable {
                         Button { onDebugUnlock() } label: {
-                            Label("Unlock Requirement", systemImage: "lock.open")
+                            Label("解锁条件", systemImage: "lock.open")
                         }
                     }
                 }

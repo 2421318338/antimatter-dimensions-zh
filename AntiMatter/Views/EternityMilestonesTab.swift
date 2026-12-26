@@ -16,7 +16,7 @@ struct EternityMilestonesTab: View {
             VStack(spacing: 12) {
                 if engine.pelleDoomed {
                     PelleSimpleDisabledBanner(
-                        text: "Eternity Milestone rewards are disabled while Doomed."
+                        text: "末日状态下永恒里程碑奖励被禁用。"
                     )
                     .padding(.horizontal, 12)
                 }
@@ -47,7 +47,7 @@ private struct EternityMilestonesHeaderInner: View, Equatable {
     let count: String
 
     var body: some View {
-        Text("You have \(Text(count).foregroundStyle(GameColor.eternity))\(count == "1" ? " Eternity." : " Eternities.")")
+        Text("你拥有 \(Text(count).foregroundStyle(GameColor.eternity)) 次永恒。")
             .foregroundStyle(.secondary)
             .font(.title3.weight(.medium).monospacedDigit())
             .padding(.top, 8)
@@ -150,7 +150,7 @@ private struct MilestoneCard: View, Equatable {
             // Strikethrough only on milestones marked `pelleUseless` in the
             // JS config — milestones that remain useful in doom keep normal
             // styling. Pre-doom: `isUselessInDoom == false` → no change.
-            Text("\(milestone.eternities) \(milestone.eternities == 1 ? "Eternity" : "Eternities"):")
+            Text("\(milestone.eternities) 次永恒：")
                 .font(.caption.weight(.bold).monospacedDigit())
                 .foregroundStyle(milestone.isReached ? GameColor.eternity : .secondary)
                 .strikethrough(isUselessInDoom)
@@ -205,7 +205,7 @@ private struct MilestoneActiveConditionSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     private var title: String {
-        "\(milestone.eternities) \(milestone.eternities == 1 ? "Eternity" : "Eternities")"
+        "\(milestone.eternities) 次永恒"
     }
 
     var body: some View {

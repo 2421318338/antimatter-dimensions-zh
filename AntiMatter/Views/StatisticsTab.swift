@@ -56,21 +56,21 @@ private struct StatisticsGeneralSection: View {
         let stats = engine.gameState.statistics
         let saveDate = Date(timeIntervalSince1970: stats.saveCreatedTime / 1000)
             .formatted(date: .abbreviated, time: .shortened)
-        StatsSectionContainer(title: "General", color: .white) {
-            StatsLine("You have made a total of \(stats.totalAntimatter) antimatter.")
-            StatsLine("You have played for \(stats.realTimePlayed). (real time)")
+        StatsSectionContainer(title: "综合", color: .white) {
+            StatsLine("你累计制造了 \(stats.totalAntimatter) 反物质。")
+            StatsLine("你的实际游玩时间为 \(stats.realTimePlayed)。")
             if let totalGameTime = stats.totalTimePlayedGameTime {
-                StatsLine("Your existence has spanned \(totalGameTime) of time. (game time)")
+                StatsLine("你的存在已跨越 \(totalGameTime) 的时间。（游戏时间）")
             }
-            StatsLine("Your save was created on \(saveDate) (\(stats.saveAge) ago).")
+            StatsLine("你的存档创建于 \(saveDate)（\(stats.saveAge)前）。")
 
             if stats.fullGameCompletions > 0, let total = stats.fullTimePlayed {
                 Text(verbatim: "")
                     .frame(height: 6)
-                let times = stats.fullGameCompletions == 1 ? "time" : "times"
-                StatsLine("You have completed the entire game \(stats.fullGameCompletions) \(times).")
+                let times = "次"
+                StatsLine("你已完整通关整个游戏 \(stats.fullGameCompletions) \(times)。")
                     .fontWeight(.semibold)
-                StatsLine("You have played for \(total) across all playthroughs.")
+                StatsLine("你在所有周目中累计游玩了 \(total)。")
                     .fontWeight(.semibold)
             }
         }
@@ -120,15 +120,15 @@ private struct StatisticsNewsSection: View {
     var body: some View {
         let stats = engine.gameState.statistics
         StatsSectionContainer(title: nil, color: .white) {
-            let newsTotal = stats.totalNews == 1 ? "news message" : "news messages"
-            StatsLine("You have seen \(stats.totalNews) \(newsTotal) in total.")
-            let newsUnique = stats.uniqueNews == 1 ? "unique news message" : "unique news messages"
-            StatsLine("You have seen \(stats.uniqueNews) \(newsUnique).")
-            let secretLabel = stats.secretAchievementCount == 1 ? "Secret Achievement" : "Secret Achievements"
-            StatsLine("You have unlocked \(stats.secretAchievementCount) \(secretLabel).")
+            let newsTotal = "条新闻消息"
+            StatsLine("你总共看过 \(stats.totalNews) \(newsTotal)。")
+            let newsUnique = "条不重复的新闻消息"
+            StatsLine("你看过 \(stats.uniqueNews) \(newsUnique)。")
+            let secretLabel = "个秘密成就"
+            StatsLine("你解锁了 \(stats.secretAchievementCount) \(secretLabel)。")
             if stats.paperclips > 0 {
-                let clip = stats.paperclips == 1 ? "useless paperclip" : "useless paperclips"
-                StatsLine("You have \(stats.paperclips) \(clip).")
+                let clip = "个无用的回形针"
+                StatsLine("你有 \(stats.paperclips) \(clip)。")
             }
         }
     }
@@ -141,34 +141,34 @@ private struct StatisticsInfinitySection: View {
 
     var body: some View {
         let stats = engine.gameState.statistics
-        StatsSectionContainer(title: "Infinity", color: GameColor.infinity) {
+        StatsSectionContainer(title: "无限", color: GameColor.infinity) {
             if let count = stats.infinityCount {
-                let suffix = stats.eternityUnlocked ? " this Eternity" : ""
-                StatsLine("You have \(count)\(suffix).")
+                let suffix = stats.eternityUnlocked ? "（本次永恒）" : ""
+                StatsLine("你拥有 \(count) 次无限\(suffix)。")
             } else {
-                let suffix = stats.eternityUnlocked ? " this Eternity" : ""
-                StatsLine("You have no Infinities\(suffix).")
+                let suffix = stats.eternityUnlocked ? "（本次永恒）" : ""
+                StatsLine("你还没有进行过无限\(suffix)。")
             }
             if let banked = stats.bankedInfinities {
-                StatsLine("You have \(banked).")
+                StatsLine("你存有 \(banked) 次无限。")
             }
             if let best = stats.bestInfinityTime {
-                StatsLine("Your fastest Infinity was \(best).")
+                StatsLine("你最快的无限用时为 \(best)。")
             } else {
-                let suffix = stats.eternityUnlocked ? " this Eternity" : ""
-                StatsLine("You have no fastest Infinity\(suffix).")
+                let suffix = stats.eternityUnlocked ? "（本次永恒）" : ""
+                StatsLine("你还没有最快的无限记录\(suffix)。")
             }
             if let current = stats.thisInfinityTime {
                 if let real = stats.thisInfinityRealTime {
-                    StatsLine("You have spent \(current) in this Infinity. (\(real) real time)")
+                    StatsLine("你已在此次无限中花费 \(current)。（现实时间 \(real)）")
                 } else {
-                    StatsLine("You have spent \(current) in this Infinity.")
+                    StatsLine("你已在此次无限中花费 \(current)。")
                 }
             }
             if let rate = stats.bestIPPerMin {
                 let suffix = stats.eternityUnlocked
-                    ? "Your best Infinity Points per minute this Eternity is \(rate)."
-                    : "Your best Infinity Points per minute is \(rate)."
+                    ? "你本次永恒中每分钟无限点数的最高记录为 \(rate)。"
+                    : "你每分钟无限点数的最高记录为 \(rate)。"
                 StatsLine(suffix)
             }
         }
@@ -182,38 +182,38 @@ private struct StatisticsEternitySection: View {
 
     var body: some View {
         let stats = engine.gameState.statistics
-        StatsSectionContainer(title: "Eternity", color: GameColor.eternity) {
+        StatsSectionContainer(title: "永恒", color: GameColor.eternity) {
             if let count = stats.eternityCount {
-                let suffix = stats.realityUnlocked ? " this Reality" : ""
-                StatsLine("You have \(count)\(suffix).")
+                let suffix = stats.realityUnlocked ? "（本次现实）" : ""
+                StatsLine("你拥有 \(count) 次永恒\(suffix)。")
             }
             // Projected banked on next Eternity.
             if let projected = stats.projectedBankedOnEternity {
                 if let rate = stats.projectedBankedRatePerMin {
-                    StatsLine("You will gain \(projected) on Eternity (\(rate) per minute).")
+                    StatsLine("你将在永恒时获得 \(projected)（每分钟 \(rate)）。")
                 } else {
-                    StatsLine("You will gain \(projected) on Eternity.")
+                    StatsLine("你将在永恒时获得 \(projected)。")
                 }
             } else if stats.bankedInfinities != nil {
-                StatsLine("You will gain no Banked Infinities on Eternity.")
+                StatsLine("你在永恒时不会获得存留的无限。")
             }
             if let best = stats.bestEternityTime {
-                StatsLine("Your fastest Eternity was \(best).")
+                StatsLine("你最快的永恒用时为 \(best)。")
             } else {
-                let suffix = stats.realityUnlocked ? " this Reality" : ""
-                StatsLine("You have no fastest Eternity\(suffix).")
+                let suffix = stats.realityUnlocked ? "（本次现实）" : ""
+                StatsLine("你还没有最快的永恒记录\(suffix)。")
             }
             if let current = stats.thisEternityTime {
                 if let real = stats.thisEternityRealTime {
-                    StatsLine("You have spent \(current) in this Eternity. (\(real) real time)")
+                    StatsLine("你已在此次永恒中花费 \(current)。（现实时间 \(real)）")
                 } else {
-                    StatsLine("You have spent \(current) in this Eternity.")
+                    StatsLine("你已在此次永恒中花费 \(current)。")
                 }
             }
             if let rate = stats.bestEPPerMin {
                 let suffix = stats.realityUnlocked
-                    ? "Your best Eternity Points per minute this Reality is \(rate)."
-                    : "Your best Eternity Points per minute is \(rate)."
+                    ? "你本次现实中每分钟永恒点数的最高记录为 \(rate)。"
+                    : "你每分钟永恒点数的最高记录为 \(rate)。"
                 StatsLine(suffix)
             }
         }
@@ -229,21 +229,21 @@ private struct StatisticsRealitySection: View {
         let stats = engine.gameState.statistics
         let isDoomed = stats.isDoomed
         let titleColor: Color = isDoomed ? GameColor.pelle : GameColor.reality
-        let title = isDoomed ? "Doomed Reality" : "Reality"
+        let title = isDoomed ? "末日现实" : "现实"
         StatsSectionContainer(title: title, color: titleColor) {
             if let count = stats.realityCount {
-                let label = count == "1" ? "Reality" : "Realities"
-                StatsLine("You have \(count) \(label).")
+                let label = "次现实"
+                StatsLine("你拥有 \(count) \(label)。")
             }
             if let best = stats.bestRealityTime {
-                StatsLine("Your fastest game-time Reality was \(best).")
+                StatsLine("你以游戏时间计算最快的现实用时为 \(best)。")
             }
             if let best = stats.bestRealityRealTime {
-                StatsLine("Your fastest real-time Reality was \(best).")
+                StatsLine("你以现实时间计算最快的现实用时为 \(best)。")
             }
             if let current = stats.thisRealityTime, let real = stats.thisRealityRealTime {
-                let label = isDoomed ? "Armageddon" : "Reality"
-                let line = "You have spent \(current) in this \(label). (\(real) real time)"
+                let label = isDoomed ? "末日决战" : "现实"
+                let line = "你已在此\(label)中花费 \(current)。（现实时间 \(real)）"
                 if isDoomed {
                     StatsLine(line).foregroundStyle(GameColor.pelle)
                 } else {
@@ -251,10 +251,10 @@ private struct StatisticsRealitySection: View {
                 }
             }
             if let rate = stats.bestRMPerMin {
-                StatsLine("Your best Reality Machines per minute is \(rate).")
+                StatsLine("你每分钟现实机器的最高记录为 \(rate)。")
             }
             if let rarity = stats.bestGlyphRarity {
-                StatsLine("Your best Glyph rarity is \(rarity).")
+                StatsLine("你最佳的符文稀有度为 \(rarity)。")
             }
         }
     }
@@ -269,7 +269,7 @@ private struct StatisticsDoomedSection: View {
         let stats = engine.gameState.statistics
         if let real = stats.realTimeDoomed {
             StatsSectionContainer(title: nil, color: GameColor.pelle) {
-                StatsLine("You have been Doomed for \(real), real time.")
+                StatsLine("你已处于末日现实 \(real)（现实时间）。")
                     .foregroundStyle(GameColor.pelle)
             }
         }

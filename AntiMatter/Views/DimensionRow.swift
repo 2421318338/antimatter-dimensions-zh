@@ -104,7 +104,7 @@ struct DimensionReadout: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
             if let roc = rateOfChange {
-                Text("(+\(roc)%/s)")
+                Text("(+\(roc)%/秒)")
                     .font(.caption2.monospacedDigit())
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -167,11 +167,11 @@ private struct DimensionBuyButton: View {
                 let topText: Text
                 let bottomText: Text
                 if isLocked {
-                    topText = Text("Locked").font(.caption.weight(.semibold)).foregroundStyle(.white)
-                    bottomText = Text("Cost: \(singleCost) \(costSuffix)").font(.caption2.monospacedDigit()).foregroundStyle(.white)
+                    topText = Text("已锁定").font(.caption.weight(.semibold)).foregroundStyle(.white)
+                    bottomText = Text("价格：\(singleCost) \(costSuffix)").font(.caption2.monospacedDigit()).foregroundStyle(.white)
                 } else {
-                    topText = Text("Buy \(howManyCanBuy)").font(.caption.weight(.semibold).monospacedDigit()).foregroundStyle(.white)
-                    bottomText = Text("Cost: \(cost) \(costSuffix)").font(.caption2.monospacedDigit()).foregroundStyle(.white)
+                    topText = Text("购买 \(howManyCanBuy)").font(.caption.weight(.semibold).monospacedDigit()).foregroundStyle(.white)
+                    bottomText = Text("价格：\(cost) \(costSuffix)").font(.caption2.monospacedDigit()).foregroundStyle(.white)
                 }
                 let spacing: CGFloat = isCompact ? 1 : 2
                 let resolvedTop = ctx.resolve(topText)

@@ -678,7 +678,7 @@ struct LaitelaAnnihilationInfo: Equatable {
     var darkMatterMultRatio: String = "x1.00"
     var autoUnlocked: Bool = false
     var autoMultiplier: Double = 0
-    var requirementText: String = "Reach 1.00e60 Dark Matter"
+    var requirementText: String = "达到 1.00e60 暗物质"
 }
 
 struct LaitelaAutobuyerToggle: Equatable {
@@ -701,7 +701,7 @@ struct LaitelaRunInfo: Equatable {
     var difficultyTier: Int = 0                // 0..8 (8 = fully destabilized)
     var maxAllowedDimension: Int = 8
     var fastestCompletionSeconds: Double = 3600
-    var fastestCompletionText: String = "1 hour"
+    var fastestCompletionText: String = "1 小时"
     var realityReward: String = "x1.00"
     var bestSet: [TeresaGlyphRecord] = []
     var isFullyDestabilized: Bool = false
@@ -834,7 +834,7 @@ struct PelleUpgradeInfo: Equatable, Identifiable {
     var effectText: String = ""
     var nextEffectText: String = ""
     var costText: String = ""
-    var costCurrencyName: String = "Reality Shards"
+    var costCurrencyName: String = "现实碎片"
     var rebuyable: Bool = false
     var boughtAmount: Int = 0
     var maxAmount: Int = 0             // cap for rebuyables (44 for AD mult etc.)

@@ -28,11 +28,11 @@ import UIKit
 // MARK: - Shortcut category
 
 enum KeyboardShortcutCategory: String, CaseIterable, Hashable {
-    case buying     = "Buying"
-    case prestige   = "Prestige"
-    case autobuyers = "Autobuyers"
-    case navigation = "Navigation"
-    case ui         = "UI"
+    case buying     = "购买"
+    case prestige   = "转生"
+    case autobuyers = "自动购买器"
+    case navigation = "导航"
+    case ui         = "界面"
 
     /// Display order in the Options sheet.
     var sortIndex: Int {
@@ -123,7 +123,7 @@ enum KeyboardShortcuts {
         for tier in 1...8 {
             rows.append(.init(
                 id: "buyMaxDim\(tier)",
-                name: "Buy max \(Self.dimensionName(tier))",
+                name: "最大化 \(Self.dimensionName(tier))",
                 category: .buying,
                 input: "\(tier)",
                 modifiers: [],
@@ -132,7 +132,7 @@ enum KeyboardShortcuts {
             ))
             rows.append(.init(
                 id: "buyOneDim\(tier)",
-                name: "Buy one \(Self.dimensionName(tier))",
+                name: "购买一个 \(Self.dimensionName(tier))",
                 category: .buying,
                 input: "\(tier)",
                 modifiers: .shift,
@@ -143,7 +143,7 @@ enum KeyboardShortcuts {
 
         rows.append(.init(
             id: "buyMaxTickspeed",
-            name: "Buy max Tickspeed",
+            name: "最大化加速器",
             category: .buying,
             input: "t",
             modifiers: [],
@@ -152,7 +152,7 @@ enum KeyboardShortcuts {
         ))
         rows.append(.init(
             id: "buyOneTickspeed",
-            name: "Buy one Tickspeed",
+            name: "购买一次加速器",
             category: .buying,
             input: "t",
             modifiers: .shift,
@@ -162,7 +162,7 @@ enum KeyboardShortcuts {
 
         rows.append(.init(
             id: "maxAll",
-            name: "Max all",
+            name: "全部最大化",
             category: .buying,
             input: "m",
             modifiers: [],
@@ -172,7 +172,7 @@ enum KeyboardShortcuts {
 
         rows.append(.init(
             id: "sacrifice",
-            name: "Dimensional Sacrifice",
+            name: "维度献祭",
             category: .buying,
             input: "s",
             modifiers: [],
@@ -182,7 +182,7 @@ enum KeyboardShortcuts {
 
         rows.append(.init(
             id: "dimBoost",
-            name: "Dimension Boost",
+            name: "维度提升",
             category: .buying,
             input: "d",
             modifiers: [],
@@ -192,7 +192,7 @@ enum KeyboardShortcuts {
 
         rows.append(.init(
             id: "galaxy",
-            name: "Antimatter Galaxy",
+            name: "反物质星系",
             category: .buying,
             input: "g",
             modifiers: [],
@@ -204,7 +204,7 @@ enum KeyboardShortcuts {
 
         rows.append(.init(
             id: "bigCrunch",
-            name: "Big Crunch",
+            name: "大坍缩",
             category: .prestige,
             input: "c",
             modifiers: [],
@@ -214,7 +214,7 @@ enum KeyboardShortcuts {
 
         rows.append(.init(
             id: "replicantiGalaxy",
-            name: "Replicanti Galaxy",
+            name: "复制器星系",
             category: .prestige,
             input: "r",
             modifiers: [],
@@ -224,7 +224,7 @@ enum KeyboardShortcuts {
 
         rows.append(.init(
             id: "eternity",
-            name: "Eternity",
+            name: "永恒",
             category: .prestige,
             input: "e",
             modifiers: [],
@@ -234,7 +234,7 @@ enum KeyboardShortcuts {
 
         rows.append(.init(
             id: "toggleTSRespec",
-            name: "Toggle Time Study respec",
+            name: "切换时间研究洗点",
             category: .prestige,
             input: "e",
             modifiers: .shift,
@@ -244,7 +244,7 @@ enum KeyboardShortcuts {
 
         rows.append(.init(
             id: "dilation",
-            name: "Enter/Exit Dilation",
+            name: "进入/退出膨胀",
             category: .prestige,
             input: "l",
             modifiers: [],
@@ -254,7 +254,7 @@ enum KeyboardShortcuts {
 
         rows.append(.init(
             id: "reality",
-            name: "Reality",
+            name: "现实",
             category: .prestige,
             input: "y",
             modifiers: [],
@@ -264,7 +264,7 @@ enum KeyboardShortcuts {
 
         rows.append(.init(
             id: "toggleGlyphRespec",
-            name: "Toggle Glyph unequip",
+            name: "切换符文卸下",
             category: .prestige,
             input: "y",
             modifiers: .shift,
@@ -274,7 +274,7 @@ enum KeyboardShortcuts {
 
         rows.append(.init(
             id: "armageddon",
-            name: "Armageddon",
+            name: "末日决战",
             category: .prestige,
             input: "z",
             modifiers: [],
@@ -284,7 +284,7 @@ enum KeyboardShortcuts {
 
         rows.append(.init(
             id: "togglePelleGlyphRespec",
-            name: "Toggle Glyph unequip (Pelle)",
+            name: "切换符文卸下（佩勒）",
             category: .prestige,
             input: "z",
             modifiers: .shift,
@@ -296,7 +296,7 @@ enum KeyboardShortcuts {
 
         rows.append(.init(
             id: "toggleAllAutobuyers",
-            name: "Pause/Resume autobuyers",
+            name: "暂停/继续自动购买器",
             category: .autobuyers,
             input: "a",
             modifiers: [],
@@ -306,20 +306,20 @@ enum KeyboardShortcuts {
 
         // alt+letter / shift+alt+letter — toggle / buy-singles for named autobuyers.
         let namedAutobuyers: [(input: String, type: String, label: String)] = [
-            ("t", "tickspeed",        "Tickspeed"),
-            ("s", "sacrifice",        "Sacrifice"),
-            ("d", "dimboost",         "Dimension Boost"),
-            ("g", "galaxy",           "Antimatter Galaxy"),
-            ("r", "replicantiGalaxy", "Replicanti Galaxy"),
-            ("c", "bigCrunch",        "Big Crunch"),
-            ("e", "eternity",         "Eternity"),
-            ("y", "reality",          "Reality"),
+            ("t", "tickspeed",        "加速器"),
+            ("s", "sacrifice",        "献祭"),
+            ("d", "dimboost",         "维度提升"),
+            ("g", "galaxy",           "反物质星系"),
+            ("r", "replicantiGalaxy", "复制器星系"),
+            ("c", "bigCrunch",        "大坍缩"),
+            ("e", "eternity",         "永恒"),
+            ("y", "reality",          "现实"),
         ]
         for ab in namedAutobuyers {
             let type = ab.type
             rows.append(.init(
                 id: "toggleAB-\(type)",
-                name: "Toggle \(ab.label) autobuyer",
+                name: "切换 \(ab.label) 自动购买器",
                 category: .autobuyers,
                 input: ab.input,
                 modifiers: .alternate,
@@ -330,7 +330,7 @@ enum KeyboardShortcuts {
             if type == "tickspeed" {
                 rows.append(.init(
                     id: "toggleABMode-\(type)",
-                    name: "Toggle Tickspeed buy-singles",
+                    name: "切换加速器单次购买",
                     category: .autobuyers,
                     input: ab.input,
                     modifiers: [.shift, .alternate],
@@ -344,7 +344,7 @@ enum KeyboardShortcuts {
         for tier in 1...8 {
             rows.append(.init(
                 id: "toggleABAntimatter\(tier)",
-                name: "Toggle \(Self.dimensionName(tier)) autobuyer",
+                name: "切换 \(Self.dimensionName(tier)) 自动购买器",
                 category: .autobuyers,
                 input: "\(tier)",
                 modifiers: .alternate,
@@ -353,7 +353,7 @@ enum KeyboardShortcuts {
             ))
             rows.append(.init(
                 id: "toggleABModeAntimatter\(tier)",
-                name: "Toggle \(Self.dimensionName(tier)) buy-singles",
+                name: "切换 \(Self.dimensionName(tier)) 单次购买",
                 category: .autobuyers,
                 input: "\(tier)",
                 modifiers: [.shift, .alternate],
@@ -364,7 +364,7 @@ enum KeyboardShortcuts {
 
         rows.append(.init(
             id: "toggleContinuum",
-            name: "Toggle Continuum",
+            name: "切换连续统",
             category: .autobuyers,
             input: "a",
             modifiers: .alternate,
@@ -376,7 +376,7 @@ enum KeyboardShortcuts {
 
         rows.append(.init(
             id: "subtabPrev",
-            name: "Previous subtab",
+            name: "上一个子标签",
             category: .navigation,
             input: "[",
             modifiers: .command,
@@ -387,7 +387,7 @@ enum KeyboardShortcuts {
         ))
         rows.append(.init(
             id: "subtabNext",
-            name: "Next subtab",
+            name: "下一个子标签",
             category: .navigation,
             input: "]",
             modifiers: .command,
@@ -401,7 +401,7 @@ enum KeyboardShortcuts {
 
         rows.append(.init(
             id: "automatorToggle",
-            name: "Start/Pause Automator",
+            name: "开始/暂停自动化器",
             category: .ui,
             input: "u",
             modifiers: [],
@@ -410,7 +410,7 @@ enum KeyboardShortcuts {
         ))
         rows.append(.init(
             id: "automatorRestart",
-            name: "Restart Automator",
+            name: "重启自动化器",
             category: .ui,
             input: "u",
             modifiers: .shift,
@@ -420,7 +420,7 @@ enum KeyboardShortcuts {
 
         rows.append(.init(
             id: "toggleBlackHole",
-            name: "Toggle Black Hole",
+            name: "切换黑洞",
             category: .ui,
             input: "b",
             modifiers: [],
@@ -430,19 +430,19 @@ enum KeyboardShortcuts {
 
         rows.append(.init(
             id: "save",
-            name: "Save game",
+            name: "保存游戏",
             category: .ui,
             input: "s",
             modifiers: .command,
             visibility: .always,
             action: .engine { engine in
                 engine.save()
-                engine.enqueueToast(type: "info", text: "Game saved")
+                engine.enqueueToast(type: "info", text: "游戏已保存")
             }
         ))
         rows.append(.init(
             id: "export",
-            name: "Export save",
+            name: "导出存档",
             category: .ui,
             input: "e",
             modifiers: .command,
@@ -452,7 +452,7 @@ enum KeyboardShortcuts {
 
         rows.append(.init(
             id: "dismissEsc",
-            name: "Dismiss sheet",
+            name: "关闭面板",
             category: .ui,
             input: UIKeyCommand.inputEscape,
             modifiers: [],
@@ -465,7 +465,7 @@ enum KeyboardShortcuts {
         // Options sheet to keep the list clean (Esc is the canonical hint).
         rows.append(.init(
             id: "dismissCmdPeriod",
-            name: "Dismiss sheet (Cmd-Period)",
+            name: "关闭面板（Cmd-句点）",
             category: .ui,
             input: ".",
             modifiers: .command,
@@ -485,7 +485,7 @@ enum KeyboardShortcuts {
         // F → SecretAchievement(13) "It pays to have respect"
         rows.append(.init(
             id: "payRespects",
-            name: "Pay respects",
+            name: "致敬",
             category: .ui,
             input: "f",
             modifiers: [],
@@ -498,7 +498,7 @@ enum KeyboardShortcuts {
         // hook in DimensionsTab. Both surfaces fire the same unlock.
         rows.append(.init(
             id: "tryBuyDim9",
-            name: "Doesn't exist",
+            name: "不存在",
             category: .ui,
             input: "9",
             modifiers: [],
@@ -520,7 +520,7 @@ enum KeyboardShortcuts {
         for entry in konamiOnlyKeys {
             rows.append(.init(
                 id: entry.id,
-                name: "Konami tracker",
+                name: "科乐美秘技追踪器",
                 category: .ui,
                 input: entry.input,
                 modifiers: [],
@@ -541,10 +541,10 @@ enum KeyboardShortcuts {
     // MARK: - Helpers
 
     private static func dimensionName(_ tier: Int) -> String {
-        let names = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th"]
-        let suffix = "Antimatter Dimension"
+        let names = ["第一", "第二", "第三", "第四", "第五", "第六", "第七", "第八"]
+        let suffix = "反物质维度"
         guard tier >= 1 && tier <= 8 else { return suffix }
-        return "\(names[tier - 1]) \(suffix)"
+        return "\(names[tier - 1])\(suffix)"
     }
 }
 

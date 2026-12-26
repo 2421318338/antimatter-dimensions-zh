@@ -60,7 +60,7 @@ struct GalaxyHeader: View, Equatable {
             // the trailing-space form covers the bare "Antimatter Galaxies".
             PrestigeActionHeaderRenderer(
                 title: typeName
-                    .replacingOccurrences(of: " Antimatter", with: ""),
+                    .replacingOccurrences(of: "反物质", with: ""),
                 subtitle: countDisplay,
                 requirement: requirementText
             )

@@ -51,7 +51,7 @@ struct PelleEffectsSheet: View {
                 }
                 .padding(16)
             }
-            .adaptiveSheetTitle("Doomed Reality — Effects")
+            .adaptiveSheetTitle("末日现实 — 效果")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { isPresented = false }

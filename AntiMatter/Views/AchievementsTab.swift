@@ -42,13 +42,13 @@ private struct AchievementsHeaderSection: View {
         VStack(spacing: 8) {
             if engine.pelleDoomed {
                 PelleSimpleDisabledBanner(
-                    text: "The Achievement multiplier and most achievement rewards are disabled while Doomed."
+                    text: "在末日状态下，成就倍率和大多数成就奖励均被禁用。"
                 )
             }
-            Text("Achievements: \(unlockedCount) / \(achievements.count)")
+            Text("成就：\(unlockedCount) / \(achievements.count)")
                 .font(.title3.weight(.medium))
 
-            Text("Achievements provide a multiplier to:")
+            Text("成就提供以下倍率：")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
@@ -58,31 +58,31 @@ private struct AchievementsHeaderSection: View {
             // Hole Power, and Time Theorem production are separate lines
             // gated on later milestones.
             VStack(spacing: 2) {
-                Text("\(dimensionList(state)) Dimensions: \(achievementPower)")
+                Text("\(dimensionList(state))维度：\(achievementPower)")
                     .font(.subheadline.weight(.semibold))
                 if state.achMultToTP, !state.achTPMultiplier.isEmpty {
-                    Text("Tachyon Particles: \(state.achTPMultiplier)")
+                    Text("超光速粒子：\(state.achTPMultiplier)")
                         .font(.subheadline.weight(.semibold))
                 }
                 if state.achMultToBH {
-                    Text("Black Hole Power: \(achievementPower)")
+                    Text("黑洞能量：\(achievementPower)")
                         .font(.subheadline.weight(.semibold))
                 }
                 if state.achMultToTT {
-                    Text("Time Theorem production: \(achievementPower)")
+                    Text("时间定理产量：\(achievementPower)")
                         .font(.subheadline.weight(.semibold))
                 }
             }
             .multilineTextAlignment(.center)
 
             HStack(spacing: 4) {
-                Text("Achievements with a")
+                Text("带有")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Image(systemName: "star.fill")
                     .font(.caption)
                     .foregroundStyle(.yellow)
-                Text("icon also give an additional reward.")
+                Text("图标的成就还会额外给予奖励。")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -97,15 +97,15 @@ private struct AchievementsHeaderSection: View {
     /// "Antimatter" → "Antimatter and Infinity" → "Antimatter, Infinity, and Time".
     /// Mirrors `makeEnumeration` from web's `NormalAchievementsTab.vue`.
     private func dimensionList(_ state: GameState) -> String {
-        var parts = ["Antimatter"]
-        if state.achMultToIDS { parts.append("Infinity") }
-        if state.achMultToTDS { parts.append("Time") }
+        var parts = ["反物质"]
+        if state.achMultToIDS { parts.append("无限") }
+        if state.achMultToTDS { parts.append("时间") }
         switch parts.count {
         case 1: return parts[0]
-        case 2: return "\(parts[0]) and \(parts[1])"
+        case 2: return "\(parts[0])和\(parts[1])"
         default:
-            let head = parts.dropLast().joined(separator: ", ")
-            return "\(head), and \(parts.last!)"
+            let head = parts.dropLast().joined(separator: "、")
+            return "\(head)和\(parts.last!)"
         }
     }
 }
@@ -122,7 +122,7 @@ private struct AutoAchieveSection: View {
                 get: { timer.isAutoActive },
                 set: { engine.setAutoAchieve($0) }
             )) {
-                Text("Auto Achievements")
+                Text("自动成就")
                     .font(.subheadline.weight(.medium))
             }
             .toggleStyle(.switch)
@@ -136,7 +136,7 @@ private struct AutoAchieveSection: View {
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                 } else {
-                    Text("Automatically gain the next missing Achievement as soon as you enable Auto Achievements. (left-to-right, top-to-bottom)")
+                    Text("启用自动成就后，将立即自动获得下一个未解锁的成就。（从左到右、从上到下）")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -153,13 +153,13 @@ private struct AutoAchieveSection: View {
     }
 
     private var nextLine: String {
-        let suffix = timer.isAutoActive ? "" : " once Auto is turned on"
-        return "Automatically gain the next missing Achievement in \(timer.nextCountdownText)\(suffix). (left-to-right, top-to-bottom)"
+        let suffix = timer.isAutoActive ? "" : "（开启自动成就后）"
+        return "在 \(timer.nextCountdownText)\(suffix) 后自动获得下一个缺失成就。（从左到右、从上到下）"
     }
 
     private var totalLine: String {
-        let tail = timer.isAutoActive ? "stays enabled" : "is turned on"
-        return "You will regain all remaining achievements after \(timer.totalCountdownText) if Auto Achievement \(tail)."
+        let tail = timer.isAutoActive ? "保持开启" : "开启"
+        return "若自动成就\(tail)，你将在 \(timer.totalCountdownText) 后重新获得所有剩余成就。"
     }
 }
 

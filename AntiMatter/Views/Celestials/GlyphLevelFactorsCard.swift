@@ -58,7 +58,7 @@ struct GlyphLevelFactorsCard: View {
                             .foregroundStyle(GameColor.reality)
                     }
 
-                    Text("All resources are log\u{2081}\u{2080} of their actual values.")
+                    Text("所有资源均为其实际值的 log₁₀。")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                         .padding(.top, 2)

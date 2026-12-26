@@ -85,20 +85,20 @@ private struct EffarigTabContent: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("You have \(e.relicShards) Relic Shards.")
+                    Text("你拥有 \(e.relicShards) 个遗物碎片。")
                         .font(.subheadline.monospacedDigit())
                         .foregroundStyle(.white)
                     // Web EffarigTab.vue:105-112 — rarity boost line varies on
                     // Ra's `extraGlyphChoicesAndRelicShardRarityAlwaysMax`.
                     if !e.shardRarityBoostPct.isEmpty {
                         if e.relicShardRarityAlwaysMax {
-                            Text("The rarity of new Glyphs is being increased by +\(e.shardRarityBoostPct).")
+                            Text("新符文的稀有度正在提高 +\(e.shardRarityBoostPct)。")
                                 .font(.caption)
                                 .foregroundStyle(.white.opacity(0.75))
                                 .multilineTextAlignment(.leading)
                                 .fixedSize(horizontal: false, vertical: true)
                         } else {
-                            Text("Each new Glyph will have its rarity increased by a random value between +0% and +\(e.shardRarityBoostPct).")
+                            Text("每个新符文的稀有度将提升 +0% 到 +\(e.shardRarityBoostPct) 之间的随机值。")
                                 .font(.caption)
                                 .foregroundStyle(.white.opacity(0.75))
                                 .multilineTextAlignment(.leading)
@@ -108,7 +108,7 @@ private struct EffarigTabContent: View {
                     // Web EffarigTab.vue:113-116 — Ra shard-power boost on
                     // Glyph Sacrifice gain only (NOT rarity, despite name).
                     if !e.shardPower.isEmpty {
-                        Text("Glyph Sacrifice gain is also being raised to \(e.shardPower).")
+                        Text("符文献祭增益也在提高至 \(e.shardPower)。")
                             .font(.caption)
                             .foregroundStyle(.white.opacity(0.75))
                             .fixedSize(horizontal: false, vertical: true)
@@ -137,11 +137,11 @@ private struct EffarigTabContent: View {
     private var shardGainBlock: some View {
         if e.shardsGained != "0" {
             VStack(alignment: .leading, spacing: 4) {
-                Text("You will gain \(e.shardsGained) Relic Shards next Reality (\(e.currentShardsRate)/min).")
+                Text("下次现实你将获得 \(e.shardsGained) 个遗物碎片（\(e.currentShardsRate)/分）。")
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.white.opacity(0.85))
                 if e.amplification > 0 {
-                    Text("Due to amplification of your current Reality, you will actually gain a total of \(e.amplifiedShards) Relic Shards (\(e.amplifiedShardsRate)/min).")
+                    Text("由于当前现实的增幅，你实际将获得共计 \(e.amplifiedShards) 个遗物碎片（\(e.amplifiedShardsRate)/分）。")
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(.white.opacity(0.65))
                         .multilineTextAlignment(.leading)
@@ -301,7 +301,7 @@ private struct EffarigRunSection: View, Equatable {
             // iPad addition (no web equivalent, documented as a deliberate
             // divergence): surface the current Effarig stage + glyph level
             // cap. Web only conveys this via the milestone-card unlock state.
-            Text("Current stage: \(currentStageName) — Glyph level cap \(glyphLevelCap)")
+            Text("当前阶段：\(currentStageName) — 符文等级上限 \(glyphLevelCap)")
                 .font(.caption)
                 .foregroundStyle(.white.opacity(0.75))
                 .strikethrough(isPelleDoomed)
@@ -349,7 +349,7 @@ private struct EffarigShopCard: View, Equatable {
 
             HStack(spacing: 8) {
                 if !upgrade.isUnlocked {
-                    Text("Cost: \(upgrade.cost) Relic Shards")
+                    Text("花费：\(upgrade.cost) 遗物碎片")
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(upgrade.canAfford ? GameColor.effarig : .white.opacity(0.55))
                     Spacer(minLength: 8)

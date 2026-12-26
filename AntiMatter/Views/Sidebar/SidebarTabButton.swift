@@ -94,8 +94,8 @@ struct SidebarSubtabRow: View {
     /// Drop the redundant "Dimensions" suffix when these subtabs sit under the
     /// "Dimensions" parent — the parent label already supplies that context.
     private var rowName: String {
-        if parent == .dimensions, subtab.displayName.hasSuffix(" Dimensions") {
-            return String(subtab.displayName.dropLast(" Dimensions".count))
+        if parent == .dimensions, subtab.displayName.hasSuffix("维度") {
+            return String(subtab.displayName.dropLast("维度".count))
         }
         return subtab.displayName
     }

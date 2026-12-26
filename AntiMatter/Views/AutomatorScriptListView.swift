@@ -23,10 +23,10 @@ struct AutomatorScriptListView: View {
         VStack(spacing: 0) {
             // Header with char counts
             HStack {
-                Text("Scripts (\(state.scripts.count)/\(state.maxScriptCount))")
+                Text("脚本（\(state.scripts.count)/\(state.maxScriptCount)）")
                     .font(.caption.weight(.medium))
                 Spacer()
-                Text("\(state.totalChars)/\(state.maxTotalChars) chars")
+                Text("\(state.totalChars)/\(state.maxTotalChars) 字符")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
@@ -50,7 +50,7 @@ struct AutomatorScriptListView: View {
             HStack(spacing: 0) {
                 // New script
                 if state.scripts.count < state.maxScriptCount {
-                    actionButton(icon: "plus", label: "New") {
+                    actionButton(icon: "plus", label: "新建") {
                         engine.automatorNewScript()
                     }
                 }
@@ -91,14 +91,14 @@ struct AutomatorScriptListView: View {
         } message: {
             if let id = deleteConfirmID,
                let script = state.scripts.first(where: { $0.id == id }) {
-                Text("Delete '\(script.name)'? This cannot be undone.")
+                Text("删除「\(script.name)」？此操作无法撤销。")
             }
         }
         // Long-press menu — uses .confirmationDialog instead of .contextMenu because
         // context-menu actions don't fire inside SubtabPager's UIHostingController
         // (see the design notes "SubtabPager Known Issues → Context menu actions don't fire").
         .confirmationDialog(
-            menuScriptID.flatMap { id in state.scripts.first(where: { $0.id == id })?.name } ?? "Script",
+            menuScriptID.flatMap { id in state.scripts.first(where: { $0.id == id })?.name } ?? "脚本",
             isPresented: Binding(
                 get: { menuScriptID != nil },
                 set: { if !$0 { menuScriptID = nil } }
@@ -279,7 +279,7 @@ private struct AutomatorImportSheet: View {
                 .padding(.bottom, 24)
             }
             .background(Color(white: 0.05))
-            .adaptiveSheetTitle("Import Automator Script Data")
+            .adaptiveSheetTitle("导入自动化器脚本数据")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
@@ -311,9 +311,9 @@ private struct AutomatorImportSheet: View {
         VStack(spacing: 12) {
             // Script info
             VStack(spacing: 4) {
-                Text("Script name: \(preview.name)")
+                Text("脚本名称：\(preview.name)")
                     .font(.subheadline.weight(.medium))
-                Text("Line count: \(preview.lineCount)")
+                Text("行数：\(preview.lineCount)")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -325,7 +325,7 @@ private struct AutomatorImportSheet: View {
                         Text("Constants:")
                             .font(.caption.weight(.medium))
                         ForEach(preview.constants, id: \.self) { name in
-                            Text("\"\(name)\"")
+                            Text("「\(name)」")
                                 .font(.caption.monospaced())
                                 .foregroundStyle(.secondary)
                         }
@@ -355,7 +355,7 @@ private struct AutomatorImportSheet: View {
                     Text("Presets:")
                         .font(.caption.weight(.medium))
                     ForEach(preview.presets, id: \.self) { name in
-                        Text("\"\(name)\"")
+                        Text("「\(name)」")
                             .font(.caption.monospaced())
                             .foregroundStyle(.secondary)
                     }

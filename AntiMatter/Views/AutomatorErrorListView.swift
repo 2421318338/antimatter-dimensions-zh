@@ -26,7 +26,7 @@ struct AutomatorErrorListView: View {
         } else {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 8) {
-                    Text("\(errors.count) error\(errors.count == 1 ? "" : "s") found")
+                    Text("发现 \(errors.count) 个错误")
                         .font(.caption.weight(.medium))
                         .foregroundStyle(GameColor.badPink)
                         .padding(.horizontal, 10)
@@ -46,7 +46,7 @@ struct AutomatorErrorListView: View {
                 Image(systemName: "exclamationmark.triangle.fill")
                     .font(.caption2)
                     .foregroundStyle(GameColor.badPink)
-                Text("Line \(error.startLine)")
+                Text("第 \(error.startLine) 行")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(GameColor.badPink)
                 Spacer()
@@ -57,7 +57,7 @@ struct AutomatorErrorListView: View {
                 .foregroundStyle(.white)
 
             if !error.tip.isEmpty {
-                Text("Tip: \(error.tip)")
+                Text("提示：\(error.tip)")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .italic()

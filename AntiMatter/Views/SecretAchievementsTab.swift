@@ -43,7 +43,7 @@ struct SecretAchievementsTab: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
-            Text("\(state.unlockedCount) / \(state.totalCount) unlocked")
+            Text("\(state.unlockedCount) / \(state.totalCount) 已解锁")
                 .font(.title3.weight(.medium))
         }
         .frame(maxWidth: .infinity)
@@ -138,7 +138,7 @@ private struct SecretAchievementTile: View {
                     .padding(4)
             } else {
                 // Locked: just the "S{id}" hint, centered.
-                Text("S\(entry.id)")
+                Text("秘密\(entry.id)")
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(.gray)
                     .minimumScaleFactor(0.5)
@@ -177,13 +177,13 @@ private struct SecretAchievementTile: View {
                     Button(role: .destructive) {
                         engine.devCommand("SecretAchievement(\(entry.id)).lock(); if (typeof _nativeSecretAchievementsInvalidate !== 'undefined') _nativeSecretAchievementsInvalidate();")
                     } label: {
-                        Label("Lock Secret Achievement", systemImage: "lock")
+                        Label("锁定秘密成就", systemImage: "lock")
                     }
                 } else {
                     Button {
                         engine.devCommand("SecretAchievement(\(entry.id)).unlock();")
                     } label: {
-                        Label("Unlock Secret Achievement", systemImage: "lock.open")
+                        Label("解锁秘密成就", systemImage: "lock.open")
                     }
                 }
             }
@@ -202,7 +202,7 @@ private struct SecretAchievementTile: View {
                         .lineLimit(nil)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 4)
-                    Text("S\(entry.id)")
+                    Text("秘密\(entry.id)")
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(.tertiary)
                 }
@@ -217,7 +217,7 @@ private struct SecretAchievementTile: View {
                     Text("Secret Achievement")
                         .font(.subheadline.weight(.semibold))
                     Spacer(minLength: 4)
-                    Text("S\(entry.id)")
+                    Text("秘密\(entry.id)")
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(.tertiary)
                 }

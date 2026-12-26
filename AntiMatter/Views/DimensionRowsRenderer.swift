@@ -325,7 +325,7 @@ final class DimensionRowsView: UIView {
 
             // Text updates (direct property sets — no layout measurement)
             row.amountLayer.string = dim.amount
-            row.rateLayer.string = dim.rateOfChange.map { "(+\($0)%/s)" } ?? ""
+            row.rateLayer.string = dim.rateOfChange.map { "(+\($0)%/秒)" } ?? ""
 
             // Multiplier (changes infrequently — skip if same). When it changes,
             // re-measure and reposition the rate after it on the shared bottom line.
@@ -345,14 +345,14 @@ final class DimensionRowsView: UIView {
             // "ownership" value — no buy, no cost line. Matches web
             // `ModernAntimatterDimensionRow.vue`.
             if continuumActive && !isLocked {
-                row.buyLabel.string = "Continuum:"
+                row.buyLabel.string = "连续统："
                 row.costLabel.string = Self.continuumFormatter.string(from: NSNumber(value: dim.continuumValue)) ?? "0"
             } else if isLocked {
-                row.buyLabel.string = "Locked"
-                row.costLabel.string = "Cost: \(dim.singleCost) \(dim.costSuffix)"
+                row.buyLabel.string = "已锁定"
+                row.costLabel.string = "价格：\(dim.singleCost) \(dim.costSuffix)"
             } else {
-                row.buyLabel.string = "Buy \(dim.howManyCanBuy)"
-                row.costLabel.string = "Cost: \(buyUntil10 ? dim.until10Cost : dim.singleCost) \(dim.costSuffix)"
+                row.buyLabel.string = "购买 \(dim.howManyCanBuy)"
+                row.costLabel.string = "价格：\(buyUntil10 ? dim.until10Cost : dim.singleCost) \(dim.costSuffix)"
             }
 
             // Progress fills — suppressed in continuum mode (no "progress to

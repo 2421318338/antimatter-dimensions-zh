@@ -118,7 +118,7 @@ struct MultiplierBreakdownTab: View {
                     if let res = state.resource {
                         breakdownBody(for: res)
                     } else {
-                        Text(verbatim: "Loading multiplier breakdown…")
+                        Text(verbatim: "正在加载倍率分解…")
                             .foregroundStyle(.secondary)
                             .frame(maxWidth: .infinity, alignment: .center)
                             .padding(.top, 40)
@@ -234,7 +234,7 @@ struct MultiplierBreakdownTab: View {
             }
 
             if res.isEmpty {
-                Text(verbatim: "No Active Effects")
+                Text(verbatim: "无激活效果")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.secondary)
                 Text(verbatim: res.disabledText)
@@ -267,15 +267,15 @@ struct MultiplierBreakdownTab: View {
 
             if res.isADTotal {
                 Text(verbatim: """
-                "Base AD Production" is the amount of Antimatter that you would be producing with your current AD upgrades \
-                as if you had waited 10-40 seconds (depending on your AD count) after a Sacrifice. This may misrepresent \
-                your actual production if your ADs have been producing for a while.
+                “基础反物质维度产量”是指在当前反物质维度升级下，\
+                假设你在献祭后等待了 10-40 秒（取决于维度数量）时本应生产的反物质数量。如果你的维度已经生产了一段时间，\
+                这可能与你的实际产量有所偏差。
                 """)
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 if res.inNC12Notice {
-                    Text(verbatim: "The breakdown in Normal Challenge 12 may be inaccurate for some entries.")
+                    Text(verbatim: "普通挑战 12 中的分解对某些条目可能不准确。")
                         .font(.caption2)
                         .foregroundStyle(GameColor.badPink)
                         .fixedSize(horizontal: false, vertical: true)

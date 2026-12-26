@@ -18,7 +18,7 @@ struct SidebarCurrencyHeader: View {
     /// its own "Machines" entry, gated on Imaginary Machines unlock.
     private var resources: [(value: String, name: String, color: Color)] {
         var list: [(String, String, Color)] = [
-            (engine.antimatter, "Antimatter", GameColor.antimatter)
+            (engine.antimatter, "反物质", GameColor.antimatter)
         ]
         if engine.infinityUnlocked {
             list.append((engine.currentIP, "Infinity Points", GameColor.infinity))
@@ -27,26 +27,26 @@ struct SidebarCurrencyHeader: View {
             list.append((engine.replicantiAmountHeader, "Replicanti", GameColor.replicanti))
         }
         if engine.eternityUnlocked {
-            list.append((engine.currentEP, "Eternity Points", GameColor.eternity))
-            list.append((engine.currentTT, "Time Theorems", GameColor.eternity))
+            list.append((engine.currentEP, "永恒点数", GameColor.eternity))
+            list.append((engine.currentTT, "时间定理", GameColor.eternity))
         }
         if engine.dilationUnlocked {
             list.append((engine.currentTP, "Tachyon Particles", GameColor.dilationGreen))
-            list.append((engine.currentDT, "Dilated Time", GameColor.dilationGreen))
+            list.append((engine.currentDT, "膨胀时间", GameColor.dilationGreen))
         }
         if engine.realityUnlocked {
-            list.append((engine.currentRM, "Reality Machines", GameColor.reality))
+            list.append((engine.currentRM, "现实机器", GameColor.reality))
         }
         if engine.effarigUnlocked {
-            list.append((engine.currentRelicShards, "Relic Shards", GameColor.effarig))
+            list.append((engine.currentRelicShards, "遗物碎片", GameColor.effarig))
         }
         if engine.imaginaryUpgradesUnlocked {
-            list.append((engine.currentImaginaryMachines, "Imaginary Machines", GameColor.reality))
-            list.append((engine.currentMachinesCombined, "Machines", GameColor.reality))
+            list.append((engine.currentImaginaryMachines, "想象机器", GameColor.reality))
+            list.append((engine.currentMachinesCombined, "机器", GameColor.reality))
         }
         if engine.laitelaUnlocked {
-            list.append((engine.currentDarkMatter, "Dark Matter", GameColor.laitela))
-            list.append((engine.currentDarkEnergy, "Dark Energy", GameColor.laitela))
+            list.append((engine.currentDarkMatter, "暗物质", GameColor.laitela))
+            list.append((engine.currentDarkEnergy, "暗能量", GameColor.laitela))
             list.append((engine.currentSingularities, "Singularities", GameColor.laitela))
         }
         if engine.pelleDoomed {

@@ -186,7 +186,7 @@ private struct PelleRebuyableCard: View, Equatable {
                     Text("Cost:")
                         .font(.caption.weight(.medium))
                         .foregroundStyle(.secondary)
-                    Text("\(upgrade.costText) Reality Shards")
+                    Text("\(upgrade.costText) 现实碎片")
                         .font(.caption.weight(.semibold).monospacedDigit())
                         .foregroundStyle(GameColor.pelle.readableOnDark())
                     Text("(\(upgrade.boughtAmount)/\(upgrade.maxAmount))")
@@ -194,7 +194,7 @@ private struct PelleRebuyableCard: View, Equatable {
                         .foregroundStyle(.secondary)
                 }
                 if !upgrade.timeToAffordText.isEmpty && !upgrade.isBought && !upgrade.isAffordable {
-                    Text("ETA: \(upgrade.timeToAffordText)")
+                    Text("预计时间：\(upgrade.timeToAffordText)")
                         .font(.caption2.monospacedDigit())
                         .foregroundStyle(.white.opacity(0.65))
                 }
@@ -265,7 +265,7 @@ private struct PelleOneTimeCard: View, Equatable {
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 4)
                 if !upgrade.timeToAffordText.isEmpty && !upgrade.isBought && upgrade.isAvailable {
-                    Text("ETA: \(upgrade.timeToAffordText)")
+                    Text("预计时间：\(upgrade.timeToAffordText)")
                         .font(.caption2.monospacedDigit())
                         .foregroundStyle(.white.opacity(0.7))
                 }

@@ -456,17 +456,17 @@ extension SidebarTab {
     /// Abbreviated name for the phone tab bar (saves horizontal space).
     var shortName: String {
         switch self {
-        case .dimensions:   "Dims"
-        case .automation:   "Auto"
-        case .challenges:   "Challenge"
-        case .infinity:     "Infinity"
-        case .eternity:     "Eternity"
-        case .reality:      "Reality"
-        case .celestials:   "Celestial"
-        case .achievements: "Achieve"
-        case .statistics:   "Stats"
-        case .options:      "Options"
-        case .debug:        "Debug"
+        case .dimensions:   "维度"
+        case .automation:   "自动"
+        case .challenges:   "挑战"
+        case .infinity:     "无限"
+        case .eternity:     "永恒"
+        case .reality:      "现实"
+        case .celestials:   "天神"
+        case .achievements: "成就"
+        case .statistics:   "统计"
+        case .options:      "设置"
+        case .debug:        "调试"
         }
     }
 }

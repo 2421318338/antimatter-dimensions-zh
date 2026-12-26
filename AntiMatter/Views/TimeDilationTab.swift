@@ -17,7 +17,7 @@ struct TimeDilationTab: View {
             VStack(spacing: 16) {
                 if engine.pelleDoomed {
                     PelleSimpleDisabledBanner(
-                        text: "Pre-Doom Dilated Time and Tachyon Particle multipliers are disabled. Only the ×2 buyable upgrade still applies."
+                        text: "末日前的膨胀时间和超光速粒子倍率已被禁用。只有 ×2 可购买升级仍然生效。"
                     )
                 }
                 TimeDilationHeaderSection(engine: engine)
@@ -44,7 +44,7 @@ private struct TimeDilationHeaderSection: View {
             Text("Time Dilation")
                 .font(.title3.weight(.medium))
 
-            Text("You have \(Text(dilation.tachyonParticles).foregroundStyle(GameColor.dilationGreen)) Tachyon Particles.")
+            Text("你拥有 \(Text(dilation.tachyonParticles).foregroundStyle(GameColor.dilationGreen)) 个超光速粒子。")
                 .foregroundStyle(.secondary)
                 .font(.subheadline.monospacedDigit())
         }
@@ -65,9 +65,9 @@ private struct TimeDilationButton: View {
         let doomed = engine.pelleDoomed
         let primaryLabel: String = {
             if dilation.isActive {
-                return doomed ? "Dilation is permanent." : "Disable Dilation."
+                return doomed ? "膨胀是永久的。" : "禁用膨胀。"
             }
-            return "Dilate Time."
+            return "膨胀时间。"
         }()
         let showRemnantRequirement = doomed && !dilation.isActive && !dilation.pelleCanDilate
         // The button's tap is a no-op when doomed and below the remnant
@@ -86,17 +86,17 @@ private struct TimeDilationButton: View {
                     .foregroundStyle(GameColor.dilationGreen)
 
                 if showRemnantRequirement {
-                    Text("Requires \(dilation.pelleRemnantRequirement) Remnants")
+                    Text("需要 \(dilation.pelleRemnantRequirement) 残余")
                         .font(.caption)
                         .foregroundStyle(GameColor.dilationGreen)
                 } else {
                     Group {
                         if dilation.canEternity && dilation.hasGain {
-                            Text("Gain \(dilation.tachyonGain) Tachyon Particles.")
+                            Text("获得 \(dilation.tachyonGain) 个超光速粒子。")
                         } else if dilation.hasGain {
-                            Text("Reach \(dilation.eternityGoal) Infinity Points to Eternity and gain Tachyon Particles.")
+                            Text("达到 \(dilation.eternityGoal) 无限点数以触发永恒并获得超光速粒子。")
                         } else {
-                            Text("Reach \(dilation.requiredForGain) antimatter to gain more Tachyon Particles.")
+                            Text("达到 \(dilation.requiredForGain) 反物质以获得更多超光速粒子。")
                         }
                     }
                     .font(.caption)
@@ -119,7 +119,7 @@ private struct TimeDilationCurrencySection: View {
     var body: some View {
         let dilation = engine.gameState.eternity.dilation
         VStack(spacing: 4) {
-            Text("You have \(Text(dilation.dilatedTime).foregroundStyle(GameColor.eternity)) Dilated Time. \(Text("+\(dilation.dilatedTimePerSec)/s").foregroundStyle(GameColor.eternity))")
+            Text("你拥有 \(Text(dilation.dilatedTime).foregroundStyle(GameColor.eternity)) 膨胀时间。\(Text("+\(dilation.dilatedTimePerSec)/秒").foregroundStyle(GameColor.eternity))")
                 .foregroundStyle(.secondary)
                 .font(.subheadline.monospacedDigit())
         }
@@ -134,16 +134,16 @@ private struct TimeDilationGalaxySection: View {
     var body: some View {
         let dilation = engine.gameState.eternity.dilation
         VStack(spacing: 4) {
-            Text("Next Tachyon Galaxy at \(Text(dilation.nextGalaxyThreshold).foregroundStyle(GameColor.eternity)) Dilated Time")
+            Text("下一个超光速星系在 \(Text(dilation.nextGalaxyThreshold).foregroundStyle(GameColor.eternity)) 膨胀时间")
                 .foregroundStyle(.secondary)
                 .font(.caption.monospacedDigit())
 
-            Text("Total Tachyon Galaxies: \(dilation.tachyonGalaxies)")
+            Text("超光速星系总数：\(dilation.tachyonGalaxies)")
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(.secondary)
 
             if !dilation.galaxyTimeEstimate.isEmpty {
-                Text("Estimated: \(dilation.galaxyTimeEstimate)")
+                Text("预计：\(dilation.galaxyTimeEstimate)")
                     .font(.caption2.monospacedDigit())
                     .foregroundStyle(.secondary)
             }
@@ -298,7 +298,7 @@ private struct DilationUpgradeCard: View {
                 }
 
                 if upgrade.isRebuyable && upgrade.boughtAmount > 0 {
-                    Text("Bought: \(upgrade.boughtAmount)")
+                    Text("已购买：\(upgrade.boughtAmount)")
                         .font(.caption2.monospacedDigit())
                         .foregroundStyle(isComplete ? .black : .secondary)
                 }
@@ -308,7 +308,7 @@ private struct DilationUpgradeCard: View {
                         .font(.caption2.monospacedDigit())
                         .foregroundStyle(.black)
                 } else if !upgrade.isBought && !isPelleUseless {
-                    Text("Cost: \(upgrade.cost) DT")
+                    Text("花费：\(upgrade.cost) DT")
                         .font(.caption2.monospacedDigit())
                         .foregroundStyle(.secondary)
                 }

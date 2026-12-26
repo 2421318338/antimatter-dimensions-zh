@@ -75,7 +75,7 @@ private struct InfinityChallengesHeaderSectionInner: View, Equatable {
                 .multilineTextAlignment(.center)
 
             if let nextAM = nextICUnlockAM {
-                Text("Next Infinity Challenge unlocks at \(nextAM) antimatter.")
+                Text("下一个无限挑战将在 \(nextAM) 反物质时解锁。")
                     .font(.subheadline)
                     .foregroundStyle(GameColor.infinity)
             } else {
@@ -169,7 +169,7 @@ private struct ICCard: View, Equatable {
         VStack(alignment: .leading, spacing: 8) {
             // IC header
             HStack {
-                Text("IC\(challenge.id)")
+                Text("无限挑战\(challenge.id)")
                     .font(.headline.weight(.bold))
                 Spacer()
                 statusBadge
@@ -185,7 +185,7 @@ private struct ICCard: View, Equatable {
             Spacer(minLength: 0)
 
             // Goal
-            Text("Goal: \(challenge.goal) antimatter")
+            Text("目标：\(challenge.goal) 反物质")
                 .font(.caption2.weight(.medium))
                 .foregroundStyle(.white.opacity(0.8))
 
@@ -208,7 +208,7 @@ private struct ICCard: View, Equatable {
                 Button {
                     engine.devCommand("InfinityChallenge(\(challenge.id)).complete()")
                 } label: {
-                    Label("Complete Challenge", systemImage: "checkmark.circle")
+                    Label("完成挑战", systemImage: "checkmark.circle")
                 }
             }
         }

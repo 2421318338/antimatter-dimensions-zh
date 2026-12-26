@@ -144,7 +144,7 @@ private struct ChallengeCard: View, Equatable {
         VStack(alignment: .leading, spacing: 8) {
             // Challenge ID header
             HStack {
-                Text("C\(challenge.id)")
+                Text("挑战\(challenge.id)")
                     .font(.headline.weight(.bold))
                 Spacer()
                 statusBadge
@@ -182,7 +182,7 @@ private struct ChallengeCard: View, Equatable {
                 Button {
                     engine.devCommand("NormalChallenge(\(challenge.id)).complete()")
                 } label: {
-                    Label("Complete Challenge", systemImage: "checkmark.circle")
+                    Label("完成挑战", systemImage: "checkmark.circle")
                 }
             }
         }
@@ -216,7 +216,7 @@ private struct ChallengeCard: View, Equatable {
             // No start button when running
             EmptyView()
         } else if !challenge.isUnlocked {
-            Text("Locked (\(currentInfinities)/\(challenge.lockedAt))")
+            Text("已锁定（\(currentInfinities)/\(challenge.lockedAt)）")
                 .font(.caption2.weight(.medium))
                 .foregroundStyle(.white.opacity(0.5))
                 .frame(maxWidth: .infinity)

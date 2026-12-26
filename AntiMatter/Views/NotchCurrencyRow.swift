@@ -21,7 +21,7 @@ struct NotchCurrencyRow: View {
         HStack {
             if engine.eternityUnlocked {
                 NotchCurrencyLabel(value: engine.currentEP,
-                                   suffix: Self.suffix(for: engine.currentEP, short: "EP", long: "Eternity Points"),
+                                   suffix: Self.suffix(for: engine.currentEP, short: "EP", long: "永恒点数"),
                                    color: colorEternity)
             }
 

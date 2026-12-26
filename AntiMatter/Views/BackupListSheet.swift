@@ -77,21 +77,21 @@ struct BackupListSheet: View {
                 }
                 Button("Cancel", role: .cancel) { }
             } message: { backup in
-                Text("Replace your current progress in Slot \(slot.id + 1) with the \(backup.intervalLabel.lowercased().isEmpty ? "reserve" : backup.intervalLabel.lowercased()) backup? Your current progress will be lost.")
+                Text("用 \(backup.intervalLabel.lowercased().isEmpty ? "保留" : backup.intervalLabel.lowercased()) 备份替换槽位 \(slot.id + 1) 中的当前进度？当前进度将丢失。")
             }
         }
     }
 
     private var headerTitle: String {
-        let base = slot.saveFileName.isEmpty ? "Slot \(slot.id + 1)" : slot.saveFileName
-        return base + " Backups"
+        let base = slot.saveFileName.isEmpty ? "槽位 \(slot.id + 1)" : slot.saveFileName
+        return base + " 的备份"
     }
 
     private var inactiveNotice: some View {
         HStack(alignment: .top, spacing: 8) {
             Image(systemName: "info.circle")
                 .foregroundStyle(GameColor.infinity)
-            Text("Switch to this slot first to restore one of its backups.")
+            Text("请先切换到此槽位，再恢复它的备份。")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -140,26 +140,26 @@ private struct BackupCard: View {
                 } else {
                     VStack(alignment: .leading, spacing: 2) {
                         HStack(spacing: 8) {
-                            Text(backup.stage)
+                            Text(stageDisplay(backup.stage))
                                 .font(.caption.weight(.medium))
                                 .foregroundStyle(stageColor)
                             Text("•")
                                 .foregroundStyle(.secondary)
-                            Text("\(backup.antimatter) AM")
+                            Text("\(backup.antimatter) 反物质")
                                 .font(.caption.monospacedDigit())
                                 .foregroundStyle(.secondary)
                         }
                         HStack(spacing: 8) {
                             if Int(backup.realities) ?? 0 > 0 {
-                                Text("\(backup.realities) realities")
+                                Text("\(backup.realities) 次现实")
                                     .font(.caption2)
                                     .foregroundStyle(.secondary)
                             } else if Int(backup.eternities) ?? 0 > 0 {
-                                Text("\(backup.eternities) eternities")
+                                Text("\(backup.eternities) 次永恒")
                                     .font(.caption2)
                                     .foregroundStyle(.secondary)
                             }
-                            Text(backup.realTimePlayed + " played")
+                            Text("已游玩 " + backup.realTimePlayed)
                                 .font(.caption2)
                                 .foregroundStyle(.secondary)
                             if backup.date > 0 {
@@ -195,16 +195,16 @@ private struct BackupCard: View {
 
     private var title: String {
         if !backup.intervalLabel.isEmpty {
-            return "Every " + backup.intervalLabel
+            return "每 " + backup.intervalLabel
         }
-        return "Reserve slot"
+        return "保留槽位"
     }
 
     private var typeBadge: String {
         switch backup.type {
-        case "offline": return "OFFLINE"
-        case "reserve": return "RESERVE"
-        default: return "ONLINE"
+        case "offline": return "离线"
+        case "reserve": return "保留"
+        default: return "在线"
         }
     }
 
@@ -213,6 +213,17 @@ private struct BackupCard: View {
         case "offline": return GameColor.infinity
         case "reserve": return GameColor.eternity
         default: return GameColor.good
+        }
+    }
+
+    private func stageDisplay(_ stage: String) -> String {
+        switch stage {
+        case "Reality": return "现实"
+        case "Doomed": return "末日"
+        case "Eternity": return "永恒"
+        case "Infinity": return "无限"
+        case "Empty": return "空"
+        default: return stage
         }
     }
 

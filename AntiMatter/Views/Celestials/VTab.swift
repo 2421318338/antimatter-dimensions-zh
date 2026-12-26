@@ -126,7 +126,7 @@ private struct VTabContent: View {
                 // Web VTab.vue:179-180 pulls these from the unlock config.
                 VStack(spacing: 2) {
                     Text(v.unlockButtonDescription.isEmpty
-                         ? "Unlock V, The Celestial of Achievements"
+                         ? "解锁 V，成就天神"
                          : v.unlockButtonDescription)
                         .font(.subheadline.weight(.bold))
                         .multilineTextAlignment(.center)
@@ -155,7 +155,7 @@ private struct VTabContent: View {
 
             // Perk Points (for goal reduction)
             if v.showReduction {
-                Text("You have \(v.ppAvailable) Perk Points")
+                Text("你有 \(v.ppAvailable) 特权点")
                     .font(.caption)
                     .foregroundStyle(.white.opacity(0.7))
             }
@@ -174,7 +174,7 @@ private struct VTabContent: View {
             // description into the same paragraph; gates the extra Time-Study
             // / Automator copy on `!isDoomed`.
             VStack(spacing: 2) {
-                Text("You have \(v.spaceTheorems) V-Achievements done.")
+                Text("你已完成 \(v.spaceTheorems) 个 V-成就。")
                     .font(.headline.monospacedDigit())
                     .foregroundStyle(GameColor.v)
                 if !engine.pelleDoomed {
@@ -439,7 +439,7 @@ private struct VTabContent: View {
     private var debugSection: some View {
         VStack(spacing: 8) {
             Divider().background(.white.opacity(0.3))
-            Text("DEBUG")
+            Text("调试")
                 .font(.caption.weight(.bold))
                 .foregroundStyle(.red)
 
@@ -447,7 +447,7 @@ private struct VTabContent: View {
                 GameButton(borderColor: .red, isEnabled: true) {
                     engine.devForceVRequirements()
                 } label: {
-                    Text("Force V\nRequirements")
+                    Text("强制满足 V\n要求")
                         .font(.caption2)
                         .multilineTextAlignment(.center)
                         .padding(6)
@@ -456,7 +456,7 @@ private struct VTabContent: View {
                 GameButton(borderColor: .red, isEnabled: true) {
                     engine.devCompleteAllNormalVAchievements()
                 } label: {
-                    Text("Complete All\nNormal (6)")
+                    Text("全部完成\n普通（6）")
                         .font(.caption2)
                         .multilineTextAlignment(.center)
                         .padding(6)
@@ -465,7 +465,7 @@ private struct VTabContent: View {
                 GameButton(borderColor: .red, isEnabled: true) {
                     engine.devCompleteAllVAchievements()
                 } label: {
-                    Text("Complete All\n(incl. Hard)")
+                    Text("全部完成\n（含困难）")
                         .font(.caption2)
                         .multilineTextAlignment(.center)
                         .padding(6)
@@ -595,7 +595,7 @@ private struct VHexAchievementCard: View, Equatable {
                 // Goal reduction status (web VTab.vue:240-244 — visible when
                 // shardReduction is unlocked and reduction steps have been spent).
                 if showReduction && ach.isReduced && !ach.reductionMode.isEmpty && !ach.reductionValue.isEmpty {
-                    Text("Goal has been \(ach.reductionMode) by \(ach.reductionValue)")
+                    Text("目标已被\(ach.reductionMode) \(ach.reductionValue)")
                         .font(.system(size: 9, weight: .medium))
                         .foregroundStyle(GameColor.v.opacity(0.8))
                         .multilineTextAlignment(.center)
@@ -605,7 +605,7 @@ private struct VHexAchievementCard: View, Equatable {
 
                 // Record
                 if !ach.record.isEmpty {
-                    Text("Best: \(ach.record)")
+                    Text("最佳：\(ach.record)")
                         .font(.system(size: 9).monospacedDigit())
                         .foregroundStyle(.white.opacity(0.5))
                 }
@@ -623,7 +623,7 @@ private struct VHexAchievementCard: View, Equatable {
                         Haptics.tap()
                         engine.reduceVGoal(ach.id)
                     } label: {
-                        Text("Reduce (\(ach.reductionCost) PP)")
+                        Text("降低（\(ach.reductionCost) PP）")
                             .font(.system(size: 8, weight: .medium))
                             .foregroundStyle(GameColor.v)
                             .padding(.horizontal, 6)
@@ -663,8 +663,8 @@ private struct VHexAchievementCard: View, Equatable {
         }
         #if DEBUG
         .contextMenu {
-            Button("Complete 1 Tier") { engine.devCompleteVAchievement(ach.id) }
-            Button("Max All Tiers") { engine.devMaxVAchievement(ach.id) }
+            Button("完成 1 层") { engine.devCompleteVAchievement(ach.id) }
+            Button("所有层级最大化") { engine.devMaxVAchievement(ach.id) }
         }
         #endif
         .sheet(isPresented: $showGlyphSet) {
@@ -695,7 +695,7 @@ private struct VAchievementGlyphSetSheet: View {
                         .fixedSize(horizontal: false, vertical: true)
 
                     if !achievement.record.isEmpty {
-                        Text("Best: \(achievement.record)")
+                        Text("最佳：\(achievement.record)")
                             .font(.headline.monospacedDigit())
                             .foregroundStyle(.white.opacity(0.85))
                     }
@@ -765,7 +765,7 @@ private struct VMilestoneCard: View, Equatable {
                 .strikethrough(isPelleDoomed)
 
             if !milestone.reward.isEmpty {
-                Text("Reward: \(milestone.reward)")
+                Text("奖励：\(milestone.reward)")
                     .font(.caption)
                     .foregroundStyle(milestone.isReached ? GameColor.v : .white.opacity(0.55))
                     .multilineTextAlignment(.center)
@@ -778,7 +778,7 @@ private struct VMilestoneCard: View, Equatable {
             // milestone has a numeric formattedEffect (e.g. shardReduction's
             // active goal discount).
             if !milestone.formattedEffect.isEmpty {
-                Text("\(Text("Currently: ").foregroundStyle(milestone.isReached ? .white : .white.opacity(0.6)))\(Text(milestone.formattedEffect).fontWeight(.bold).foregroundStyle(milestone.isReached ? GameColor.v : .white.opacity(0.6)))")
+                Text("\(Text("当前：").foregroundStyle(milestone.isReached ? .white : .white.opacity(0.6)))\(Text(milestone.formattedEffect).fontWeight(.bold).foregroundStyle(milestone.isReached ? GameColor.v : .white.opacity(0.6)))")
                     .font(.caption.monospacedDigit())
                     .multilineTextAlignment(.center)
                     .strikethrough(isPelleDoomed)

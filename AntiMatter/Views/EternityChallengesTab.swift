@@ -186,7 +186,7 @@ private struct ECCard: View, Equatable {
 
     private var buttonText: String {
         if challenge.isRunning { return "Running" }
-        if isRedo { return "Redo (\(challenge.completions)/\(challenge.maxCompletions))" }
+        if isRedo { return "重做（\(challenge.completions)/\(challenge.maxCompletions)）" }
         if isDone { return "Completed" }
         if challenge.isUnlocked { return "Start" }
         if challenge.canBeUnlocked { return "Unlock" }
@@ -203,7 +203,7 @@ private struct ECCard: View, Equatable {
         VStack(alignment: .leading, spacing: 6) {
             // EC header
             HStack {
-                Text("EC\(challenge.id)")
+                Text("永恒挑战\(challenge.id)")
                     .font(.headline.weight(.bold))
                 Spacer()
                 Text("\(challenge.completions)/\(challenge.maxCompletions)")
@@ -221,7 +221,7 @@ private struct ECCard: View, Equatable {
             Spacer(minLength: 0)
 
             // Goal
-            Text("Goal: \(challenge.goal) IP")
+            Text("目标：\(challenge.goal) IP")
                 .font(.caption2.weight(.medium).monospacedDigit())
                 .foregroundStyle(.white.opacity(0.8))
                 .lineLimit(1)
@@ -247,12 +247,12 @@ private struct ECCard: View, Equatable {
                 Button {
                     engine.devCommand("EternityChallenge(\(challenge.id)).addCompletion(true)")
                 } label: {
-                    Label("Add Completion", systemImage: "plus.circle")
+                    Label("添加完成", systemImage: "plus.circle")
                 }
                 Button {
                     engine.devCommand("for(var i=0;i<5;i++) EternityChallenge(\(challenge.id)).addCompletion(true)")
                 } label: {
-                    Label("Complete All (5/5)", systemImage: "checkmark.circle")
+                    Label("全部完成（5/5）", systemImage: "checkmark.circle")
                 }
             }
         }

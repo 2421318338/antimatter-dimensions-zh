@@ -138,7 +138,7 @@ extension GameEngine {
                         // via `unlockFlagsGen`, but ordering this last keeps
                         // the code consistent.
                         self.resetUnlockFlags()
-                        self.enqueueToast(type: "info", text: String(localized: "Loaded Slot \(slotId + 1)"))
+                        self.enqueueToast(type: "info", text: String(localized: "已加载槽位 \(slotId + 1)"))
                     } else if result == "invalid-id" {
                         self.enqueueToast(type: "error", text: String(localized: "Invalid slot"))
                     } else {

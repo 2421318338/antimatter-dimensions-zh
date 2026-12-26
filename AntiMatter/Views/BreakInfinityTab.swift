@@ -33,7 +33,7 @@ private struct BreakInfinityHeader: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            Text("You have \(engine.gameState.infinity.currentIP) Infinity Points")
+            Text("你拥有 \(engine.gameState.infinity.currentIP) 无限点数")
                 .font(.title3.weight(.medium).monospacedDigit())
                 .foregroundStyle(GameColor.infinity)
         }

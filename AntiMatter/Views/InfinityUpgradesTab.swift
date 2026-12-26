@@ -23,7 +23,7 @@ struct InfinityUpgradesTab: View {
             VStack(spacing: 20) {
                 if engine.pelleDoomed {
                     PelleSimpleDisabledBanner(
-                        text: "Pre-Doom Infinity Upgrades and IP multipliers are disabled. Infinity Upgrades cannot be charged while Doomed."
+                        text: "末日前的无限升级和 IP 倍率已被禁用。末日状态下无法充能无限升级。"
                     )
                 }
                 InfinityUpgradesHeader(engine: engine)
@@ -115,7 +115,7 @@ private struct InfinityUpgradesChargeControlsInner: View, Equatable {
                 }
                 .buttonStyle(.plain)
 
-                Text("Charged \(usedCharges)/\(totalCharges) Infinity Upgrades. Charged upgrades have their effect altered.")
+                Text("已充能 \(usedCharges)/\(totalCharges) 个无限升级。充能升级的效果会发生改变。")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -133,10 +133,10 @@ private struct InfinityUpgradesHeader: View {
     var body: some View {
         let inf = engine.gameState.infinity
         VStack(spacing: 8) {
-            Text("You have \(inf.currentIP) Infinity Points")
+            Text("你有 \(inf.currentIP) 无限点数")
                 .font(.title3.weight(.medium).monospacedDigit())
                 .foregroundStyle(GameColor.infinity)
-            Text("You will gain \(inf.gainedIP) IP on Big Crunch")
+            Text("大坍缩时你将获得 \(inf.gainedIP) IP")
                 .font(.subheadline.monospacedDigit())
                 .foregroundStyle(.secondary)
             Text("Within each column, the upgrades must be purchased from top to bottom.")
@@ -297,11 +297,11 @@ private struct IPMultiplyButton: View, Equatable {
                         .font(.caption2.weight(.semibold))
                         .foregroundStyle(.orange)
                 } else {
-                    Text("Cost: \(ipMult.cost) IP")
+                    Text("花费：\(ipMult.cost) IP")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
-                Text("Currently: \(ipMult.multiplier)")
+                Text("当前：\(ipMult.multiplier)")
                     .font(.caption2.weight(.semibold))
                     .strikethrough(doomed)
             }
@@ -449,7 +449,7 @@ private struct InfinityUpgradesCapDisclosureInner: View, Equatable {
     var body: some View {
         if visible {
             DisclosureGroup(isExpanded: $infoExpanded) {
-                Text("The Infinity Point multiplier becomes more expensive above \(softCap) Infinity Points, and cannot be purchased past \(hardCap) Infinity Points.")
+                Text("无限点数倍率在超过 \(softCap) 无限点数后变得更贵，并无法在超过 \(hardCap) 无限点数后购买。")
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -665,7 +665,7 @@ struct InfinityUpgradeButton: View, Equatable {
                         .strikethrough(isPelleUseless)
                 }
                 if !upgrade.isBought {
-                    Text("Cost: \(upgrade.cost) IP")
+                    Text("花费：\(upgrade.cost) IP")
                         .font(isCompact ? .footnote : .caption2)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)

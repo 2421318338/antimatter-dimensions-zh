@@ -209,24 +209,24 @@ struct GlyphSelectionSheet: View {
 
         VStack(spacing: 6) {
             if !displayedGlyphLevel.isEmpty {
-                detailRow("Glyph Level", displayedGlyphLevel.replacingOccurrences(of: "Glyph lvl: ", with: ""))
+                detailRow("符文等级", displayedGlyphLevel.replacingOccurrences(of: "符文等级：", with: ""))
             }
             if hasRate {
-                detailRow("RM Rate", displayedMachineStats)
+                detailRow("现实机器速率", displayedMachineStats)
             }
             if !displayedPPGained.isEmpty {
-                detailRow("Perk Points", displayedPPGained)
+                detailRow("特权点", displayedPPGained)
             }
                 if hasShards {
                     let lines = displayedShardsInfo.components(separatedBy: "\n")
-                    detailRow("Relic Shards", lines[0])
+                    detailRow("遗物碎片", lines[0])
                     if lines.count > 1 {
-                        detailRow("Shard Peak", lines[1].replacingOccurrences(of: "Peak: ", with: ""))
+                        detailRow("碎片峰值", lines[1].replacingOccurrences(of: "峰值：", with: ""))
                     }
                 }
                 if hasCelestial {
                     ForEach(displayedCelestialInfo.components(separatedBy: "\n").filter { !$0.isEmpty }, id: \.self) { line in
-                        detailRow("Celestial", line)
+                        detailRow("天神", line)
                     }
                 }
             }
@@ -275,7 +275,7 @@ private struct GlyphChoiceCell: View, Equatable {
                     }
                 }
 
-            Text("Lv. \(glyph.level)")
+            Text("等级 \(glyph.level)")
                 .font(.caption.weight(.bold).monospacedDigit())
                 .foregroundStyle(.white)
 
@@ -307,12 +307,12 @@ private struct GlyphSelectionTooltip: View, Equatable {
         return VStack(spacing: 0) {
             // Header: rarity + type name, level, rarity %
             VStack(spacing: 4) {
-                Text("\(glyph.rarityName) Glyph of \(glyph.type.capitalized)")
+                Text("\(glyph.rarityName) \(GlyphRichCard.typeDisplayName(glyph.type))符文")
                     .font(.subheadline.weight(.bold))
                     .foregroundStyle(.white)
 
                 HStack(spacing: 4) {
-                    Text("Level: \(glyph.level)")
+                    Text("等级：\(glyph.level)")
                         .foregroundStyle(.white)
                     Text("|")
                         .foregroundStyle(.white.opacity(0.4))

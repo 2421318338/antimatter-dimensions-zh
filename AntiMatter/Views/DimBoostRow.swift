@@ -53,13 +53,13 @@ struct DimBoostHeader: View, Equatable {
             // CATextLayer renderer — bypasses SwiftUI ResolvedTextFilter
             // for the 30Hz `requirementText` churn.
             PrestigeActionHeaderRenderer(
-                title: "Dimension Boost",
+                title: "维度提升",
                 subtitle: "\(purchasedBoosts)",
                 requirement: requirementText
             )
         } else {
             VStack(spacing: 4) {
-                Text("Dimension Boost (\(purchasedBoosts))")
+                Text("维度提升（\(purchasedBoosts)）")
                     .font(.headline.monospacedDigit())
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)

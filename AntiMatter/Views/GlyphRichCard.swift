@@ -38,6 +38,20 @@ struct GlyphRichCard: View, Equatable {
 
     // MARK: - Type gates
 
+    static func typeDisplayName(_ type: String) -> String {
+        switch type {
+        case "power": return "威力"
+        case "time": return "时间"
+        case "replication": return "复制"
+        case "dilation": return "膨胀"
+        case "effarig": return "鹿颈长"
+        case "reality": return "现实"
+        case "cursed": return "诅咒"
+        case "companion": return "伴侣"
+        default: return type
+        }
+    }
+
     private var isReality: Bool { glyph.type == "reality" }
     private var isCursed: Bool { glyph.type == "cursed" }
     private var isCompanion: Bool { glyph.type == "companion" }
@@ -63,10 +77,10 @@ struct GlyphRichCard: View, Equatable {
 
     private var description: String {
         switch glyph.type {
-        case "companion": return "Companion Glyph"
-        case "cursed": return "Cursed Glyph"
-        case "reality": return "Pure Glyph of Reality"
-        default: return "\(glyph.rarityName) Glyph of \(glyph.type.capitalized)"
+        case "companion": return "伴侣符文"
+        case "cursed": return "诅咒符文"
+        case "reality": return "纯粹现实符文"
+        default: return "\(glyph.rarityName) \(Self.typeDisplayName(glyph.type))符文"
         }
     }
 
@@ -154,23 +168,23 @@ struct GlyphRichCard: View, Equatable {
         if !glyph.sacrificeGain.isEmpty {
             out.append((
                 "Sacrifice",
-                Text("\(Text("Sacrifice: ").foregroundStyle(textColor))\(Text(glyph.sacrificeGain).foregroundStyle(textColor).fontWeight(.medium))")
+                Text("\(Text("献祭：").foregroundStyle(textColor))\(Text(glyph.sacrificeGain).foregroundStyle(textColor).fontWeight(.medium))")
             ))
         }
         if !glyph.refineReward.isEmpty {
             // Web shows "Refine: X ⚡" or "Refine: X ⚡ (Actual value due to cap: Y ⚡)"
             // when uncapped != capped.
             let uncapped = glyph.uncappedRefineReward.isEmpty ? glyph.refineReward : glyph.uncappedRefineReward
-            var refineText = Text("\(Text("Refine: ").foregroundStyle(textColor))\(Text("\(uncapped) \(glyph.symbol)").foregroundStyle(textColor).fontWeight(.medium))")
+            var refineText = Text("\(Text("精炼：").foregroundStyle(textColor))\(Text("\(uncapped) \(glyph.symbol)").foregroundStyle(textColor).fontWeight(.medium))")
             if uncapped != glyph.refineReward {
-                refineText = Text("\(refineText)\(Text(" (cap: \(glyph.refineReward) \(glyph.symbol))").foregroundStyle(textColor.opacity(0.7)))")
+                refineText = Text("\(refineText)\(Text("（上限：\(glyph.refineReward) \(glyph.symbol)）").foregroundStyle(textColor.opacity(0.7)))")
             }
-            out.append(("Refine", refineText))
+            out.append(("精炼", refineText))
         }
         if !glyph.filterScore.isEmpty {
             out.append((
-                "Score",
-                Text("\(Text("Score: ").foregroundStyle(textColor))\(Text(glyph.filterScore).foregroundStyle(textColor).fontWeight(.medium))")
+                "评分",
+                Text("\(Text("评分：").foregroundStyle(textColor))\(Text(glyph.filterScore).foregroundStyle(textColor).fontWeight(.medium))")
             ))
         }
         return out

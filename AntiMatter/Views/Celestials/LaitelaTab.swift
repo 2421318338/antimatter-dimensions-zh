@@ -132,12 +132,12 @@ private struct LaitelaTabContent: View {
                 .foregroundStyle(laitela.darkMatterCapped ? GameColor.laitela : .white)
                 .fontWeight(.semibold)
             if laitela.darkMatterCapped {
-                Text("You have \(dmValue) Dark Matter (capped).")
+                Text("你拥有 \(dmValue) 暗物质（已达上限）。")
                     .font(metrics.isCompact ? .callout : .title3)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.white.opacity(0.9))
             } else {
-                Text("You have \(dmValue) Dark Matter. (Average: \(laitela.darkMatterPerSecText)/s)")
+                Text("你拥有 \(dmValue) 暗物质。（平均：\(laitela.darkMatterPerSecText)/秒）")
                     .font(metrics.isCompact ? .callout : .title3)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.white.opacity(0.9))
@@ -150,13 +150,13 @@ private struct LaitelaTabContent: View {
                 .foregroundStyle(laitela.darkMatterCapped ? GameColor.laitela : .white)
                 .fontWeight(.semibold)
             if laitela.isDoomed {
-                Text("Your maximum Dark Matter ever is \(maxValue).")
+                Text("你曾达到的最大暗物质为 \(maxValue)。")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
-                Text("Your maximum Dark Matter ever is \(maxValue), giving \(laitela.continuumBonusPct) more purchases from Continuum.")
+                Text("你曾达到的最大暗物质为 \(maxValue)，使连续统可购买次数增加 \(laitela.continuumBonusPct)。")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -186,12 +186,12 @@ private struct LaitelaTabContent: View {
             // "(DE / cap Dark Energy)". iOS retains the pedagogical line
             // above as supplementary context for first-time players.
             if !laitela.singularityUnlockTime.isEmpty {
-                Text("Unlock Singularities in \(laitela.singularityUnlockTime).")
+                Text("在 \(laitela.singularityUnlockTime) 后解锁奇点。")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(GameColor.laitela.readableOnDark())
                     .multilineTextAlignment(.center)
             }
-            Text("Charge Dark Energy to \(Text(laitela.singularity.cap).fontWeight(.semibold)), then Condense to form a Singularity.")
+            Text("充能暗能量至 \(Text(laitela.singularity.cap).fontWeight(.semibold))，然后凝聚形成奇点。")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -250,19 +250,19 @@ private struct LaitelaTabContent: View {
     @ViewBuilder
     private var debugCheats: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("DEBUG")
+            Text("调试")
                 .font(.caption.weight(.bold))
                 .foregroundStyle(.orange)
             HStack(spacing: 8) {
-                Button("Max DMD") { engine.laitelaMaxAllDMD() }
+                Button("暗物质维度最大化") { engine.laitelaMaxAllDMD() }
                     .buttonStyle(.bordered)
-                Button("+ tier") { engine.devCompleteLaitelaTier() }
+                Button("+ 层级") { engine.devCompleteLaitelaTier() }
                     .buttonStyle(.bordered)
-                Button("+100 Sing") { engine.devGrantSingularities(100) }
+                Button("+100 奇点") { engine.devGrantSingularities(100) }
                     .buttonStyle(.bordered)
-                Button("+1e6 Sing") { engine.devGrantSingularities(1e6) }
+                Button("+1e6 奇点") { engine.devGrantSingularities(1e6) }
                     .buttonStyle(.bordered)
-                Button("+1e9 Sing") { engine.devGrantSingularities(1e9) }
+                Button("+1e9 奇点") { engine.devGrantSingularities(1e9) }
                     .buttonStyle(.bordered)
             }
             .font(.caption)
@@ -272,7 +272,7 @@ private struct LaitelaTabContent: View {
                 // growing entirely). Web seeds DMD1..4.amount to 1 in
                 // ImaginaryUpgrade(15..18).onPurchased, but a Laitela.reset
                 // or save migration can clear it.
-                Button("Seed DMDs") { engine.devSeedDarkMatterDimensions() }
+                Button("预置暗物质维度") { engine.devSeedDarkMatterDimensions() }
                     .buttonStyle(.borderedProminent)
                 // 1e60 DM unlocks the first Annihilation. Higher tiers are
                 // bumps for testing post-annihilation milestones. Capped at
@@ -289,11 +289,11 @@ private struct LaitelaTabContent: View {
             }
             .font(.caption)
             HStack(spacing: 8) {
-                Stepper("Difficulty tier: \(laitelaTierStepper)/8",
+                Stepper("难度层级：\(laitelaTierStepper)/8",
                         value: $laitelaTierStepper,
                         in: 0...8)
                     .font(.caption)
-                Button("Apply") {
+                Button("应用") {
                     engine.devSetLaitelaDifficultyTier(laitelaTierStepper)
                 }
                 .buttonStyle(.borderedProminent)
@@ -334,11 +334,11 @@ private struct DarkMatterDimensionRowView: View, Equatable {
         VStack(alignment: .leading, spacing: 6) {
             // Title + amount + ascension badge
             HStack {
-                Text("Dark Matter Dimension \(row.tier)")
+                Text("暗物质维度 \(row.tier)")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(accent.readableOnDark())
                 if row.ascensionCount > 0 {
-                    Text("Ascended ×\(row.ascensionCount)")
+                    Text("已升华 ×\(row.ascensionCount)")
                         .font(.caption2.weight(.semibold))
                         .foregroundStyle(.black)
                         .padding(.horizontal, 6).padding(.vertical, 2)
@@ -369,11 +369,11 @@ private struct DarkMatterDimensionRowView: View, Equatable {
                 .frame(height: 8)
 
                 HStack {
-                    Text("Interval \(row.interval)")
+                    Text("间隔 \(row.interval)")
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(.white.opacity(0.8))
                     Spacer()
-                    Text("DE \(row.dePerSec)/sec")
+                    Text("暗能量 \(row.dePerSec)/秒")
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(accent)
                 }
@@ -382,7 +382,7 @@ private struct DarkMatterDimensionRowView: View, Equatable {
                 let btnFont: Font = metrics.isCompact ? .caption2.weight(.medium) : .caption.weight(.medium)
                 let buttons = HStack(spacing: 6) {
                     DMDBuyButton(
-                        title: row.isIntervalCapped ? "Ascend" : "Interval",
+                        title: row.isIntervalCapped ? "升华" : "间隔",
                         value: row.interval,
                         cost: row.intervalCost,
                         canBuy: row.isIntervalCapped ? true : row.canBuyInterval,
@@ -393,7 +393,7 @@ private struct DarkMatterDimensionRowView: View, Equatable {
                         else { engine.laitelaBuyInterval(tier: row.tier) }
                     }
                     DMDBuyButton(
-                        title: "DM",
+                        title: "暗物质",
                         value: row.powerDM,
                         cost: row.powerDMCost,
                         canBuy: row.canBuyPowerDM,
@@ -403,7 +403,7 @@ private struct DarkMatterDimensionRowView: View, Equatable {
                         engine.laitelaBuyPowerDM(tier: row.tier)
                     }
                     DMDBuyButton(
-                        title: "DE",
+                        title: "暗能量",
                         value: row.powerDE,
                         cost: row.powerDECost,
                         canBuy: row.canBuyPowerDE,
@@ -449,7 +449,7 @@ private struct DMDBuyButton: View {
                 // Interval / PowerDM / PowerDE upgrades are all priced in
                 // Dark Matter — append the unit so the cost line matches web
                 // `DarkMatterDimensionRow.vue`.
-                Text("Cost: \(cost) DM")
+                Text("花费：\(cost) 暗物质")
                     .font(.caption2.monospacedDigit())
                     .foregroundStyle(.secondary)
             }
@@ -512,19 +512,19 @@ private struct SingularityPaneView: View {
                 }
             }
             // Static explainer: matches web `SingularityPane.vue` info text.
-            Text("Each step increases the required Dark Energy by ×\(state.darkEnergyPerCapStep), but also increases gained Singularities by ×\(state.gainPerCapStep).")
+            Text("每步使所需暗能量提高 ×\(state.darkEnergyPerCapStep)，但也使获得的奇点提高 ×\(state.gainPerCapStep)。")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             if state.capIncreases > 0 {
-                Text("Cap increased ×\(state.capIncreases)")
+                Text("上限提高 ×\(state.capIncreases)")
                     .font(.caption2.monospacedDigit())
                     .foregroundStyle(.white.opacity(0.7))
             }
 
             if state.hasAutoCondense {
-                Text("Auto-Condense: \(state.autoCondenseActive ? "Active" : "Idle") \(state.autoCondenseFactorText.isEmpty ? "" : "(\(state.autoCondenseFactorText))")")
+                Text("自动凝聚：\(state.autoCondenseActive ? "运行中" : "空闲") \(state.autoCondenseFactorText.isEmpty ? "" : "(\(state.autoCondenseFactorText))")")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
@@ -541,7 +541,7 @@ private struct SingularityPaneView: View {
     /// Left: "You have N Singularity" + Condense button + wait-text status.
     private var leftPane: some View {
         VStack(spacing: 6) {
-            Text("You have \(state.singularities) \(isSingleSingularity ? "Singularity" : "Singularities")")
+            Text("你拥有 \(state.singularities) 个奇点")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(GameColor.laitela.readableOnDark())
 
@@ -554,7 +554,7 @@ private struct SingularityPaneView: View {
             } label: {
                 VStack(spacing: 2) {
                     Text(state.formText.isEmpty
-                         ? "Condense all Dark Energy into a Singularity"
+                         ? "将所有暗能量凝聚为一个奇点"
                          : state.formText)
                         .font(.callout.weight(.semibold))
                         .multilineTextAlignment(.center)
@@ -579,7 +579,7 @@ private struct SingularityPaneView: View {
     /// `SingularityPane.vue`.
     private var rightPane: some View {
         VStack(alignment: .trailing, spacing: 4) {
-            Text("You have \(state.darkEnergy) Dark Energy. (+\(state.darkEnergyPerSec)/s)")
+            Text("你拥有 \(state.darkEnergy) 暗能量。（+\(state.darkEnergyPerSec)/秒）")
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(.white.opacity(0.9))
                 .multilineTextAlignment(.trailing)
@@ -594,21 +594,21 @@ private struct SingularityPaneView: View {
             if state.hasAutoCondense {
                 let suffix = state.extraTimeAfterSingularityText.isEmpty
                     ? ""
-                    : " (+\(state.extraTimeAfterSingularityText))"
-                Text("Total time to (auto-)condense: \(state.timePerCondenseText)\(suffix)")
+                    : "  （+\(state.extraTimeAfterSingularityText)）"
+                Text("凝聚（自动）总时间：\(state.timePerCondenseText)\(suffix)")
                     .font(.caption2.monospacedDigit())
                     .foregroundStyle(.secondary)
-                Text("Manual Singularity gain rate: \(state.gainPerHourText) per hour")
+                Text("手动奇点获取速率：每小时 \(state.gainPerHourText)")
                     .font(.caption2.monospacedDigit())
                     .foregroundStyle(.secondary)
-                Text("Automatic Singularity gain rate: \(state.autoGainPerHourText) per hour")
+                Text("自动奇点获取速率：每小时 \(state.autoGainPerHourText)")
                     .font(.caption2.monospacedDigit())
                     .foregroundStyle(.secondary)
             } else {
-                Text("Total time to condense: \(state.timePerCondenseText)")
+                Text("凝聚总时间：\(state.timePerCondenseText)")
                     .font(.caption2.monospacedDigit())
                     .foregroundStyle(.secondary)
-                Text("Singularity gain rate: \(state.gainPerHourText) per hour")
+                Text("奇点获取速率：每小时 \(state.gainPerHourText)")
                     .font(.caption2.monospacedDigit())
                     .foregroundStyle(.secondary)
             }
@@ -749,7 +749,7 @@ private struct SingularityMilestoneCard: View, Equatable {
                         .foregroundStyle(.green)
                         .strikethrough(isPelleDoomed)
                 } else {
-                    Text("In \(milestone.remainingSingularities) Singularities")
+                    Text("还需 \(milestone.remainingSingularities) 个奇点")
                         .font(.caption2.monospacedDigit())
                         .foregroundStyle(.secondary)
                         .strikethrough(isPelleDoomed)
@@ -791,13 +791,13 @@ private struct LaitelaAnnihilationButtonView: View {
             } label: {
                 VStack(spacing: 2) {
                     if info.canAnnihilate {
-                        Text("Annihilate: \(info.darkMatterMult) \(info.darkMatterMultRatio)")
+                        Text("湮灭：\(info.darkMatterMult) \(info.darkMatterMultRatio)")
                             .font(.callout.weight(.semibold))
                     } else {
                         Text(info.requirementText)
                             .font(.callout.weight(.medium))
                     }
-                    Text("Current: \(info.darkMatter) DM | Mult \(info.darkMatterMult) ➜ gain \(info.darkMatterMultGain)")
+                    Text("当前：\(info.darkMatter) 暗物质 | 倍率 \(info.darkMatterMult) ➜ 增益 \(info.darkMatterMultGain)")
                         .font(.caption2.monospacedDigit())
                         .foregroundStyle(.white.opacity(0.7))
                 }
@@ -978,7 +978,7 @@ private struct LaitelaRunButtonView: View {
                                 .font(.callout.weight(.semibold))
                                 .strikethrough(engine.pelleDoomed)
                             if state.difficultyTier > 0 {
-                                Text("Destabilised tier \(state.difficultyTier)/8  |  Max DMD \(state.maxAllowedDimension)")
+                                Text("失稳层级 \(state.difficultyTier)/8  |  最大暗物质维度 \(state.maxAllowedDimension)")
                                     .font(.caption2.monospacedDigit())
                                     .foregroundStyle(.white.opacity(0.75))
                                     .strikethrough(engine.pelleDoomed)
@@ -1014,7 +1014,7 @@ private struct LaitelaRunButtonView: View {
                         // dimension: N"; tier 8 (fully destabilised) shows the
                         // "+×8 Dark Energy + cannot improve" reward copy.
                         if state.maxAllowedDimension > 0 && state.maxAllowedDimension <= 7 {
-                            Text("Highest active dimension: \(state.maxAllowedDimension)")
+                            Text("最高激活维度：\(state.maxAllowedDimension)")
                                 .font(.caption2.weight(.semibold))
                                 .foregroundStyle(.white.opacity(0.85))
                                 .strikethrough(engine.pelleDoomed)
@@ -1031,7 +1031,7 @@ private struct LaitelaRunButtonView: View {
                             .fixedSize(horizontal: false, vertical: true)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         }
-                        Text("Fastest completion: \(state.fastestCompletionText)")
+                        Text("最快完成：\(state.fastestCompletionText)")
                             .font(.caption2.monospacedDigit())
                             .foregroundStyle(.secondary)
                             .frame(maxWidth: .infinity, alignment: .leading)

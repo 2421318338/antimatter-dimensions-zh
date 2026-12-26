@@ -98,7 +98,7 @@ private struct BlackHoleUnlockSection: View {
                 VStack(spacing: 4) {
                     Text("Unlock the Black Hole")
                         .font(.headline.weight(.bold))
-                    Text("Cost: 100 Reality Machines")
+                    Text("花费：100 现实机器")
                         .font(.subheadline)
                 }
                 .foregroundStyle(GameColor.reality)
@@ -134,7 +134,7 @@ private struct BlackHoleControlsSection: View {
             GameButton(borderColor: GameColor.reality, isEnabled: true) {
                 engine.toggleBlackHolePause()
             } label: {
-                Text(isCompact ? "\(state.stateChangeLabel) BH" : "\(state.stateChangeLabel) Black Hole")
+                Text("\(state.stateChangeLabel) 黑洞")
                     .font(.subheadline.weight(.bold))
                     .foregroundStyle(GameColor.reality)
                     .padding(.horizontal, 16)
@@ -145,7 +145,7 @@ private struct BlackHoleControlsSection: View {
                 GameButton(borderColor: GameColor.reality, isEnabled: true) {
                     engine.cycleBlackHoleAutoPauseMode()
                 } label: {
-                    Text(isCompact ? "Auto-pause: \(state.autoPauseShortLabel)" : "Auto-pause: \(state.autoPauseLabel)")
+                    Text(isCompact ? "自动暂停：\(state.autoPauseShortLabel)" : "自动暂停：\(state.autoPauseLabel)")
                         .font(.subheadline.weight(.bold))
                         .foregroundStyle(GameColor.reality)
                         .padding(.horizontal, 16)
@@ -166,7 +166,7 @@ private struct BlackHoleStateSection: View {
         VStack(spacing: 12) {
             ForEach(state.blackHoles) { bh in
                 VStack(spacing: 4) {
-                    Text("Black Hole \(bh.id) State: \(bh.stateText)")
+                    Text("黑洞 \(bh.id) 状态：\(bh.stateText)")
                         .font(.headline.weight(.bold))
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .center)
@@ -174,7 +174,7 @@ private struct BlackHoleStateSection: View {
                         .multilineTextAlignment(.center)
 
                     if !bh.isPermanent {
-                        Text("Active time: \(bh.uptime)")
+                        Text("运行时间：\(bh.uptime)")
                             .font(.caption.monospacedDigit())
                             .foregroundStyle(.secondary)
                     }
@@ -208,7 +208,7 @@ private struct BlackHoleUpgradesSection: View {
         VStack(spacing: 16) {
             ForEach(state.blackHoles) { bh in
                 VStack(spacing: 4) {
-                    Text("Black Hole \(bh.id) Upgrades")
+                    Text("黑洞 \(bh.id) 升级")
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(.secondary)
 
@@ -289,12 +289,12 @@ private struct BlackHoleUpgradeCard: View {
                         .foregroundStyle(textColor)
                         .multilineTextAlignment(.center)
 
-                    Text("\(upgrade.effectTitle): \(upgrade.effectText)")
+                    Text("\(upgrade.effectTitle)：\(upgrade.effectText)")
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(upgrade.isCapped ? .black.opacity(0.7) : textColor.opacity(0.75))
 
                     if !upgrade.isCapped {
-                        Text("Cost: \(upgrade.cost) RM")
+                        Text("花费：\(upgrade.cost) RM")
                             .font(.caption2.monospacedDigit())
                             .foregroundStyle(textColor.opacity(0.7))
                     } else {
@@ -354,7 +354,7 @@ struct BlackHoleInversionSliderView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Inverted Black Hole divides game speed by \(negativeBHDivisor). (Currently \(isActive ? "active" : "inactive"))")
+            Text("反向黑洞将游戏速度除以 \(negativeBHDivisor)。（当前 \(isActive ? "激活" : "未激活")）")
                 .font(.subheadline.weight(.semibold).monospacedDigit())
                 .foregroundStyle(.white)
                 .fixedSize(horizontal: false, vertical: true)

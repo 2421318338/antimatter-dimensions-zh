@@ -89,7 +89,7 @@ struct EffarigGlyphPresetsSheet: View {
     private func slotCard(_ slot: GlyphPresetSlot) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("Preset #\(slot.id + 1)")
+                Text("预设 #\(slot.id + 1)")
                     .font(.subheadline.weight(.bold))
                     .foregroundStyle(GameColor.effarig.readableOnDark())
                 TextField("Custom name", text: Binding(

@@ -29,7 +29,7 @@ struct AutomatorControlsBar: View {
                 // Play / Pause
                 controlButton(
                     icon: state.isRunning ? "pause.fill" : "play.fill",
-                    tooltip: state.isRunning ? "Pause" : (state.isPaused ? "Resume" : "Run"),
+                    tooltip: state.isRunning ? "暂停" : (state.isPaused ? "继续" : "运行"),
                     isActive: state.isRunning,
                     isEnabled: true
                 ) {
@@ -49,7 +49,7 @@ struct AutomatorControlsBar: View {
                 // Step
                 controlButton(
                     icon: "forward.frame.fill",
-                    tooltip: "Single step",
+                    tooltip: "单步执行",
                     isActive: false,
                     isEnabled: true
                 ) {
@@ -63,7 +63,7 @@ struct AutomatorControlsBar: View {
                 // Repeat toggle
                 toggleButton(
                     icon: "arrow.2.squarepath",
-                    tooltip: "Repeat",
+                    tooltip: "重复",
                     isActive: state.repeatOn
                 ) {
                     engine.automatorToggleRepeat()
@@ -72,7 +72,7 @@ struct AutomatorControlsBar: View {
                 // Force restart toggle
                 toggleButton(
                     icon: "arrow.uturn.backward",
-                    tooltip: "Restart on Reality",
+                    tooltip: "现实时重启",
                     isActive: state.forceRestartOn
                 ) {
                     engine.automatorToggleForceRestart()
@@ -81,7 +81,7 @@ struct AutomatorControlsBar: View {
                 // Follow execution toggle
                 toggleButton(
                     icon: "text.line.first.and.arrowtriangle.forward",
-                    tooltip: "Follow execution",
+                    tooltip: "跟随执行",
                     isActive: state.followExecution
                 ) {
                     engine.automatorToggleFollowExecution()
@@ -125,7 +125,7 @@ struct AutomatorControlsBar: View {
                         .lineLimit(1)
                         .truncationMode(.middle)
                     if state.currentLine > 0 {
-                        Text("(Line \(state.currentLine))")
+                        Text("（第 \(state.currentLine) 行）")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }

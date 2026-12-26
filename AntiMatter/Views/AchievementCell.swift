@@ -52,13 +52,13 @@ struct AchievementCell: View {
                     Button(role: .destructive) {
                         engine.devCommand("Achievement(\(achievement.id)).lock()")
                     } label: {
-                        Label("Lock Achievement", systemImage: "lock")
+                        Label("锁定成就", systemImage: "lock")
                     }
                 } else {
                     Button {
                         engine.devCommand("Achievement(\(achievement.id)).unlock()")
                     } label: {
-                        Label("Unlock Achievement", systemImage: "lock.open")
+                        Label("解锁成就", systemImage: "lock.open")
                     }
                 }
             }

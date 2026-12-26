@@ -150,7 +150,7 @@ private struct CelestialNavigationContent: View {
         case .laitela, .pelle:
             return
         default:
-            msg = "\(target.displayName) — not yet available."
+            msg = "\(target.displayName) — 尚未可用。"
         }
         comingSoonMessage = msg
         comingSoonDismissTask?.cancel()

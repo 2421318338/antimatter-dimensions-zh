@@ -22,7 +22,7 @@ struct TeresaPourButton: UIViewRepresentable {
 
     func makeUIView(context: Context) -> UIButton {
         var cfg = UIButton.Configuration.plain()
-        cfg.title = "Pour RM"
+        cfg.title = "注入 RM"
         cfg.baseForegroundColor = .white
         cfg.background.backgroundColor = UIColor.black
         cfg.background.strokeColor = UIColor(GameColor.teresa)
@@ -39,7 +39,7 @@ struct TeresaPourButton: UIViewRepresentable {
 
     func updateUIView(_ uiView: UIButton, context: Context) {
         var cfg = uiView.configuration ?? UIButton.Configuration.plain()
-        cfg.title = isCapped ? "Filled" : "Pour RM"
+        cfg.title = isCapped ? "已填充" : "注入 RM"
         cfg.baseForegroundColor = isCapped ? .white.withAlphaComponent(0.6) : .white
         cfg.background.backgroundColor = isCapped
             ? UIColor.black.withAlphaComponent(0.6)

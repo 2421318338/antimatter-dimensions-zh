@@ -36,7 +36,7 @@ private struct AutomatorUnlockProgressList: View {
         VStack(spacing: 20) {
             // Header
             VStack(spacing: 8) {
-                Text("You have \(state.totalPoints) / \(state.pointsRequired) Automator Points towards unlocking the Automator.")
+                Text("你拥有 \(state.totalPoints) / \(state.pointsRequired) 自动化点数，用于解锁自动化器。")
                     .font(.title3.weight(.medium))
                     .multilineTextAlignment(.center)
 
@@ -64,7 +64,7 @@ private struct AutomatorUnlockProgressList: View {
             HStack(alignment: .top, spacing: 12) {
                 // LEFT: Perks
                 Self.sourceColumn(
-                    title: "Perks",
+                    title: "特权",
                     icon: "point.3.connected.trianglepath.dotted",
                     totalAP: state.pointsFromPerks,
                     sources: state.perkSources,
@@ -81,7 +81,7 @@ private struct AutomatorUnlockProgressList: View {
 
                 // RIGHT: Reality Upgrades
                 Self.sourceColumn(
-                    title: "Reality Upgrades",
+                    title: "现实升级",
                     icon: "arrow.up",
                     totalAP: state.pointsFromUpgrades,
                     sources: state.upgradeSources,
@@ -102,7 +102,7 @@ private struct AutomatorUnlockProgressList: View {
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
 
-                Text("The speed of the Automator gradually increases as you get more Realities. If unlocked right now, it would run \(state.automatorSpeed) commands per real-time second.")
+                Text("自动化器的速度会随着你完成更多现实而逐渐提高。如果现在解锁，它每秒（现实时间）可执行 \(state.automatorSpeed) 条指令。")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -125,7 +125,7 @@ private struct AutomatorUnlockProgressList: View {
                     .font(.title2)
                     .foregroundStyle(.white.opacity(0.15))
                 Spacer()
-                Text("\(totalAP) AP")
+                Text("\(totalAP) 自动化点")
                     .font(.title3.weight(.medium))
                     .foregroundStyle(.white.opacity(0.6))
             }
@@ -155,7 +155,7 @@ private struct AutomatorUnlockProgressList: View {
 
                     Spacer(minLength: 4)
 
-                    Text("\(source.points) AP")
+                    Text("\(source.points) 自动化点")
                         .font(.caption2)
                         .foregroundStyle(.white.opacity(0.6))
                 }
@@ -178,7 +178,7 @@ private struct AutomatorUnlockProgressList: View {
         VStack(spacing: 6) {
             HStack {
                 Spacer()
-                Text("\(source.points) AP")
+                Text("\(source.points) 自动化点")
                     .font(.title3.weight(.medium))
                     .foregroundStyle(.white.opacity(0.6))
             }

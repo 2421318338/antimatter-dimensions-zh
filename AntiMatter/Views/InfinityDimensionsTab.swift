@@ -132,19 +132,19 @@ private struct InfinityDimensionsTesseractCardInner: View, Equatable {
     }
 
     var body: some View {
-        let extraText = tess.extra > 0 ? " + \(tess.extra) extra" : ""
+        let extraText = tess.extra > 0 ? " + \(tess.extra) 额外" : ""
         GameButton(theme: .enslaved, isEnabled: tess.canBuy) {
             engine.buyTesseract()
         } label: {
             VStack(spacing: 4) {
-                Text("Buy a Tesseract (\(tess.bought)\(extraText))")
+                Text("购买超立方体（\(tess.bought)\(extraText)）")
                     .font(.subheadline.weight(.semibold))
-                Text("Costs: \(tess.nextCost) IP")
+                Text("花费：\(tess.nextCost) IP")
                     .font(.caption.weight(.medium))
                 HStack(spacing: 16) {
-                    Text("+\(tess.nextCapIncrease) to caps")
+                    Text("上限提高 +\(tess.nextCapIncrease)")
                         .font(.caption2)
-                    Text("Current total: \(tess.totalCap)")
+                    Text("当前总计：\(tess.totalCap)")
                         .font(.caption2)
                         .foregroundStyle(.white.opacity(0.7))
                 }
@@ -169,22 +169,22 @@ private struct InfinityDimensionsInfoSection: View {
         DisclosureGroup(isExpanded: $infoExpanded) {
             VStack(spacing: 4) {
                 // "You have {power} Infinity Power,"
-                Text("You have \(Text(info.infinityPower).foregroundStyle(GameColor.infinity)) Infinity Power,")
+                Text("你拥有 \(Text(info.infinityPower).foregroundStyle(GameColor.infinity)) 无限之力，")
                     .foregroundStyle(.secondary)
                     .font(.subheadline.monospacedDigit())
 
                 // "increased by {^rate} to a {×mult} multiplier on all Antimatter Dimensions."
-                Text("increased by \(Text("^\(info.conversionRate)").foregroundStyle(GameColor.infinity)) to a \(Text(info.powerMultiplier).foregroundStyle(GameColor.infinity)) multiplier on all ADs.")
+                Text("提高至 \(Text("^\(info.conversionRate)").foregroundStyle(GameColor.infinity))，对所有反物质维度提供 \(Text(info.powerMultiplier).foregroundStyle(GameColor.infinity)) 倍率。")
                     .foregroundStyle(.secondary)
                     .font(.subheadline.monospacedDigit())
 
                 // "All Infinity Dimensions except for the 8th are limited to a maximum of {cap} purchases each."
-                Text("All IDs except the 8th are limited to \(info.totalDimCap) purchases each.")
+                Text("除第 8 个外，所有无限维度每次最多购买 \(info.totalDimCap) 次。")
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
 
                 // "You are getting {rate} Infinity Power per second."
-                Text("You are getting \(info.powerPerSecond) Infinity Power per second.")
+                Text("你每秒获得 \(info.powerPerSecond) 无限之力。")
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
             }
@@ -192,7 +192,7 @@ private struct InfinityDimensionsInfoSection: View {
             .frame(maxWidth: .infinity)
             .padding(.top, 2)
         } label: {
-            Text("Infinity Power: \(Text(info.powerMultiplier).foregroundStyle(GameColor.infinity)) multiplier on all ADs.")
+            Text("无限之力：对所有反物质维度提供 \(Text(info.powerMultiplier).foregroundStyle(GameColor.infinity)) 倍率。")
                 .foregroundStyle(.secondary)
                 .font(.subheadline.monospacedDigit())
                 .lineLimit(1)
@@ -359,7 +359,7 @@ private struct InfinityDimensionRow: View, Equatable {
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
             Spacer()
-            Text(revealCost ? "Cost: \(dim.cost) IP" : "Reach \(dim.amRequirement) AM")
+            Text(revealCost ? "花费：\(dim.cost) IP" : "达到 \(dim.amRequirement) 反物质")
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(.secondary)
         }
@@ -410,7 +410,7 @@ private struct InfinityDimensionRow: View, Equatable {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
         } else {
-            Text("Cost: \(cost) IP")
+            Text("花费：\(cost) IP")
                 .font(.caption.weight(.semibold).monospacedDigit())
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
@@ -434,14 +434,14 @@ private struct InfinityDimensionRow: View, Equatable {
                     } else if dim.canUnlock {
                         Text("Unlock")
                             .font(.caption.weight(.semibold))
-                        Text("Cost: \(dim.cost) IP")
+                        Text("花费：\(dim.cost) IP")
                             .font(.caption2.monospacedDigit())
                             .lineLimit(2)
                             .minimumScaleFactor(0.6)
                     } else if revealCost {
                         costReadout(dim.cost)
                     } else {
-                        Text("Reach \(dim.amRequirement) AM")
+                        Text("达到 \(dim.amRequirement) 反物质")
                             .font(.caption.weight(.semibold))
                             .lineLimit(2)
                             .minimumScaleFactor(0.6)
