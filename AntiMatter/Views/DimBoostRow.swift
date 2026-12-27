@@ -100,14 +100,14 @@ struct DimBoostActionButton: View, Equatable {
                 } else if let desc = dimBoost.unlockedByBoost {
                     Text(desc)
                 } else {
-                    Text(isCompact ? "Reset Dimensions" : "Reset your Dimensions for a boost")
+                    Text(isCompact ? "重置维度" : "重置你的维度以获得加成")
                 }
             }
             .font(isCompact ? .caption : .subheadline)
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, isCompact ? 8 : 12)
-            .padding(.vertical, isCompact ? 10 : 10)
+            .padding(.vertical, isCompact ? 8 : 10)
             // HIG-minimum 44pt tap target on iPhone. Single-line
             // variants ("Unlock the 8th Dimension", "Reset Dimensions")
             // collapse to ~22pt without this and are awkward to hit.

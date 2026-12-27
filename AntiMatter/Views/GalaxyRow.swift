@@ -102,14 +102,14 @@ struct GalaxyActionButton: View, Equatable {
                 if let lockText = galaxy.lockText {
                     Text(lockText)
                 } else {
-                    Text(isCompact ? "Reset Dimensions and Boosts to increase the power of Tickspeed upgrades" : "Reset your Dimensions and Dimension Boosts to increase the power of Tickspeed upgrades")
+                    Text(isCompact ? "重置维度和维度提升，以提高计数频率升级的强度" : "重置你的维度和维度提升，以提高计数频率升级的强度")
                 }
             }
             .font(isCompact ? .caption : .subheadline)
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, isCompact ? 8 : 12)
-            .padding(.vertical, isCompact ? 7 : 10)
+            .padding(.vertical, isCompact ? 8 : 10)
             // HIG-minimum 44pt tap target on iPhone — match
             // DimBoostActionButton so the two side-by-side buttons have
             // a consistent baseline height even when one's label

@@ -472,9 +472,9 @@ private struct PrestigeSectionContent: View, Equatable {
     }
 
     var body: some View {
-        // iPhone, with quick-reset visible: split the row into two
-        // parts so the Reset button only competes for horizontal space
-        // with the LABELS, not with the action buttons.
+        // iPhone: always split the prestige row into a header line and an
+        // action-button line so the Boost and Galaxy sides share the same
+        // baseline and gutter (with or without the quick-reset button):
         //
         //   ┌──────────────┬──────┬──────────────┐
         //   │ Boost label  │Reset │ Galaxy label │
@@ -482,24 +482,23 @@ private struct PrestigeSectionContent: View, Equatable {
         //   │ Boost button (50%)│Galaxy btn (50%)│
         //   └─────────────────────────────────────┘
         //
-        // Boost + Galaxy buttons stay side-by-side at full half-width
-        // each, while Reset sits between the two labels at the top.
-        // Reset is taller than the labels (HIG-friendly tap target);
-        // the headers stay top-aligned, leaving a small gap below
-        // them next to Reset. Acceptable tradeoff for a touch-sized
-        // button on a destructive action.
-        //
-        // When quick-reset isn't visible, fall through to the simple
-        // 2-col HStack (no top split needed).
         // iPad keeps the 3-col HStack always; documented divergence
         // from web (Known iPad Layout Divergences #5).
-        if isCompact && quickResetAvailable {
+        if isCompact {
+            // iPhone: headers and action buttons live in separate rows so
+            // the two sides always share the same baseline regardless of
+            // intrinsic header/button height. Both rows use the same 12pt
+            // gutter, and the whole section gets a 12pt side margin so the
+            // buttons line up with the dimension rows above (and no longer
+            // bleed off the screen edges).
             VStack(spacing: 2) {
-                HStack(alignment: .top, spacing: 8) {
+                HStack(alignment: .top, spacing: 12) {
                     DimBoostHeader(dimBoost: dimBoost)
                         .equatable()
                         .frame(maxWidth: .infinity)
-                    quickResetButton
+                    if quickResetAvailable {
+                        quickResetButton
+                    }
                     GalaxyHeader(galaxy: galaxy)
                         .equatable()
                         .frame(maxWidth: .infinity)
@@ -519,9 +518,12 @@ private struct PrestigeSectionContent: View, Equatable {
                     .frame(maxWidth: .infinity)
                 }
             }
+            .padding(.horizontal, 12)
             .padding(.vertical, 2)
         } else {
-            HStack(alignment: .top, spacing: isCompact ? 8 : 24) {
+            // iPad keeps the 3-col HStack; documented divergence from web
+            // (Known iPad Layout Divergences #5).
+            HStack(alignment: .top, spacing: 24) {
                 DimBoostRow(
                     dimBoost: dimBoost,
                     onBuy: onBuyBoost
